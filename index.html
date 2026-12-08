@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>James Hickey | Composer & Orchestrator</title>
+    <title>James Hickey | Composer, Producer & Tutor</title>
     <style>
-        /* Standalone Minimalist Styles - Zero Internet Required */
         body {
-            background-color: #080b11;
+            background-color: #05070c;
             color: #94a3b8;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
@@ -15,87 +14,117 @@
             line-height: 1.6;
         }
         header, section {
-            max-width: 850px;
+            max-width: 900px;
             margin: 0 auto;
-            padding: 40px 24px;
+            padding: 50px 24px;
             box-sizing: border-box;
         }
         header {
-            padding-top: 90px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
+            padding-top: 80px;
             text-align: center;
         }
-        @media (min-width: 768px) {
-            header { flex-direction: row; text-align: left; }
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #1e293b;
+            margin: 0 auto 24px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #334155;
+            color: #64748b;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
         }
-        h1 { color: #ffffff; font-size: 2.5rem; font-weight: 800; margin: 0 0 6px 0; letter-spacing: -0.025em; }
+        h1 { color: #ffffff; font-size: 2.75rem; font-weight: 800; margin: 0 0 8px 0; letter-spacing: -0.025em; }
         .subtitle { color: #cbd5e1; font-size: 1.25rem; font-weight: 500; margin: 0; }
-        .meta { color: #475569; font-size: 0.85rem; margin-top: 8px; }
-        .btn-white {
-            background-color: #ffffff;
+        .meta { color: #64748b; font-size: 0.85rem; margin-top: 8px; }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #e2e8f0 0%, #ffffff 100%);
             color: #0f172a;
             font-weight: 700;
-            padding: 12px 24px;
+            padding: 14px 28px;
             border-radius: 4px;
             text-decoration: none;
-            font-size: 0.875rem;
+            font-size: 0.9rem;
             display: inline-block;
-            margin-top: 16px;
-            transition: background 0.2s;
+            margin-top: 24px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px rgba(255,255,255,0.05);
+            transition: transform 0.2s;
         }
-        .btn-white:hover { background-color: #e2e8f0; }
+        .btn-gold:hover { transform: translateY(-2px); }
         .divider { border-top: 1px solid #1e293b; }
-        .section-title { color: #ffffff; font-size: 1.25rem; font-weight: 700; margin: 0 0 24px 0; letter-spacing: 0.05em; text-transform: uppercase; }
-        .uppercase-label { text-transform: uppercase; font-size: 10px; letter-spacing: 0.15em; color: #64748b; font-weight: 600; margin-bottom: 24px; }
-        .grid-affiliations {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
+        .section-title { color: #ffffff; font-size: 1.5rem; font-weight: 700; margin: 0 0 32px 0; letter-spacing: -0.02rem; text-transform: uppercase; }
+        
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-cols: 1fr; gap: 32px; }
+        .grid-3 { display: grid; grid-template-cols: repeat(2, 1fr); gap: 16px; }
         @media (min-width: 768px) {
-            .grid-affiliations { grid-template-columns: repeat(4, 1fr); }
+            .grid-2 { grid-template-cols: 2fr 1fr; }
+            .grid-3 { grid-template-cols: repeat(4, 1fr); }
         }
+        
         .card-aff {
             background-color: rgba(15, 23, 42, 0.4);
-            border: 1px solid rgba(30, 41, 59, 0.5);
-            padding: 14px;
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            padding: 16px;
             border-radius: 4px;
             text-align: center;
             font-weight: 700;
-            color: #64748b;
+            color: #cbd5e1;
             font-size: 0.8rem;
             letter-spacing: 0.05em;
         }
-        .grid-bio {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 32px;
-        }
-        @media (min-width: 768px) {
-            .grid-bio { grid-template-columns: 2fr 1fr; }
-        }
-        .bio-text p { font-size: 0.9rem; color: #94a3b8; margin: 0 0 16px 0; }
+        
+        .bio-text p { font-size: 0.95rem; color: #94a3b8; margin: 0 0 20px 0; leading-relaxed: 1.7; }
         .bio-text p span { color: #ffffff; font-weight: 500; }
-        .pedigree-box {
-            background-color: rgba(15, 23, 42, 0.3);
-            border: 1px solid rgba(30, 41, 59, 0.5);
-            padding: 24px;
+        
+        /* Posters / Credits Grid */
+        .poster-grid { display: grid; grid-template-cols: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+        @media (min-width: 640px) { .poster-grid { grid-template-cols: repeat(3, 1fr); } }
+        .poster-placeholder {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            aspect-ratio: 2/3;
             border-radius: 4px;
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 12px;
+            box-sizing: border-box;
         }
-        .pedigree-title { font-size: 0.75rem; font-weight: 700; color: #ffffff; text-transform: uppercase; margin: 0 0 12px 0; letter-spacing: 0.05em; }
-        .pedigree-list { list-style: none; padding: 0; margin: 0; font-size: 0.85rem; color: #94a3b8; }
-        .pedigree-list li { margin-bottom: 8px; }
-        .pedigree-footer { font-size: 11px; color: #475569; font-style: italic; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(30, 41, 59, 0.4); }
+
+        /* Tuition Features */
+        .offer-card {
+            background: rgba(30, 41, 59, 0.2);
+            border-left: 3px solid #64748b;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 0 4px 4px 0;
+        }
+        .offer-card h3 { color: #ffffff; margin: 0 0 8px 0; font-size: 1.1rem; }
+        .offer-card p { margin: 0; font-size: 0.9rem; color: #94a3b8; }
+        
+        .price-tag {
+            font-size: 2.5rem;
+            color: #ffffff;
+            font-weight: 800;
+            margin: 24px 0;
+        }
+        .price-tag span { font-size: 1rem; color: #64748b; font-weight: 400; }
+
+        /* Audio Engine */
         .track-row {
             background-color: rgba(15, 23, 42, 0.2);
             border: 1px solid #1e293b;
-            padding: 16px;
+            padding: 18px;
             border-radius: 4px;
             display: flex;
             flex-direction: column;
@@ -104,102 +133,60 @@
             gap: 16px;
             margin-bottom: 12px;
         }
-        @media (min-width: 640px) {
-            .track-row { flex-direction: row; }
-        }
+        @media (min-width: 640px) { .track-row { flex-direction: row; } }
+        .track-info { text-align: center; }
+        @media (min-width: 640px) { .track-info { text-align: left; } }
         .track-info h3 { font-size: 0.9rem; font-weight: 700; color: #ffffff; margin: 0; }
-        .track-info p { font-size: 0.75rem; color: #475569; margin: 2px 0 0 0; }
+        .track-info p { font-size: 0.75rem; color: #64748b; margin: 4px 0 0 0; }
         audio { width: 100%; max-width: 280px; height: 32px; }
+
         .tuition-box {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.5), transparent);
-            border: 1px solid rgba(30, 41, 59, 0.5);
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.6), transparent);
+            border: 1px solid rgba(30, 41, 59, 0.8);
             border-radius: 6px;
-            padding: 48px 24px;
+            padding: 60px 24px;
             text-align: center;
             margin: 64px auto;
         }
-        .tuition-box p { font-size: 0.9rem; max-width: 550px; margin: 0 auto 24px auto; color: #94a3b8; }
-        .flex-buttons { display: flex; flex-direction: column; gap: 12px; justify-content: center; align-items: center; }
-        @media (min-width: 640px) {
-            .flex-buttons { flex-direction: row; }
-        }
-        .btn-blue {
-            background-color: #2563eb;
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 12px 24px;
-            border-radius: 4px;
-            text-decoration: none;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        @media (min-width: 640px) { .btn-blue { width: auto; } }
-        .btn-blue:hover { background-color: #3b82f6; }
-        .btn-outline {
-            border: 1px solid #334155;
-            color: #cbd5e1;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 12px 24px;
-            border-radius: 4px;
-            text-decoration: none;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        @media (min-width: 640px) { .btn-outline { width: auto; } }
-        .btn-outline:hover { background-color: #1e293b; }
+        .tuition-box p { font-size: 1rem; max-width: 600px; margin: 0 auto 24px auto; }
     </style>
 </head>
 <body>
 
     <!-- Header / Hero Section -->
     <header>
-        <div>
-            <h1>JAMES HICKEY</h1>
-            <p class="subtitle">Epic Trailer Composer & Orchestrator</p>
-            <p class="meta">Sydney Conservatorium of Music • HSC Music Alumnus</p>
-        </div>
-        <div>
-            <a href="#tuition" class="btn-white">Book Composition Tuition</a>
-        </div>
+        <!-- Brand Logo Placeholder (You can link your real logo image here later) -->
+        <div class="logo-placeholder">JH MUSIC</div>
+        <h1>JAMES HICKEY</h1>
+        <p class="subtitle">Epic Trailer Composer & Orchestrator</p>
+        <p class="meta">Sydney Conservatorium of Music • USYD Alumnus</p>
+        <a href="#tuition" class="btn-gold">Book Summer Tuition</a>
     </header>
 
     <!-- Credits & Industry Affiliations -->
     <section class="divider">
-        <p class="uppercase-label">Music Featured By / In Collaboration With</p>
-        <div class="grid-affiliations">
-            <div class="card-aff">CEZAME</div>
-            <div class="card-aff">APM MUSIC</div>
+        <div class="grid-3">
+            <div class="card-aff">VIENNA SYMPHONIC LIBRARY</div>
             <div class="card-aff">SAMPLE MODELING</div>
-            <div class="card-aff">VSL</div>
+            <div class="card-aff">APM MUSIC</div>
+            <div class="card-aff">CEZAME</div>
         </div>
     </section>
 
-    <!-- Bio / Pedigree Section -->
+    <!-- Value Proposition: What I Do For YOU -->
     <section class="divider">
-        <div class="grid-bio">
-            <div class="bio-text">
-                <h2 class="section-title">About Me</h2>
-                <p>I am a professional trailer music composer specialising in massive, high-impact cinematic orchestral music. Heavily mentored and tutored by industry veterans at <span>Really Slow Motion</span> and <span>Brand X Music</span>, my signature style blends aggressive, hybrid epic trailer elements with hyper-realistic orchestral simulation.</p>
-                <p>Beyond library composition for Hollywood sync houses, I work closely with cutting-edge instrument developers including <span>Sample Modeling</span> and the <span>Vienna Symphonic Library (VSL)</span>, beta-testing and crafting performance demonstrations that showcase next-generation virtual orchestration capabilities.</p>
-            </div>
-            <div class="pedigree-box">
-                <div>
-                    <h3 class="pedigree-title">The Pedigree</h3>
-                    <ul class="pedigree-list">
-                        <li>• Current Student at Sydney Con</li>
-                        <li>• HSC Music Extension Alumnus</li>
-                        <li>• Advanced Cinematic Mockups</li>
-                        <li>• Hybrid Sound Design Specialist</li>
-                    </ul>
-                </div>
-                <div class="pedigree-footer">Inspired by the uncompromising performance-driven ethos of Jasper Blunk.</div>
-            </div>
+        <h2 class="section-title">What I Do For You</h2>
+        <div class="offer-card">
+            <h3>Realise Your Creative Mind</h3>
+            <p>Have an incredible symphonic melody or aggressive trailer concept locked in your head? I teach you exactly how to translate your mental ideas straight into your DAW setup without losing emotional impact.</p>
+        </div>
+        <div class="offer-card">
+            <h3>Advanced Virtual Orchestration</h3>
+            <p>As an official demo composer for VSL and Sample Modeling, I pull back the curtain on advanced MIDI CC automation, sample switching, and phrasing secrets to make your virtual mockups sound completely indistinguishable from a live Hollywood stage.</p>
+        </div>
+        <div class="offer-card">
+            <h3>Industry-Standard Track Formatting</h3>
+            <p>Learn how structures function inside the strict structural boundaries of elite trailer libraries (RSM, Brand X, Avalon Zero). Master the three-act trailer arc, transition sound design, and impact editing.</p>
         </div>
     </section>
 
@@ -207,29 +194,35 @@
     <section class="divider">
         <h2 class="section-title">Selected Works & Demos</h2>
         
-        <!-- Track 1 -->
         <div class="track-row">
             <div class="track-info">
-                <h3>Epic Trailer Showcase Track</h3>
-                <p>Published via Cezame Music / APM</p>
+                <h3>Official Instrument Demo Track</h3>
+                <p>Showcasing ultra-playable physical modeling synthesis architectures</p>
             </div>
-            <audio controls>
-                <source src="YOUR_AUDIO_FILE_URL.mp3" type="audio/mpeg">
-            </audio>
+            <audio controls><source src="track1.mp3" type="audio/mpeg"></audio>
         </div>
         
-        <!-- Track 2 -->
         <div class="track-row">
             <div class="track-info">
-                <h3>Official VSL / Sample Modeling Demo</h3>
-                <p>Demonstrating ultra-playable physical modeling woodwinds</p>
+                <h3>Epic Trailer Production Suite</h3>
+                <p>Cinematic Hybrid Cue formatted for Hollywood Sync Houses</p>
             </div>
-            <audio controls>
-                <source src="YOUR_AUDIO_FILE_URL_2.mp3" type="audio/mpeg">
-            </audio>
+            <audio controls><source src="track2.mp3" type="audio/mpeg"></audio>
         </div>
     </section>
 
-    <!-- Tuition Holiday Program Section -->
-    <section id="tuition" class="tuition-box">
-        <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 12px;">Orchestral & Trailer Composition Tuition</h2>
+    <!-- Media / Credit Posters Gallery Placeholders -->
+    <section class="divider">
+        <h2 class="section-title">Project Posters & Credit Showcase</h2>
+        <div class="poster-grid">
+            <div class="poster-placeholder">Upcoming Dutch Theatre Production (2027)</div>
+            <div class="poster-placeholder">Official VSL Showcase Reel</div>
+            <div class="poster-placeholder">APM Music / Production Album Portfolio</div>
+        </div>
+    </section>
+
+    <!-- Full In-Depth Bio Section -->
+    <section class="divider">
+        <div class="bio-text">
+            <h2 class="section-title">About James</h2>
+            <p>James Hickey is a Sydney-based composer and music producer whose work bridges orchestral grandeur and cinematic storytelling. Specialising in orchestral-hybrid music for film, trailers, and media, he has created official demo compositions for leading virtual instrument developers including <span>Vienna Symphonic Library</span> and <span>Sample Modeling</span>. In addition to his composition work, James develops professional percussion sound libraries that are used by composers globally. He is also currently writing original music for an upcoming Dutch theatre production scheduled for release in 2027.</p>
