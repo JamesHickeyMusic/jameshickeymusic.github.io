@@ -16,7 +16,7 @@
         header, section {
             max-width: 900px;
             margin: 0 auto;
-            padding: 50px 24px;
+            padding: 40px 24px;
             box-sizing: border-box;
         }
         header {
@@ -24,11 +24,11 @@
             text-align: center;
         }
         .logo-placeholder {
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
             background-color: #0f172a;
-            margin: 0 auto 24px auto;
+            margin: 0 auto 20px auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -45,48 +45,43 @@
             background: linear-gradient(135deg, #e2e8f0 0%, #ffffff 100%);
             color: #0f172a;
             font-weight: 700;
-            padding: 14px 28px;
+            padding: 12px 24px;
             border-radius: 4px;
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             display: inline-block;
-            margin-top: 24px;
+            margin-top: 16px;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            box-shadow: 0 4px 20px rgba(255,255,255,0.05);
             transition: transform 0.2s;
         }
         .btn-gold:hover { transform: translateY(-2px); }
         .divider { border-top: 1px solid #1e293b; }
-        .section-title { color: #ffffff; font-size: 1.5rem; font-weight: 700; margin: 0 0 32px 0; letter-spacing: -0.02rem; text-transform: uppercase; }
+        .section-title { color: #ffffff; font-size: 1.3rem; font-weight: 700; margin: 0 0 24px 0; tracking-wide: 0.05em; text-transform: uppercase; }
         
-        /* Grid Layouts */
-        .grid-3 { display: grid; grid-template-cols: repeat(2, 1fr); gap: 16px; }
-        @media (min-width: 768px) {
-            .grid-3 { grid-template-cols: repeat(4, 1fr); }
-        }
+        .grid-4 { display: grid; grid-template-cols: repeat(2, 1fr); gap: 12px; }
+        @media (min-width: 768px) { .grid-4 { grid-template-cols: repeat(4, 1fr); } }
         
         .card-aff {
             background-color: rgba(15, 23, 42, 0.4);
             border: 1px solid rgba(30, 41, 59, 0.6);
-            padding: 16px;
+            padding: 12px;
             border-radius: 4px;
             text-align: center;
             font-weight: 700;
             color: #cbd5e1;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             letter-spacing: 0.05em;
         }
         
         .bio-text p { font-size: 0.95rem; color: #94a3b8; margin: 0 0 20px 0; line-height: 1.7; }
         .bio-text p span { color: #ffffff; font-weight: 500; }
         
-        /* Compact 4-Column Credit Poster Grid */
+        /* Fixed, Shrunk Credit Poster Layout */
         .poster-grid { 
             display: grid; 
             grid-template-cols: repeat(2, 1fr); 
             gap: 12px; 
-            margin-top: 16px; 
         }
         @media (min-width: 640px) { 
             .poster-grid { grid-template-cols: repeat(4, 1fr); } 
@@ -94,69 +89,89 @@
         .poster-placeholder {
             background-color: rgba(15, 23, 42, 0.3);
             border: 1px solid rgba(30, 41, 59, 0.6);
-            aspect-ratio: 16/10;
+            height: 70px;
             border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #475569;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-weight: 600;
             text-align: center;
-            padding: 10px;
+            padding: 8px;
             box-sizing: border-box;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.01em;
             text-transform: uppercase;
         }
 
-        /* Tuition Features */
-        .offer-card {
-            background: rgba(30, 41, 59, 0.2);
-            border-left: 3px solid #64748b;
-            padding: 20px;
-            margin-bottom: 16px;
-            border-radius: 0 4px 4px 0;
+        /* Tuition Container styling */
+        .tuition-box {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), transparent);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            border-radius: 6px;
+            padding: 40px 24px;
+            margin: 40px auto;
         }
-        .offer-card h3 { color: #ffffff; margin: 0 0 8px 0; font-size: 1.1rem; }
-        .offer-card p { margin: 0; font-size: 0.9rem; color: #94a3b8; }
-        
+        .tuition-box p { font-size: 0.95rem; line-height: 1.7; color: #94a3b8; margin-bottom: 16px; }
         .price-tag {
-            font-size: 2.5rem;
+            font-size: 2.25rem;
             color: #ffffff;
             font-weight: 800;
-            margin: 24px 0;
+            margin: 16px 0;
         }
-        .price-tag span { font-size: 1rem; color: #64748b; font-weight: 400; }
+        .price-tag span { font-size: 0.95rem; color: #64748b; font-weight: 400; }
+        
+        .addon-box {
+            background-color: rgba(37, 99, 235, 0.1);
+            border: 1px dashed rgba(37, 99, 235, 0.4);
+            padding: 16px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .addon-box h4 { color: #ffffff; margin: 0 0 4px 0; font-size: 0.95rem; }
+        .addon-box p { font-size: 0.85rem !important; margin: 0 !important; }
 
         /* Audio Engine */
         .track-row {
             background-color: rgba(15, 23, 42, 0.2);
             border: 1px solid #1e293b;
-            padding: 18px;
+            padding: 14px;
             border-radius: 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 12px;
             margin-bottom: 12px;
         }
         @media (min-width: 640px) { .track-row { flex-direction: row; } }
         .track-info { text-align: center; }
         @media (min-width: 640px) { .track-info { text-align: left; } }
-        .track-info h3 { font-size: 0.9rem; font-weight: 700; color: #ffffff; margin: 0; }
+        .track-info h3 { font-size: 0.85rem; font-weight: 700; color: #ffffff; margin: 0; }
         .track-info p { font-size: 0.75rem; color: #64748b; margin: 4px 0 0 0; }
-        audio { width: 100%; max-width: 280px; height: 32px; }
+        audio { width: 100%; max-width: 260px; height: 32px; }
 
-        .tuition-box {
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.6), transparent);
-            border: 1px solid rgba(30, 41, 59, 0.8);
-            border-radius: 6px;
-            padding: 60px 24px;
-            text-align: center;
-            margin: 64px auto;
+        /* Simple Contact Form Template */
+        .contact-form {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 12px;
+            max-width: 500px;
+            margin: 24px auto 0 auto;
+            text-align: left;
         }
-        .tuition-box p { font-size: 1rem; max-width: 600px; margin: 0 auto 24px auto; }
+        .contact-form input, .contact-form textarea {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            padding: 12px;
+            color: #ffffff;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .contact-form textarea { height: 100px; resize: vertical; }
     </style>
 </head>
 <body>
@@ -167,32 +182,16 @@
         <h1>JAMES HICKEY</h1>
         <p class="subtitle">Epic Trailer Composer & Orchestrator</p>
         <p class="meta">Sydney Conservatorium of Music • USYD Alumnus</p>
-        <a href="#tuition" class="btn-gold">Book Summer Tuition</a>
+        <a href="#tuition" class="btn-gold">View Tuition Rates</a>
     </header>
 
     <!-- Credits & Industry Affiliations -->
     <section class="divider">
-        <div class="grid-3">
+        <div class="grid-4">
             <div class="card-aff">VIENNA SYMPHONIC LIBRARY</div>
             <div class="card-aff">SAMPLE MODELING</div>
             <div class="card-aff">APM MUSIC</div>
             <div class="card-aff">CEZAME</div>
-        </div>
-    </section>
-
-    <!-- Value Proposition: What I Do For YOU -->
-    <section class="divider">
-        <div class="offer-card">
-            <h3>Realise Your Creative Mind</h3>
-            <p>Have an incredible symphonic melody or aggressive trailer concept locked in your head? I teach you exactly how to translate your mental ideas straight into your DAW setup without losing emotional impact.</p>
-        </div>
-        <div class="offer-card">
-            <h3>Advanced Virtual Orchestration</h3>
-            <p>As an official demo composer for VSL and Sample Modeling, I pull back the curtain on advanced MIDI CC automation, sample switching, and phrasing secrets to make your virtual mockups sound completely indistinguishable from a live Hollywood stage.</p>
-        </div>
-        <div class="offer-card">
-            <h3>Industry-Standard Track Formatting</h3>
-            <p>Learn how structures function inside the strict structural boundaries of elite trailer libraries (RSM, Brand X, Avalon Zero). Master the three-act trailer arc, transition sound design, and impact editing.</p>
         </div>
     </section>
 
@@ -217,19 +216,26 @@
         </div>
     </section>
 
-    <!-- Project Posters & Credit Showcase (Compact Row Layout) -->
+    <!-- Project Posters & Credit Showcase (Shrunk to Small Row) -->
     <section class="divider">
         <h2 class="section-title">Project Posters & Credit Showcase</h2>
         <div class="poster-grid">
             <div class="poster-placeholder">Dutch Theatre Production (2027)</div>
             <div class="poster-placeholder">Official VSL Showcase Reel</div>
-            <div class="poster-placeholder">APM Music / Production Album</div>
-            <div class="poster-placeholder">Sample Modeling Custom Demos</div>
+            <div class="poster-placeholder">APM Production Album</div>
+            <div class="poster-placeholder">Sample Modeling Demos</div>
         </div>
     </section>
 
-    <!-- Full In-Depth Bio Section -->
-    <section class="divider">
-        <div class="bio-text">
-            <h2 class="section-title">About James</h2>
-            <p>James Hickey is a Sydney-based composer and music producer whose work bridges orchestral grandeur and cinematic storytelling. Specialising in orchestral-hybrid music for film, trailers, and media, he has created official demo compositions for leading virtual instrument developers including <span>Vienna Symphonic Library</span> and <span>Sample Modeling</span>. In addition to his composition work, James develops professional percussion sound libraries that are used by composers globally. He is also currently writing original music for an upcoming Dutch theatre production scheduled for release in 2027.</p>
+    <!-- Tuition Booking Box (Fixed and Visible) -->
+    <section id="tuition" class="tuition-box">
+        <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 12px; text-align: center;">Composition & Production Tuition</h2>
+        
+        <p>I am very passionate about guiding young people through music.</p>
+        
+        <p>I have extensive experience composing, with strong music theory and aural skills gained at the Sydney Conservatorium of Music and the University of Sydney, as well as piano and vocal expertise. I am currently a composer working professionally with Hollywood providing music for movie trailers, tv ads, and all sorts of media work.</p>
+        
+        <p>What I offer is an engaging hands-on exploration of composition—with theoretical and aural understandings, as well as detailed, constructive and encouraging feedback on students’ work. I seek to bring out the creativity in students and help them develop their ideas, the same way people helped me when I was, and still am, learning.</p>
+        
+        <p><strong>Technical Setup:</strong> I highly encourage students to use MuseScore or any DAW. My primary platform is <strong>Cubase</strong>, and I have extensive experience inside <strong>Reaper</strong> and <strong>Cakewalk</strong>, allowing me to easily adapt to whatever platform you use. While traditional pen and paper composition is wonderful, modern academic submissions require an audio version of your track. Using a DAW or MuseScore's internal playback ensures your tracking scores translate smoothly into real audio exports.</p>
+
