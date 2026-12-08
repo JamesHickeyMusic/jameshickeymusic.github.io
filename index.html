@@ -4,1005 +4,1596 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>James Hickey — Trailer Composer and Composition Tutor</title>
+  <meta name="description" content="James Hickey — Trailer Composer and Composition Tutor. Sydney Conservatorium of Music • University of Sydney. 1-on-1 composition tuition, virtual orchestration, and HSC mockups." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    /* Tailwind theme tokens tuned for deep navy, black, and brushed slate/metallic accents */
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            voidBlack: '#04070d',
-            midnightNavy: '#081020',
-            slateSurface: '#0d1629',
-            metallicRim: 'rgba(148, 163, 184, 0.18)',
-            cobaltAccent: '#3b82f6',
-            cobaltDeep: '#2563eb',
-            steelText: '#cbd5e1',
-          },
-          boxShadow: {
-            panel: '0 18px 42px -14px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(226, 232, 240, 0.08)',
-            cta: '0 10px 26px -6px rgba(37, 99, 235, 0.48)',
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
-    /* Base styling and responsive horizontal scroll track */
+    /* ==========================================================================
+       1. DESIGN TOKENS — OBSIDIAN BLACK, MATTE CHARCOAL & BRUSHED TITANIUM
+       ========================================================================== */
+    :root {
+      --bg-void: #050506;
+      --bg-surface: #0a0a0c;
+      --bg-elevated: #111114;
+      --bg-hover: #17171b;
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-platinum: #e4e4e7;
+      --accent-slate: #38bdf8;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 4px;
+      --container-max: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+    }
+
     body {
-      background-color: #04070d;
-      color: #f8fafc;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    .scene-glow {
-      background-image:
-        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(37, 99, 235, 0.2), transparent 72%),
-        radial-gradient(ellipse 60% 38% at 88% 32%, rgba(56, 189, 248, 0.06), transparent 68%);
+    ::selection {
+      background: rgba(228, 228, 231, 0.22);
+      color: #ffffff;
     }
 
-    .brushed-title {
-      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 52%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .scroll-strip {
+    /* ==========================================================================
+       2. LAYOUT & EDITORIAL TYPOGRAPHY
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .eyebrow-accent {
+      color: var(--accent-slate);
+      margin-right: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin: 0 0 14px;
+    }
+
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 660px;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       3. TOP NAVIGATION BAR
+       ========================================================================== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(5, 5, 6, 0.92);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
       display: flex;
-      gap: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      background-color: var(--accent-platinum);
+      color: #050506 !important;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: #ffffff;
+    }
+
+    @media (max-width: 720px) {
+      .nav-hide-mobile {
+        display: none;
+      }
+      .nav-links {
+        gap: 14px;
+      }
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION WITH RELIABLE BACKGROUND VIDEO
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-void);
+      overflow: hidden;
+    }
+
+    /* Background video layer — replace assets/hero-bg.mp4 in your repo for instant local loading */
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: #050506;
+    }
+
+    .hero-bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      filter: grayscale(35%) contrast(1.08);
+    }
+
+    /* Dark obsidian vignette so typography stays sharp and legible */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(5, 5, 6, 0.76) 0%, rgba(5, 5, 6, 0.62) 48%, rgba(5, 5, 6, 0.96) 100%),
+        radial-gradient(circle at 50% 45%, rgba(5, 5, 6, 0.35) 0%, rgba(5, 5, 6, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 110px 24px 100px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: clamp(0.82rem, 1.5vw, 0.95rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-platinum);
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-role::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background-color: var(--accent-slate);
+    }
+
+    .hero-name {
+      font-size: clamp(2.75rem, 6.5vw, 4.75rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #ffffff;
+      margin: 0 0 22px;
+    }
+
+    /* Large, prominent institution line */
+    .hero-institution {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--accent-platinum);
+      margin: 0 0 40px;
+      max-width: 780px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      background-color: var(--accent-platinum);
+      color: #050506;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-platinum);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      background-color: rgba(10, 10, 12, 0.85);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-elevated);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .video-toggle-btn {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      z-index: 3;
+      background: rgba(10, 10, 12, 0.82);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .video-toggle-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       5. WHO AM I & CREDENTIALS GRID
+       ========================================================================== */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .bio-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    .bio-prose p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin: 0 0 18px;
+    }
+
+    .bio-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .stat-value span {
+      border-bottom: 1px solid var(--accent-slate);
+      padding-bottom: 1px;
+    }
+
+    .stat-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin: 8px 0 0;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       6. CREDITS & CATALOGS
+       ========================================================================== */
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    @media (max-width: 860px) {
+      .credits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .credit-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 26px;
+    }
+
+    .credit-panel h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+    }
+
+    .credit-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+    }
+
+    .credit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .credit-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .credit-list li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .credit-list li:last-child {
+      padding-bottom: 0;
+    }
+
+    .credit-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .credit-detail-block {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .credit-detail-block:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .credit-detail-block:last-of-type {
+      padding-bottom: 0;
+    }
+
+    .credit-detail-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .credit-detail-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 4px 0 0;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       7. TUITION PILLARS & PRICING
+       ========================================================================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    @media (max-width: 860px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pillar-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 26px;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 12px;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.62;
+    }
+
+    .pricing-header {
+      margin-top: 56px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pricing-header h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 28px 26px;
+    }
+
+    .price-card.featured {
+      border-color: var(--border-strong);
+    }
+
+    .price-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .price-name {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 8px 0 12px;
+    }
+
+    .price-amount {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .price-amount small {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .price-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.58;
+    }
+
+    .price-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--accent-platinum);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 2px;
+      align-self: flex-start;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .price-link:hover {
+      color: #ffffff;
+      border-color: var(--accent-slate);
+    }
+
+    .booking-note {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 2px solid var(--accent-slate);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .booking-note strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. HORIZONTAL SCROLL SHOWCASE
+       ========================================================================== */
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .scroll-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scroll-btn {
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .scroll-btn:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .horizontal-track {
+      display: flex;
+      gap: 20px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding-bottom: 1rem;
+      padding-bottom: 14px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-      scrollbar-color: #3b82f6 #0d1629;
+      scrollbar-color: rgba(255, 255, 255, 0.24) var(--bg-surface);
     }
 
-    .scroll-strip::-webkit-scrollbar {
-      height: 7px;
+    .horizontal-track::-webkit-scrollbar {
+      height: 6px;
     }
 
-    .scroll-strip::-webkit-scrollbar-track {
-      background: #0d1629;
-      border-radius: 9999px;
+    .horizontal-track::-webkit-scrollbar-track {
+      background: var(--bg-surface);
     }
 
-    .scroll-strip::-webkit-scrollbar-thumb {
-      background: linear-gradient(90deg, #2563eb, #60a5fa);
-      border-radius: 9999px;
+    .horizontal-track::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 3px;
     }
 
-    .media-slide {
-      flex: 0 0 300px;
+    .showcase-card {
+      flex: 0 0 330px;
       scroll-snap-align: start;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    @media (min-width: 640px) {
-      .media-slide {
-        flex: 0 0 350px;
+    @media (max-width: 480px) {
+      .showcase-card {
+        flex: 0 0 285px;
       }
+    }
+
+    .media-stage {
+      position: relative;
+      width: 100%;
+      height: 196px;
+      background-color: #08080a;
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .media-stage img,
+    .media-stage video,
+    .media-stage iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
+    }
+
+    .media-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        linear-gradient(160deg, #121216 0%, #070709 100%);
+    }
+
+    .fallback-code {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .fallback-heading {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(5, 5, 6, 0.84);
+      border: 1px solid var(--border-hairline);
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .showcase-body {
+      padding: 18px 20px 14px;
+    }
+
+    .showcase-body h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 6px;
+    }
+
+    .showcase-body p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.52;
+    }
+
+    .showcase-footer {
+      padding: 0 20px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 6px 10px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mini-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Inline media loader bar */
+    .media-loader-bar {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .media-loader-bar.open {
+      display: block;
+    }
+
+    .loader-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .loader-input {
+      flex: 1 1 280px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .loader-input:focus {
+      outline: none;
+      border-color: var(--accent-slate);
+    }
+
+    /* ==========================================================================
+       9. SIGN UP FORM & FOOTER
+       ========================================================================== */
+    .form-frame-wrapper {
+      max-width: 760px;
+      margin: 40px auto 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .form-frame-wrapper iframe {
+      width: 100%;
+      height: 980px;
+      border: 0;
+      display: block;
+      background-color: #0a0a0c;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 44px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+    }
+
+    .footer-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
     }
   </style>
 </head>
-<body class="scene-glow antialiased selection:bg-blue-500/30 selection:text-blue-200">
+<body>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-metallicRim bg-voidBlack/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-      <a href="#top" class="text-sm font-semibold tracking-wider text-slate-100 uppercase transition hover:text-blue-400">
-        James Hickey
-      </a>
-      <nav aria-label="Primary Navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-300">
-        <a href="#who-am-i" class="transition hover:text-white">Who I Am</a>
-        <a href="#credits" class="hidden md:inline transition hover:text-white">Credits</a>
-        <a href="#tuition" class="transition hover:text-white">Tuition &amp; Pricing</a>
-        <a href="#media" class="hidden sm:inline transition hover:text-white">Media</a>
-        <a
-          href="#sign-up"
-          class="rounded-lg border border-blue-400/35 bg-blue-600/20 px-3.5 py-2 font-medium text-blue-200 transition hover:bg-blue-600 hover:text-white"
-        >
-          Sign Up
-        </a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">James Hickey</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#who-am-i">Who I Am</a>
+        <a href="#credits" class="nav-hide-mobile">Credits</a>
+        <a href="#tuition">Tuition &amp; Pricing</a>
+        <a href="#visuals" class="nav-hide-mobile">Showcases</a>
+        <a href="#sign-up" class="nav-cta">Sign Up Form</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 1. Hero Section -->
-    <section id="top" class="mx-auto max-w-4xl px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-24 text-center">
-      <p class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-blue-400 uppercase">
-        Trailer Composer and Composition Tutor
-      </p>
-
-      <h1 class="brushed-title mt-4 text-4xl sm:text-6xl font-bold tracking-tight leading-tight">
-        James Hickey
-      </h1>
-
-      <!-- Larger institution line -->
-      <p class="mx-auto mt-5 max-w-2xl text-lg sm:text-2xl font-medium text-steelText leading-snug">
-        Sydney Conservatorium of Music &bull; University of Sydney
-      </p>
-
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-        <a
-          href="#sign-up"
-          class="inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-blue-500 to-cobaltDeep px-7 py-3.5 text-base font-semibold text-white shadow-cta transition duration-200 hover:from-blue-400 hover:to-blue-500 active:scale-[0.99]"
+    <!-- 1. HERO SECTION WITH BACKGROUND VIDEO -->
+    <section id="top" class="hero">
+      <div class="hero-video-wrap" aria-hidden="true">
+        <!--
+          GITHUB PAGES VIDEO SETUP:
+          1. Place your own MP4 file at `assets/hero-bg.mp4` in your repository for instant local playback.
+          2. If `assets/hero-bg.mp4` is not present yet, the browser automatically falls back to the verified dark studio/orchestral stream below.
+        -->
+        <video
+          id="heroBgVideo"
+          class="hero-bg-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
         >
-          Book a Session
-        </a>
-        <a
-          href="#tuition"
-          class="inline-flex items-center justify-center rounded-xl border border-metallicRim bg-slateSurface/85 px-6 py-3.5 text-base font-medium text-slate-200 transition hover:border-slate-500/50 hover:bg-slateSurface hover:text-white"
-        >
-          Tuition &amp; Pricing
-        </a>
+          <source src="assets/hero-bg.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-pianist-playing-on-a-grand-piano-42882-large.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-violinist-playing-in-a-dark-studio-41615-large.mp4" type="video/mp4" />
+        </video>
       </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-role">Trailer Composer and Composition Tutor</p>
+        <h1 class="hero-name">James Hickey</h1>
+        <p class="hero-institution">Sydney Conservatorium of Music &bull; University of Sydney</p>
+
+        <div class="hero-actions">
+          <a href="#sign-up" class="btn-primary">Book Tuition</a>
+          <a href="#credits" class="btn-secondary">View Credits &amp; Pricing</a>
+        </div>
+      </div>
+
+      <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or play background video">
+        PAUSE BG
+      </button>
     </section>
 
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700/60 to-transparent"></div>
-    </div>
+    <!-- 2. WHO AM I & CREDENTIALS -->
+    <section id="who-am-i" class="section">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-accent">/</span>01 &mdash; Background</p>
+        <h2 class="section-title">Who I Am</h2>
 
-    <!-- 2. Who I Am (Bio & Academic/Composition Achievements) -->
-    <section id="who-am-i" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-        <div class="lg:col-span-7">
-          <p class="text-xs font-semibold tracking-[0.18em] text-blue-400 uppercase">Who I Am</p>
-          <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-white">
-            Orchestral-Hybrid Scoring, Sound Design &amp; Tuition in Sydney
-          </h2>
-
-          <div class="mt-6 space-y-4 text-base text-slate-300 leading-relaxed">
+        <div class="bio-grid" style="margin-top: 32px;">
+          <div class="bio-prose">
             <p>
-              I&rsquo;m a Sydney-based orchestral-hybrid composer, music producer, and sound designer writing cues for film, trailers, television, theatre, and games. My work moves between large ensemble textures, processed synth and percussion design, and tight narrative pacing.
+              I am a Sydney-based trailer composer, orchestrator, and composition tutor writing music for motion picture advertising, production catalogs, stage productions, and interactive media. My work sits at the intersection of acoustic orchestral writing, detailed virtual mockup programming, and modern trailer sound design.
             </p>
             <p>
-              At the University of Sydney, I am studying Digital Music and Media at the Sydney Conservatorium of Music alongside a Bachelor of Arts. Balancing conservatory craft with broader studies in literature and languages shapes how I approach tension, character, drama, and form in every cue I write.
+              At the University of Sydney, I study Digital Music and Media at the Sydney Conservatorium of Music alongside a Bachelor of Arts in music, literature, and languages. That combination shapes how I approach dramatic pacing, harmonic tension, and structural clarity in both commercial cues and concert scores.
             </p>
             <p>
-              Alongside commercial scoring and official library demos, I work directly with students preparing HSC compositions, university portfolios, and DAW mockups—focusing on practical habits that turn rough ideas into finished music.
-            </p>
-          </div>
-        </div>
-
-        <!-- Academic & Composition Highlights -->
-        <div class="lg:col-span-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <div class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-5 shadow-panel">
-            <div class="text-xs font-semibold tracking-wider text-blue-400 uppercase">Composition Benchmark</div>
-            <div class="mt-1.5 text-2xl font-bold text-white">99% University Composition</div>
-            <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
-              Awarded 99% for a university composition, backed by a top-band HSC high score in music/composition.
+              Alongside writing for international trailer houses and producing official product demos for Vienna Symphonic Library and Sample Modeling, I work 1-on-1 with composers and HSC music students to sharpen their orchestration, DAW workflow, and portfolio submissions.
             </p>
           </div>
 
-          <div class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-5 shadow-panel">
-            <div class="text-xs font-semibold tracking-wider text-blue-400 uppercase">Dual Degree Study</div>
-            <div class="mt-1.5 text-lg font-semibold text-white">Sydney Conservatorium &amp; Arts</div>
-            <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
-              Digital Music and Media at the Sydney Conservatorium of Music combined with a Bachelor of Arts spanning music, literature, and languages.
-            </p>
-          </div>
-
-          <div class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-5 shadow-panel">
-            <div class="text-xs font-semibold tracking-wider text-blue-400 uppercase">Practice &amp; Delivery</div>
-            <div class="mt-1.5 text-lg font-semibold text-white">Film, Trailers, TV, Theatre &amp; Games</div>
-            <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
-              Hands-on mockups, sound design, and structured cues built for both screen placement and 1-on-1 student coaching.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700/60 to-transparent"></div>
-    </div>
-
-    <!-- 3. Credits & Professional Work -->
-    <section id="credits" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold tracking-[0.18em] text-blue-400 uppercase">Credits &amp; Professional Work</p>
-        <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          Catalogs, Software Developers &amp; Collaborations
-        </h2>
-        <p class="mt-3 text-base text-slate-400 leading-relaxed">
-          Selected production music catalogs, official sample-library demo work, and stage, game, and collaborative projects.
-        </p>
-      </div>
-
-      <div class="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
-        <!-- Production & Trailer Catalogs -->
-        <div class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-6 shadow-panel">
-          <h3 class="text-lg font-semibold text-white">Production &amp; Trailer Catalogs</h3>
-          <p class="mt-1.5 text-xs text-slate-400">Commercial trailer, promo, and screen cues</p>
-          <ul class="mt-5 space-y-2.5 text-sm text-slate-200">
-            <li class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-              <span>APM Music</span>
-              <span class="text-xs text-slate-400">Catalog</span>
-            </li>
-            <li class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-              <span>Extreme Music</span>
-              <span class="text-xs text-slate-400">Catalog</span>
-            </li>
-            <li class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-              <span>Brand X Music</span>
-              <span class="text-xs text-slate-400">Trailer</span>
-            </li>
-            <li class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-              <span>C&eacute;zame Music Agency</span>
-              <span class="text-xs text-slate-400">Catalog</span>
-            </li>
-            <li class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-              <span>Alpha Music and Sound</span>
-              <span class="text-xs text-slate-400">Catalog</span>
-            </li>
-            <li class="flex items-center justify-between pt-0.5">
-              <span>Really Slow Motion</span>
-              <span class="text-xs text-slate-400">Trailer</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Official Demo Composer & Developer Work -->
-        <div class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-6 shadow-panel">
-          <h3 class="text-lg font-semibold text-white">Demo Composer &amp; Developers</h3>
-          <p class="mt-1.5 text-xs text-slate-400">Official demos, showcases &amp; community features</p>
-          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
-            <div class="border-b border-slate-800/80 pb-3.5">
-              <div class="font-semibold text-white">Vienna Symphonic Library</div>
-              <p class="mt-1 text-xs text-slate-400">Official demos and promotional &amp; educational videos.</p>
+          <div class="stat-stack">
+            <div class="stat-card">
+              <div class="stat-label">University Composition Mark</div>
+              <div class="stat-value"><span>99%</span> University Composition</div>
+              <p class="stat-desc">
+                Awarded 99% for university composition coursework at the Sydney Conservatorium of Music / University of Sydney, following a top-band HSC Music composition high score.
+              </p>
             </div>
-            <div class="border-b border-slate-800/80 pb-3.5">
-              <div class="font-semibold text-white">Sample Modeling</div>
-              <p class="mt-1 text-xs text-slate-400">Official solo instrument and ensemble demos.</p>
-            </div>
-            <div>
-              <div class="font-semibold text-white">Cinematic Studio Series</div>
-              <p class="mt-1 text-xs text-slate-400">Community and social media score showcases.</p>
-            </div>
-          </div>
-        </div>
 
-        <!-- Stage, Games & Collaborations -->
-        <div class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-6 shadow-panel">
-          <h3 class="text-lg font-semibold text-white">Stage, Games &amp; Collaborations</h3>
-          <p class="mt-1.5 text-xs text-slate-400">Original theatrical, interactive &amp; co-written works</p>
-          <div class="mt-5 space-y-4 text-sm text-slate-300 leading-relaxed">
-            <div class="border-b border-slate-800/80 pb-3.5">
-              <div class="font-semibold text-white">Over The Horizon</div>
-              <p class="mt-1 text-xs text-slate-400">Original musical composed in collaboration with writer Aron van Loenhout.</p>
+            <div class="stat-card">
+              <div class="stat-label">Academic Training</div>
+              <div class="stat-value">Sydney Conservatorium &amp; Arts</div>
+              <p class="stat-desc">
+                Digital Music and Media at the Sydney Conservatorium of Music paired with a Bachelor of Arts at the University of Sydney.
+              </p>
             </div>
-            <div class="border-b border-slate-800/80 pb-3.5">
-              <div class="font-semibold text-white">Odyssey of Sound &amp; Game Scoring</div>
-              <p class="mt-1 text-xs text-slate-400">Interactive game scoring and sound-led project work.</p>
-            </div>
-            <div>
-              <div class="font-semibold text-white">Co-Writing &amp; Catalog Projects</div>
-              <p class="mt-1 text-xs text-slate-400">Collaborative cues and multi-writer productions for media catalogs.</p>
+
+            <div class="stat-card">
+              <div class="stat-label">Commercial &amp; Studio Practice</div>
+              <div class="stat-value">Trailers, Catalogs &amp; Official Demos</div>
+              <p class="stat-desc">
+                Active releases across major trailer and production music libraries alongside official sample-library demonstration work.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700/60 to-transparent"></div>
-    </div>
-
-    <!-- 4. 1-on-1 Composition Tuition & Pricing -->
-    <section id="tuition" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold tracking-[0.18em] text-blue-400 uppercase">Tuition &amp; Pricing</p>
-        <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          1-on-1 Composition Tuition
-        </h2>
-        <p class="mt-3 text-base text-slate-400 leading-relaxed">
-          Available 1-on-1 online or in studio, covering DAW workflow, orchestration mockups, trailer structure, and HSC composition guidance &amp; virtual mockups.
+    <!-- 3. CREDITS & PROFESSIONAL WORK -->
+    <section id="credits" class="section">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-accent">/</span>02 &mdash; Selected Work</p>
+        <h2 class="section-title">Credits &amp; Catalogs</h2>
+        <p class="section-lead">
+          Selected trailer and production music catalogs, software developer collaborations, and original stage and game projects.
         </p>
+
+        <div class="credits-grid">
+          <!-- Column 1: Trailer & Production Music -->
+          <div class="credit-panel">
+            <h3>Trailer &amp; Production Music</h3>
+            <p class="credit-sub">Commercial catalogs &amp; trailer houses</p>
+            <ul class="credit-list">
+              <li><span>Really Slow Motion</span><span class="credit-tag">TRAILER</span></li>
+              <li><span>APM Music</span><span class="credit-tag">CATALOG</span></li>
+              <li><span>Extreme Music</span><span class="credit-tag">CATALOG</span></li>
+              <li><span>Brand X Music</span><span class="credit-tag">TRAILER</span></li>
+              <li><span>C&eacute;zame Music Agency</span><span class="credit-tag">CATALOG</span></li>
+              <li><span>Alpha Music and Sound</span><span class="credit-tag">CATALOG</span></li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Official Demo Composer & Community -->
+          <div class="credit-panel">
+            <h3>Sample Libraries &amp; Media</h3>
+            <p class="credit-sub">Official demos, videos &amp; community management</p>
+            <div class="credit-detail-block">
+              <div class="credit-detail-title">Vienna Symphonic Library (VSL)</div>
+              <p class="credit-detail-text">Official demo composer and video presenter for product launches and educational walkthroughs.</p>
+            </div>
+            <div class="credit-detail-block">
+              <div class="credit-detail-title">Sample Modeling</div>
+              <p class="credit-detail-text">Official demo composer showcasing expressive solo brass, woodwind, and string instruments.</p>
+            </div>
+            <div class="credit-detail-block">
+              <div class="credit-detail-title">Cinematic Studio Series</div>
+              <p class="credit-detail-text">Social media and community management alongside score showcases.</p>
+            </div>
+          </div>
+
+          <!-- Column 3: Stage & Game Scoring -->
+          <div class="credit-panel">
+            <h3>Stage &amp; Game Scoring</h3>
+            <p class="credit-sub">Original theatrical &amp; interactive scores</p>
+            <div class="credit-detail-block">
+              <div class="credit-detail-title">Over The Horizon</div>
+              <p class="credit-detail-text">Original stage musical composed in collaboration with writer Aron van Loenhout.</p>
+            </div>
+            <div class="credit-detail-block">
+              <div class="credit-detail-title">Odyssey of Sound</div>
+              <p class="credit-detail-text">Original interactive and game scoring work.</p>
+            </div>
+            <div class="credit-detail-block">
+              <div class="credit-detail-title">HSC &amp; Portfolio Mockups</div>
+              <p class="credit-detail-text">Full orchestral DAW realizations and score preparation for senior music students.</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <!-- Three Grounded Pillars -->
-      <div class="mt-11 grid grid-cols-1 gap-7 md:grid-cols-3">
-        <article class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-6 shadow-panel">
-          <h3 class="text-lg font-semibold text-white">Turn Ideas Into Finished Tracks</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-            Got a symphonic melody or a heavy trailer motif in your head? We focus on getting ideas into your DAW quickly without losing the feeling or momentum you started with.
-          </p>
-        </article>
+    <!-- 4. 1-ON-1 TUITION & PRICING -->
+    <section id="tuition" class="section">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-accent">/</span>03 &mdash; Tuition</p>
+        <h2 class="section-title">1-on-1 Composition Tuition &amp; Pricing</h2>
+        <p class="section-lead">
+          Practical, DAW-based sessions available online or in Sydney, tailored to orchestral-hybrid production, virtual mockups, and HSC Music composition.
+        </p>
 
-        <article class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-6 shadow-panel">
-          <h3 class="text-lg font-semibold text-white">Virtual Orchestration &amp; Mockups</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-            Drawing on official demo work for Vienna Symphonic Library and Sample Modeling, we cover MIDI CC phrasing, articulation transitions, and realistic room blending.
-          </p>
-        </article>
+        <!-- Three Grounded Pillars -->
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3>Turn Ideas Into Finished Tracks</h3>
+            <p>
+              Got a symphonic theme or a heavy trailer cue stuck in your head? I&rsquo;ll show you how to get those ideas out of your head and into your DAW quickly, without losing the energy or emotion you started with.
+            </p>
+          </article>
 
-        <article class="rounded-2xl border border-metallicRim bg-slateSurface/80 p-6 shadow-panel">
-          <h3 class="text-lg font-semibold text-white">Trailer Structure &amp; Industry Formatting</h3>
-          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-            Learn how trailer cues are paced and formatted for catalogs like Really Slow Motion, Brand X Music, and C&eacute;zame—including act builds, transitions, and stem organization.
-          </p>
-        </article>
-      </div>
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3>Virtual Orchestration &amp; Mockups</h3>
+            <p>
+              Drawing on my work as an official demo composer for Vienna Symphonic Library and Sample Modeling, we&rsquo;ll dig into practical MIDI CC phrasing, articulation switching, and mixing techniques to make your sample libraries sound cohesive, dynamic, and realistic.
+            </p>
+          </article>
 
-      <!-- Pricing & Session Options -->
-      <div class="mt-12">
-        <h3 class="text-xl font-bold text-white">Session Options &amp; Rates</h3>
-        <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div class="flex flex-col justify-between rounded-2xl border border-metallicRim bg-midnightNavy/90 p-6 shadow-panel">
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3>Trailer Structure &amp; Industry Formatting</h3>
+            <p>
+              Learn how commercial trailer tracks are actually built for catalogs like Really Slow Motion, Brand X Music, and C&eacute;zame. We&rsquo;ll cover three-act pacing, riser and hit placement, stem delivery, and writing to brief.
+            </p>
+          </article>
+        </div>
+
+        <!-- Transparent Pricing -->
+        <div class="pricing-header">
+          <h3>Session Rates &amp; HSC Mockup Packages</h3>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
             <div>
-              <div class="text-xs font-semibold tracking-wider text-blue-400 uppercase">Session Option</div>
-              <h4 class="mt-1.5 text-lg font-semibold text-white">Standard Session</h4>
-              <div class="mt-3 text-2xl font-bold text-white">
-                $90 AUD <span class="text-sm font-normal text-slate-400">/ 45 mins</span>
+              <div class="price-tag">1-on-1 Tuition</div>
+              <h4 class="price-name">Standard Session</h4>
+              <div class="price-amount">$90 AUD <small>/ 45 mins</small></div>
+              <p class="price-desc">
+                1-on-1 online or Sydney session covering composition, orchestration, MIDI mockup programming, or HSC portfolio mentoring.
+              </p>
+            </div>
+            <a href="#sign-up" class="price-link">Book Standard Session &rarr;</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <div class="price-tag">Tuition + Production</div>
+              <h4 class="price-name">Standard Session + HSC Virtual Mockup</h4>
+              <div class="price-amount">+$80 AUD <small>add-on</small></div>
+              <p class="price-desc">
+                Combines a 45-minute 1-on-1 session ($90 AUD) with a full professional DAW realization and realistic orchestral mockup of your HSC score using industry sample libraries.
+              </p>
+            </div>
+            <a href="#sign-up" class="price-link">Select Session + Mockup &rarr;</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="price-tag">Standalone Production</div>
+              <h4 class="price-name">HSC Virtual Mockup Enquiry</h4>
+              <div class="price-amount">+$80 AUD <small>mockup rate</small></div>
+              <p class="price-desc">
+                Standalone professional audio mockup production for HSC Music 1, Music 2, or Music Extension submissions.
+              </p>
+            </div>
+            <a href="#sign-up" class="price-link">Enquire About Mockup &rarr;</a>
+          </div>
+        </div>
+
+        <div class="booking-note">
+          <strong>Booking Process:</strong> Submit the Sign Up Form below with your preferred days/times (Sydney time). I reply via email within 24 hours to confirm your slot and send an invoice.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HORIZONTAL SCROLL SHOWCASE -->
+    <section id="visuals" class="section">
+      <div class="container">
+        <div class="showcase-top">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-accent">/</span>04 &mdash; Media &amp; Showcases</p>
+            <h2 class="section-title">Stage, Campaign &amp; Media Visuals</h2>
+            <p class="section-lead">
+              Scroll horizontally through stage artwork, official developer demos, and trailer scoring showcases.
+            </p>
+          </div>
+
+          <div class="scroll-controls">
+            <button type="button" id="scrollLeftBtn" class="scroll-btn" aria-label="Scroll left">&larr;</button>
+            <button type="button" id="scrollRightBtn" class="scroll-btn" aria-label="Scroll right">&rarr;</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Snap Scroll Track -->
+        <div id="showcaseTrack" class="horizontal-track" role="region" aria-label="Stage, Campaign and Media Visuals">
+
+          <!-- Card 1: Over The Horizon -->
+          <article class="showcase-card">
+            <div>
+              <div class="media-stage" id="stage-oth">
+                <span class="media-badge">STAGE MUSICAL</span>
+                <img
+                  src="assets/over-the-horizon.jpg"
+                  alt="Over The Horizon — Original Stage Musical & Promotional Artwork"
+                  onerror="this.style.display='none'; document.getElementById('fallback-oth').style.display='flex';"
+                />
+                <div id="fallback-oth" class="media-fallback" style="display: none;">
+                  <span class="fallback-code">ORIGINAL STAGE PRODUCTION</span>
+                  <div class="fallback-heading">Over The Horizon</div>
+                </div>
               </div>
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Focused 1-on-1 feedback, composition coaching, DAW arrangement, or HSC music guidance.
-              </p>
-            </div>
-            <a href="#sign-up" class="mt-6 inline-block text-sm font-semibold text-blue-400 hover:text-blue-300">
-              Select in Sign Up Form &rarr;
-            </a>
-          </div>
-
-          <div class="flex flex-col justify-between rounded-2xl border border-blue-400/40 bg-midnightNavy p-6 shadow-panel">
-            <div>
-              <div class="text-xs font-semibold tracking-wider text-blue-300 uppercase">Session + Mockup</div>
-              <h4 class="mt-1.5 text-lg font-semibold text-white">Standard Session + HSC Virtual Mockup</h4>
-              <div class="mt-3 text-2xl font-bold text-white">
-                +$80 AUD <span class="text-sm font-normal text-slate-400">add-on</span>
+              <div class="showcase-body">
+                <h4>Over The Horizon</h4>
+                <p>Original Stage Musical &amp; Promotional Artwork (with writer Aron van Loenhout).</p>
               </div>
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Pairs a 45-minute 1-on-1 session ($90 AUD base) with dedicated HSC virtual mockup work (+$80 AUD).
-              </p>
             </div>
-            <a href="#sign-up" class="mt-6 inline-block text-sm font-semibold text-blue-400 hover:text-blue-300">
-              Select in Sign Up Form &rarr;
-            </a>
-          </div>
+            <div class="showcase-footer">
+              <button type="button" class="mini-btn open-loader-btn" data-card="oth" data-default="assets/over-the-horizon.jpg">Set Image / Video</button>
+              <label class="mini-btn" style="cursor: pointer;">
+                Preview File
+                <input type="file" accept="image/*,video/*" data-upload="oth" style="display: none;" />
+              </label>
+            </div>
+          </article>
 
-          <div class="flex flex-col justify-between rounded-2xl border border-metallicRim bg-midnightNavy/90 p-6 shadow-panel">
+          <!-- Card 2: Vienna Symphonic Library -->
+          <article class="showcase-card">
             <div>
-              <div class="text-xs font-semibold tracking-wider text-blue-400 uppercase">Mockup Enquiry</div>
-              <h4 class="mt-1.5 text-lg font-semibold text-white">HSC Virtual Mockup Enquiry</h4>
-              <div class="mt-3 text-2xl font-bold text-white">
-                +$80 AUD <span class="text-sm font-normal text-slate-400">mockup rate</span>
+              <div class="media-stage" id="stage-vsl">
+                <span class="media-badge">OFFICIAL DEMO</span>
+                <video
+                  src="assets/vsl-demo.mp4"
+                  poster="assets/vsl.jpg"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  onerror="this.style.display='none'; document.getElementById('fallback-vsl').style.display='flex';"
+                ></video>
+                <div id="fallback-vsl" class="media-fallback" style="display: none;">
+                  <span class="fallback-code">VIENNA SYMPHONIC LIBRARY</span>
+                  <div class="fallback-heading">Official Demos &amp; Video Series</div>
+                </div>
               </div>
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Enquire specifically about HSC composition virtual mockups (+$80 AUD) and submission details.
-              </p>
+              <div class="showcase-body">
+                <h4>Vienna Symphonic Library</h4>
+                <p>Official Product Demos &amp; Educational Series — orchestral mockups and walkthroughs.</p>
+              </div>
             </div>
-            <a href="#sign-up" class="mt-6 inline-block text-sm font-semibold text-blue-400 hover:text-blue-300">
-              Select in Sign Up Form &rarr;
-            </a>
-          </div>
+            <div class="showcase-footer">
+              <button type="button" class="mini-btn open-loader-btn" data-card="vsl" data-default="assets/vsl-demo.mp4">Set Video / YouTube</button>
+              <label class="mini-btn" style="cursor: pointer;">
+                Preview File
+                <input type="file" accept="video/*,image/*" data-upload="vsl" style="display: none;" />
+              </label>
+            </div>
+          </article>
+
+          <!-- Card 3: Sample Modeling -->
+          <article class="showcase-card">
+            <div>
+              <div class="media-stage" id="stage-sm">
+                <span class="media-badge">OFFICIAL DEMO</span>
+                <video
+                  src="assets/sample-modeling-demo.mp4"
+                  poster="assets/sample-modeling.jpg"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  onerror="this.style.display='none'; document.getElementById('fallback-sm').style.display='flex';"
+                ></video>
+                <div id="fallback-sm" class="media-fallback" style="display: none;">
+                  <span class="fallback-code">SAMPLE MODELING</span>
+                  <div class="fallback-heading">Solo Brass &amp; Strings Demos</div>
+                </div>
+              </div>
+              <div class="showcase-body">
+                <h4>Sample Modeling</h4>
+                <p>Solo Brass &amp; Strings Demo Production — detailed CC phrasing and solo expression.</p>
+              </div>
+            </div>
+            <div class="showcase-footer">
+              <button type="button" class="mini-btn open-loader-btn" data-card="sm" data-default="assets/sample-modeling-demo.mp4">Set Video / YouTube</button>
+              <label class="mini-btn" style="cursor: pointer;">
+                Preview File
+                <input type="file" accept="video/*,image/*" data-upload="sm" style="display: none;" />
+              </label>
+            </div>
+          </article>
+
+          <!-- Card 4: Cinematic & Trailer Scoring -->
+          <article class="showcase-card">
+            <div>
+              <div class="media-stage" id="stage-score">
+                <span class="media-badge">TRAILER &amp; SCORE</span>
+                <img
+                  src="assets/cinematic-scoring.jpg"
+                  alt="Cinematic & Trailer Scoring — APM Music, Extreme Music & Really Slow Motion"
+                  onerror="this.style.display='none'; document.getElementById('fallback-score').style.display='flex';"
+                />
+                <div id="fallback-score" class="media-fallback" style="display: none;">
+                  <span class="fallback-code">CATALOGS &amp; TRAILERS</span>
+                  <div class="fallback-heading">Cinematic &amp; Trailer Scoring</div>
+                </div>
+              </div>
+              <div class="showcase-body">
+                <h4>Cinematic &amp; Trailer Scoring</h4>
+                <p>APM Music, Extreme Music &amp; Really Slow Motion — commercial trailer and screen releases.</p>
+              </div>
+            </div>
+            <div class="showcase-footer">
+              <button type="button" class="mini-btn open-loader-btn" data-card="score" data-default="assets/cinematic-scoring.jpg">Set Image / Video</button>
+              <label class="mini-btn" style="cursor: pointer;">
+                Preview File
+                <input type="file" accept="image/*,video/*" data-upload="score" style="display: none;" />
+              </label>
+            </div>
+          </article>
+
         </div>
 
-        <p class="mt-6 rounded-xl border border-metallicRim bg-slateSurface/60 px-5 py-4 text-sm text-slate-300 leading-relaxed">
-          <strong class="font-semibold text-white">Booking &amp; Invoicing Note:</strong> Sessions can run 1-on-1 online or in studio, including HSC composition guidance and virtual mockups. Once you submit the Sign Up Form, I reply by email within 24 hours to confirm your time slot and send an invoice.
-        </p>
+        <!-- Inline Media Source Input (No browser alert/prompt popups) -->
+        <div id="mediaLoaderBar" class="media-loader-bar">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+            <strong id="loaderLabel" style="font-size: 0.9rem;">Load Custom Image, MP4 Video, or YouTube URL</strong>
+            <button type="button" id="closeLoaderBtn" class="mini-btn">Close &times;</button>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 6px 0 0;">
+            Paste a GitHub repo path (e.g. <code>assets/vsl-demo.mp4</code>), a direct image/MP4 URL, or a YouTube link.
+          </p>
+          <form id="mediaLoaderForm" class="loader-row">
+            <input type="text" id="mediaUrlField" class="loader-input" placeholder="https://www.youtube.com/watch?v=... or assets/file.mp4" />
+            <button type="submit" class="btn-primary" style="padding: 10px 18px; font-size: 0.85rem;">Apply</button>
+          </form>
+          <p id="loaderFeedback" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-slate); margin: 8px 0 0; display: none;"></p>
+        </div>
       </div>
     </section>
 
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700/60 to-transparent"></div>
-    </div>
-
-    <!-- 5. Media Gallery & Showcases (Horizontal Scroll Track + Video Support) -->
-    <section id="media" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p class="text-xs font-semibold tracking-[0.18em] text-blue-400 uppercase">
-            Stage, Campaign &amp; Media Visuals &bull; Developer &amp; Score Showcases
-          </p>
-          <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-white">
-            Over The Horizon &bull; Vienna Symphonic Library &bull; Sample Modeling &bull; Cinematic Scoring
-          </h2>
-          <p class="mt-2.5 max-w-2xl text-sm sm:text-base text-slate-400 leading-relaxed">
-            Scroll horizontally through stage visuals, developer demos, and score showcases. Every card renders crisp fallback artwork immediately and supports playable video or custom GitHub Pages image/video paths.
+    <!-- 6. SIGN UP FORM -->
+    <section id="sign-up" class="section">
+      <div class="container">
+        <div style="max-width: 680px; margin: 0 auto; text-align: center;">
+          <p class="eyebrow"><span class="eyebrow-accent">/</span>05 &mdash; Booking</p>
+          <h2 class="section-title">Sign Up Form</h2>
+          <p class="section-lead" style="margin: 0 auto;">
+            Select your session type and preferred days/times (Sydney time). I&rsquo;ll reply within 24 hours to lock in your time and send an invoice.
           </p>
         </div>
 
-        <div class="flex items-center gap-2.5 self-start lg:self-auto">
-          <button
-            type="button"
-            id="mediaPrevBtn"
-            aria-label="Scroll media strip left"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-metallicRim bg-slateSurface text-slate-200 transition hover:border-blue-400/50 hover:text-white"
+        <div class="form-frame-wrapper">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSfR2vZT0KCrztmqwZJnwh6xkyfydJz9WuygaC7kAwcZjtja-g/viewform?embedded=true"
+            title="Composition Tuition Booking — James Hickey"
+            loading="lazy"
+            marginheight="0"
+            marginwidth="0"
           >
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            id="mediaNextBtn"
-            aria-label="Scroll media strip right"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-metallicRim bg-slateSurface text-slate-200 transition hover:border-blue-400/50 hover:text-white"
-          >
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+            Loading…
+          </iframe>
         </div>
-      </div>
-
-      <!-- Horizontal Scroll Track -->
-      <div id="mediaScrollTrack" class="scroll-strip mt-9" role="region" aria-label="Media gallery and showcases horizontal scroll track">
-
-        <!-- Slide 1: Over The Horizon & Promotional Artwork -->
-        <article class="media-slide overflow-hidden rounded-2xl border border-metallicRim bg-slateSurface shadow-panel flex flex-col justify-between">
-          <div>
-            <div id="media-frame-oth" class="relative h-48 w-full overflow-hidden bg-midnightNavy">
-              <canvas id="canvas-oth" class="block h-full w-full"></canvas>
-              <span class="pointer-events-none absolute top-3 left-3 rounded-md border border-blue-400/30 bg-voidBlack/75 px-2.5 py-1 text-[11px] font-medium text-blue-200">
-                Stage &amp; Campaign Visuals
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-base font-semibold text-white">Over The Horizon &amp; Promotional Artwork</h3>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-                Original musical with writer Aron van Loenhout — stage campaign identity and visual direction.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              data-media-card="oth"
-              data-source-type="path"
-              data-default-path="images/over-the-horizon.jpg"
-              class="load-custom-btn rounded-lg border border-metallicRim bg-midnightNavy px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-400/50 hover:text-white"
-            >
-              Load Image Path
-            </button>
-            <label class="cursor-pointer rounded-lg border border-blue-400/30 bg-blue-600/15 px-3 py-1.5 text-xs font-medium text-blue-200 transition hover:bg-blue-600 hover:text-white">
-              Preview File
-              <input type="file" accept="image/*,video/*" data-file-card="oth" class="sr-only" />
-            </label>
-          </div>
-        </article>
-
-        <!-- Slide 2: Vienna Symphonic Library Showcase (Video + Artwork Support) -->
-        <article class="media-slide overflow-hidden rounded-2xl border border-metallicRim bg-slateSurface shadow-panel flex flex-col justify-between">
-          <div>
-            <div id="media-frame-vsl" class="relative h-48 w-full overflow-hidden bg-midnightNavy">
-              <canvas id="canvas-vsl" class="block h-full w-full"></canvas>
-              <span class="pointer-events-none absolute top-3 left-3 rounded-md border border-blue-400/30 bg-voidBlack/75 px-2.5 py-1 text-[11px] font-medium text-blue-200">
-                Vienna Symphonic Library
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-base font-semibold text-white">VSL Official Demos &amp; Educational Video</h3>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-                Official product demonstrations, walkthroughs, and orchestral scoring videos.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              data-media-card="vsl"
-              data-source-type="video"
-              data-default-path="videos/vsl-demo.mp4"
-              class="load-custom-btn rounded-lg border border-metallicRim bg-midnightNavy px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-400/50 hover:text-white"
-            >
-              Load Video / URL
-            </button>
-            <label class="cursor-pointer rounded-lg border border-blue-400/30 bg-blue-600/15 px-3 py-1.5 text-xs font-medium text-blue-200 transition hover:bg-blue-600 hover:text-white">
-              Preview Video/Img
-              <input type="file" accept="video/*,image/*" data-file-card="vsl" class="sr-only" />
-            </label>
-          </div>
-        </article>
-
-        <!-- Slide 3: Sample Modeling Showcase -->
-        <article class="media-slide overflow-hidden rounded-2xl border border-metallicRim bg-slateSurface shadow-panel flex flex-col justify-between">
-          <div>
-            <div id="media-frame-sm" class="relative h-48 w-full overflow-hidden bg-midnightNavy">
-              <canvas id="canvas-sm" class="block h-full w-full"></canvas>
-              <span class="pointer-events-none absolute top-3 left-3 rounded-md border border-blue-400/30 bg-voidBlack/75 px-2.5 py-1 text-[11px] font-medium text-blue-200">
-                Sample Modeling
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-base font-semibold text-white">Sample Modeling Official Demos</h3>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-                Expressive solo brass, woodwind, and string articulation showcases with detailed CC control.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              data-media-card="sm"
-              data-source-type="video"
-              data-default-path="videos/sample-modeling-demo.mp4"
-              class="load-custom-btn rounded-lg border border-metallicRim bg-midnightNavy px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-400/50 hover:text-white"
-            >
-              Load Video / URL
-            </button>
-            <label class="cursor-pointer rounded-lg border border-blue-400/30 bg-blue-600/15 px-3 py-1.5 text-xs font-medium text-blue-200 transition hover:bg-blue-600 hover:text-white">
-              Preview Video/Img
-              <input type="file" accept="video/*,image/*" data-file-card="sm" class="sr-only" />
-            </label>
-          </div>
-        </article>
-
-        <!-- Slide 4: Cinematic Scoring & Trailer Showcases -->
-        <article class="media-slide overflow-hidden rounded-2xl border border-metallicRim bg-slateSurface shadow-panel flex flex-col justify-between">
-          <div>
-            <div id="media-frame-score" class="relative h-48 w-full overflow-hidden bg-midnightNavy">
-              <canvas id="canvas-score" class="block h-full w-full"></canvas>
-              <span class="pointer-events-none absolute top-3 left-3 rounded-md border border-blue-400/30 bg-voidBlack/75 px-2.5 py-1 text-[11px] font-medium text-blue-200">
-                Cinematic Scoring
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-base font-semibold text-white">Cinematic Scoring, Games &amp; Trailers</h3>
-              <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">
-                Trailer cues, Cinematic Studio Series features, Odyssey of Sound, and screen scores.
-              </p>
-            </div>
-          </div>
-          <div class="px-5 pb-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              data-media-card="score"
-              data-source-type="path"
-              data-default-path="images/cinematic-score.jpg"
-              class="load-custom-btn rounded-lg border border-metallicRim bg-midnightNavy px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-400/50 hover:text-white"
-            >
-              Load Image / Video
-            </button>
-            <label class="cursor-pointer rounded-lg border border-blue-400/30 bg-blue-600/15 px-3 py-1.5 text-xs font-medium text-blue-200 transition hover:bg-blue-600 hover:text-white">
-              Preview File
-              <input type="file" accept="image/*,video/*" data-file-card="score" class="sr-only" />
-            </label>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Inline Source Input Bar (replaces native alert/prompt popups) -->
-      <div id="mediaSourceDrawer" class="mt-6 hidden rounded-2xl border border-blue-400/35 bg-midnightNavy p-5 shadow-panel">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div class="text-sm font-semibold text-white" id="mediaDrawerTitle">
-            Set Custom Image, MP4 Video, or YouTube URL
-          </div>
-          <button
-            type="button"
-            id="closeMediaDrawerBtn"
-            class="self-start sm:self-auto text-xs font-medium text-slate-400 hover:text-white"
-          >
-            Close &times;
-          </button>
-        </div>
-        <p class="mt-1 text-xs text-slate-400">
-          Enter a relative path in your GitHub repo (e.g. <code class="text-blue-300">images/oth.jpg</code> or <code class="text-blue-300">videos/vsl.mp4</code>), a direct image/MP4 URL, or a YouTube link. If a file cannot load, the artwork fallback stays intact.
-        </p>
-        <form id="mediaSourceForm" class="mt-3.5 flex flex-col gap-3 sm:flex-row">
-          <input
-            type="text"
-            id="mediaUrlInput"
-            placeholder="e.g. videos/vsl-demo.mp4 or https://www.youtube.com/watch?v=..."
-            class="flex-1 rounded-xl border border-metallicRim bg-voidBlack px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 focus:outline-none"
-          />
-          <button
-            type="submit"
-            class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
-          >
-            Apply Media
-          </button>
-          <button
-            type="button"
-            id="resetMediaCardBtn"
-            class="rounded-xl border border-metallicRim bg-slateSurface px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:text-white"
-          >
-            Reset Artwork
-          </button>
-        </form>
-        <p id="mediaStatusMessage" class="mt-2.5 text-xs text-blue-300 hidden"></p>
-      </div>
-    </section>
-
-    <div class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700/60 to-transparent"></div>
-    </div>
-
-    <!-- 6. Sign Up Form Section -->
-    <section id="sign-up" class="mx-auto max-w-4xl px-5 py-20 sm:px-8 sm:py-28">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="text-xs font-semibold tracking-[0.18em] text-blue-400 uppercase">Booking &amp; Enquiries</p>
-        <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-white">
-          Sign Up Form
-        </h2>
-        <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-          Book a Standard Session ($90 AUD / 45 mins), Standard Session + HSC Virtual Mockup (+$80 AUD), or an HSC Virtual Mockup Enquiry (+$80 AUD). Replies and invoices are sent by email within 24 hours.
-        </p>
-      </div>
-
-      <div class="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-metallicRim bg-slateSurface/90 p-3 sm:p-5 shadow-panel">
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSfR2vZT0KCrztmqwZJnwh6xkyfydJz9WuygaC7kAwcZjtja-g/viewform?embedded=true"
-          title="Composition Tuition Booking — James Hickey"
-          class="h-[1020px] sm:h-[960px] w-full rounded-xl border-0 bg-slate-950"
-          loading="lazy"
-          marginheight="0"
-          marginwidth="0"
-        >
-          Loading booking form…
-        </iframe>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-metallicRim bg-midnightNavy/80">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-center sm:flex-row sm:px-8 sm:text-left">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div>
-        <p class="text-sm font-medium text-slate-200">
-          James Hickey &mdash; Trailer Composer and Composition Tutor
-        </p>
-        <p class="mt-1 text-xs text-slate-400">
-          Sydney Conservatorium of Music &bull; University of Sydney &bull; &copy; <span id="yearDisplay">2026</span> James Hickey
-        </p>
+        <p class="footer-title">James Hickey &mdash; Trailer Composer and Composition Tutor</p>
+        <p class="footer-meta">Sydney Conservatorium of Music &bull; University of Sydney &bull; &copy; <span id="copyrightYear">2026</span> James Hickey</p>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 text-sm text-slate-400">
-        <a href="#who-am-i" class="transition hover:text-white">Who I Am</a>
-        <a href="#credits" class="transition hover:text-white">Credits</a>
-        <a href="#tuition" class="transition hover:text-white">Pricing</a>
-        <a href="#sign-up" class="transition hover:text-blue-400">Sign Up</a>
+      <div class="footer-links">
+        <a href="#who-am-i">Who I Am</a>
+        <a href="#credits">Credits</a>
+        <a href="#tuition">Tuition &amp; Pricing</a>
+        <a href="#sign-up">Sign Up Form</a>
       </div>
     </div>
   </footer>
 
   <script>
-    /* Render geometric metallic/navy fallback artwork onto each card canvas and wire interactive media & scroll controls */
     (function () {
-      var activeCardId = null;
+      var yearEl = document.getElementById('copyrightYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
 
-      var cardMeta = {
-        oth: {
-          title: 'Over The Horizon & Promotional Artwork',
-          accent: '#60a5fa',
-          secondary: '#94a3b8',
-          label: 'OVER THE HORIZON',
-          sub: 'Stage Production & Campaign Key Art',
-          mode: 'waves',
-        },
-        vsl: {
-          title: 'VSL Official Demos & Educational Video',
-          accent: '#3b82f6',
-          secondary: '#cbd5e1',
-          label: 'VIENNA SYMPHONIC LIBRARY',
-          sub: 'Official Demos & Scoring Walkthroughs',
-          mode: 'bars',
-        },
-        sm: {
-          title: 'Sample Modeling Official Demos',
-          accent: '#38bdf8',
-          secondary: '#94a3b8',
-          label: 'SAMPLE MODELING',
-          sub: 'Solo Brass, Woodwind & Strings',
-          mode: 'curve',
-        },
-        score: {
-          title: 'Cinematic Scoring, Games & Trailers',
-          accent: '#60a5fa',
-          secondary: '#64748b',
-          label: 'CINEMATIC SCORING',
-          sub: 'Trailers • Odyssey of Sound • Screen',
-          mode: 'grid',
-        },
+      /* ------------------------------------------------------------------------
+         1. RELIABLE HERO BACKGROUND VIDEO INITIALIZATION & PLAY/PAUSE CONTROL
+         ------------------------------------------------------------------------ */
+      var bgVideo = document.getElementById('heroBgVideo');
+      var toggleBtn = document.getElementById('toggleBgVideoBtn');
+
+      if (bgVideo) {
+        bgVideo.muted = true;
+        bgVideo.defaultMuted = true;
+        bgVideo.playsInline = true;
+
+        var attemptPlay = function () {
+          var playPromise = bgVideo.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(function () {
+              /* Autoplay blocked by browser power-saving mode: retry on first user interaction */
+              var resumeOnTouch = function () {
+                bgVideo.play().catch(function () {});
+                window.removeEventListener('pointerdown', resumeOnTouch);
+              };
+              window.addEventListener('pointerdown', resumeOnTouch, { once: true });
+            });
+          }
+        };
+
+        if (bgVideo.readyState >= 2) {
+          attemptPlay();
+        } else {
+          bgVideo.addEventListener('loadeddata', attemptPlay, { once: true });
+        }
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            if (bgVideo.paused) {
+              bgVideo.play().catch(function () {});
+              toggleBtn.textContent = 'PAUSE BG';
+            } else {
+              bgVideo.pause();
+              toggleBtn.textContent = 'PLAY BG';
+            }
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         2. HORIZONTAL SCROLL SHOWCASE CONTROLS
+         ------------------------------------------------------------------------ */
+      var track = document.getElementById('showcaseTrack');
+      var leftBtn = document.getElementById('scrollLeftBtn');
+      var rightBtn = document.getElementById('scrollRightBtn');
+
+      if (track && leftBtn && rightBtn) {
+        leftBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -350, behavior: 'smooth' });
+        });
+        rightBtn.addEventListener('click', function () {
+          track.scrollBy({ left: 350, behavior: 'smooth' });
+        });
+      }
+
+      /* Ensure video cards in the showcase show their clean fallback if local MP4s aren't uploaded yet */
+      ['vsl', 'sm'].forEach(function (id) {
+        var stage = document.getElementById('stage-' + id);
+        if (!stage) return;
+        var vid = stage.querySelector('video');
+        var fb = document.getElementById('fallback-' + id);
+        if (vid && fb) {
+          vid.addEventListener('error', function () {
+            vid.style.display = 'none';
+            fb.style.display = 'flex';
+          });
+          /* Also trigger fallback if no playable source resolves */
+          var sources = vid.querySelectorAll('source');
+          if (sources.length === 0 && !vid.getAttribute('src')) {
+            vid.style.display = 'none';
+            fb.style.display = 'flex';
+          }
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         3. CUSTOM IMAGE / VIDEO / YOUTUBE LOADER FOR SHOWCASE CARDS
+         ------------------------------------------------------------------------ */
+      var activeCard = null;
+      var loaderBar = document.getElementById('mediaLoaderBar');
+      var loaderLabel = document.getElementById('loaderLabel');
+      var urlField = document.getElementById('mediaUrlField');
+      var feedback = document.getElementById('loaderFeedback');
+
+      var badgeNames = {
+        oth: 'STAGE MUSICAL',
+        vsl: 'OFFICIAL DEMO',
+        sm: 'OFFICIAL DEMO',
+        score: 'TRAILER & SCORE'
       };
 
-      /* Draw crisp responsive canvas artwork so no card is ever an empty broken box */
-      function renderCardCanvas(cardId) {
-        try {
-          var meta = cardMeta[cardId];
-          var canvas = document.getElementById('canvas-' + cardId);
-          if (!meta || !canvas) return;
-
-          var parent = canvas.parentElement;
-          var rect = parent ? parent.getBoundingClientRect() : { width: 350, height: 192 };
-          var width = Math.max(240, Math.round(rect.width || 350));
-          var height = Math.max(160, Math.round(rect.height || 192));
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-          canvas.width = width * dpr;
-          canvas.height = height * dpr;
-
-          var ctx = canvas.getContext('2d');
-          if (!ctx) return;
-          ctx.scale(dpr, dpr);
-
-          var grad = ctx.createLinearGradient(0, 0, width, height);
-          grad.addColorStop(0, '#091428');
-          grad.addColorStop(0.55, '#070c18');
-          grad.addColorStop(1, '#03050a');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, width, height);
-
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
-          ctx.lineWidth = 1;
-          for (var gx = 24; gx < width; gx += 32) {
-            ctx.beginPath();
-            ctx.moveTo(gx, 0);
-            ctx.lineTo(gx, height);
-            ctx.stroke();
-          }
-
-          if (meta.mode === 'waves') {
-            ctx.strokeStyle = meta.accent;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            for (var x = 0; x <= width; x += 6) {
-              var y = height * 0.56 + Math.sin(x * 0.025) * 18 + Math.cos(x * 0.012) * 8;
-              if (x === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            ctx.stroke();
-          } else if (meta.mode === 'bars') {
-            var barCount = 18;
-            var gap = 6;
-            var totalW = barCount * 10 + (barCount - 1) * gap;
-            var startX = Math.max(20, (width - totalW) / 2);
-            for (var i = 0; i < barCount; i++) {
-              var bh = 16 + Math.abs(Math.sin(i * 0.55)) * 42;
-              ctx.fillStyle = i % 2 === 0 ? 'rgba(59, 130, 246, 0.72)' : 'rgba(148, 163, 184, 0.35)';
-              ctx.fillRect(startX + i * (10 + gap), height * 0.74 - bh, 10, bh);
-            }
-          } else if (meta.mode === 'curve') {
-            ctx.strokeStyle = meta.accent;
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            for (var cx = 0; cx <= width; cx += 4) {
-              var cy = height * 0.56 + Math.sin(cx * 0.045) * 20;
-              if (cx === 0) ctx.moveTo(cx, cy);
-              else ctx.lineTo(cx, cy);
-            }
-            ctx.stroke();
-          } else {
-            ctx.strokeStyle = 'rgba(96, 165, 250, 0.45)';
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(20, height * 0.42, width - 40, 34);
-            ctx.fillStyle = 'rgba(59, 130, 246, 0.25)';
-            ctx.fillRect(22, height * 0.44, Math.min(width - 44, (width - 40) * 0.65), 30);
-          }
-
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = '600 13px Inter, sans-serif';
-          ctx.fillText(meta.label, 20, height - 30);
-
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '400 11px Inter, sans-serif';
-          ctx.fillText(meta.sub, 20, height - 13);
-        } catch (err) {
-          console.error('Canvas draw error for ' + cardId + ':', err);
-        }
+      function getYouTubeId(input) {
+        var m = input.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        return m ? m[1] : null;
       }
 
-      /* Extract YouTube ID if user pastes a watch or share URL */
-      function parseYouTubeId(url) {
-        if (!url) return null;
-        var match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-        return match ? match[1] : null;
-      }
-
-      /* Apply custom URL/path or uploaded file into a card's media frame */
-      function applyMediaSource(cardId, rawSource, fileObj) {
-        var frame = document.getElementById('media-frame-' + cardId);
-        var statusEl = document.getElementById('mediaStatusMessage');
-        var meta = cardMeta[cardId];
-        if (!frame || !meta) return;
-
-        var badgeHtml =
-          '<span class="pointer-events-none absolute top-3 left-3 z-10 rounded-md border border-blue-400/30 bg-voidBlack/80 px-2.5 py-1 text-[11px] font-medium text-blue-200">' +
-          meta.label +
-          '</span>';
+      function setCardMedia(cardId, src, fileObj) {
+        var stage = document.getElementById('stage-' + cardId);
+        if (!stage) return;
+        var badge = '<span class="media-badge">' + (badgeNames[cardId] || 'SHOWCASE') + '</span>';
 
         if (fileObj) {
-          var objectUrl = URL.createObjectURL(fileObj);
-          if (fileObj.type && fileObj.type.startsWith('video/')) {
-            frame.innerHTML =
-              badgeHtml +
-              '<video src="' + objectUrl + '" controls playsinline class="h-full w-full object-cover bg-black"></video>';
+          var blobUrl = URL.createObjectURL(fileObj);
+          if (fileObj.type && fileObj.type.indexOf('video/') === 0) {
+            stage.innerHTML = badge + '<video src="' + blobUrl + '" controls playsinline></video>';
           } else {
-            frame.innerHTML =
-              badgeHtml +
-              '<img src="' + objectUrl + '" alt="' + meta.title + '" class="h-full w-full object-cover" />';
+            stage.innerHTML = badge + '<img src="' + blobUrl + '" alt="Showcase preview" />';
           }
-          if (statusEl) {
-            statusEl.textContent = 'Loaded local preview: ' + fileObj.name;
-            statusEl.classList.remove('hidden');
+          if (feedback) {
+            feedback.textContent = 'Loaded local file: ' + fileObj.name;
+            feedback.style.display = 'block';
           }
           return;
         }
 
-        var trimmed = (rawSource || '').trim();
-        if (!trimmed) {
-          resetCardToArtwork(cardId);
-          return;
-        }
+        var clean = (src || '').trim();
+        if (!clean) return;
 
-        var ytId = parseYouTubeId(trimmed);
-        if (ytId) {
-          frame.innerHTML =
-            badgeHtml +
-            '<iframe src="https://www.youtube.com/embed/' + ytId + '" title="' + meta.title +
-            '" class="h-full w-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-          if (statusEl) {
-            statusEl.textContent = 'Embedded YouTube video (' + ytId + ').';
-            statusEl.classList.remove('hidden');
+        var yt = getYouTubeId(clean);
+        if (yt) {
+          stage.innerHTML = badge +
+            '<iframe src="https://www.youtube.com/embed/' + yt + '" title="Showcase Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+          if (feedback) {
+            feedback.textContent = 'Embedded YouTube video.';
+            feedback.style.display = 'block';
           }
           return;
         }
 
-        var isVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(trimmed);
-        if (isVideo) {
-          var videoEl = document.createElement('video');
-          videoEl.src = trimmed;
-          videoEl.controls = true;
-          videoEl.playsInline = true;
-          videoEl.className = 'h-full w-full object-cover bg-black';
-          videoEl.addEventListener('error', function () {
-            resetCardToArtwork(cardId);
-            if (statusEl) {
-              statusEl.textContent = 'Could not load video "' + trimmed + '" — kept fallback artwork.';
-              statusEl.classList.remove('hidden');
-            }
-          });
-          frame.innerHTML = badgeHtml;
-          frame.appendChild(videoEl);
-          if (statusEl) {
-            statusEl.textContent = 'Set video source: ' + trimmed;
-            statusEl.classList.remove('hidden');
-          }
+        if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(clean)) {
+          stage.innerHTML = badge + '<video src="' + clean + '" controls playsinline></video>';
         } else {
-          var imgEl = document.createElement('img');
-          imgEl.src = trimmed;
-          imgEl.alt = meta.title;
-          imgEl.className = 'h-full w-full object-cover';
-          imgEl.addEventListener('error', function () {
-            resetCardToArtwork(cardId);
-            if (statusEl) {
-              statusEl.textContent = 'Could not load image "' + trimmed + '" — kept fallback artwork.';
-              statusEl.classList.remove('hidden');
-            }
-          });
-          frame.innerHTML = badgeHtml;
-          frame.appendChild(imgEl);
-          if (statusEl) {
-            statusEl.textContent = 'Set image source: ' + trimmed;
-            statusEl.classList.remove('hidden');
-          }
+          stage.innerHTML = badge + '<img src="' + clean + '" alt="Showcase media" />';
+        }
+
+        if (feedback) {
+          feedback.textContent = 'Applied source: ' + clean;
+          feedback.style.display = 'block';
         }
       }
 
-      function resetCardToArtwork(cardId) {
-        var frame = document.getElementById('media-frame-' + cardId);
-        var meta = cardMeta[cardId];
-        if (!frame || !meta) return;
-        frame.innerHTML =
-          '<canvas id="canvas-' + cardId + '" class="block h-full w-full"></canvas>' +
-          '<span class="pointer-events-none absolute top-3 left-3 rounded-md border border-blue-400/30 bg-voidBlack/75 px-2.5 py-1 text-[11px] font-medium text-blue-200">' +
-          meta.label +
-          '</span>';
-        renderCardCanvas(cardId);
+      document.querySelectorAll('.open-loader-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCard = btn.getAttribute('data-card');
+          var def = btn.getAttribute('data-default') || '';
+          if (loaderBar && urlField) {
+            loaderBar.classList.add('open');
+            urlField.value = def;
+            if (feedback) feedback.style.display = 'none';
+            urlField.focus();
+          }
+        });
+      });
+
+      var closeLoader = document.getElementById('closeLoaderBtn');
+      if (closeLoader && loaderBar) {
+        closeLoader.addEventListener('click', function () {
+          loaderBar.classList.remove('open');
+        });
       }
 
-      function initApp() {
-        try {
-          var yearEl = document.getElementById('yearDisplay');
-          if (yearEl) {
-            yearEl.textContent = String(new Date().getFullYear());
+      var loaderForm = document.getElementById('mediaLoaderForm');
+      if (loaderForm && urlField) {
+        loaderForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (activeCard) {
+            setCardMedia(activeCard, urlField.value, null);
           }
-
-          Object.keys(cardMeta).forEach(function (id) {
-            renderCardCanvas(id);
-          });
-
-          window.addEventListener('resize', function () {
-            Object.keys(cardMeta).forEach(function (id) {
-              if (document.getElementById('canvas-' + id)) {
-                renderCardCanvas(id);
-              }
-            });
-          });
-
-          var track = document.getElementById('mediaScrollTrack');
-          var prevBtn = document.getElementById('mediaPrevBtn');
-          var nextBtn = document.getElementById('mediaNextBtn');
-          if (track && prevBtn && nextBtn) {
-            var step = function () {
-              return Math.max(280, Math.round(track.clientWidth * 0.75));
-            };
-            prevBtn.addEventListener('click', function () {
-              track.scrollBy({ left: -step(), behavior: 'smooth' });
-            });
-            nextBtn.addEventListener('click', function () {
-              track.scrollBy({ left: step(), behavior: 'smooth' });
-            });
-          }
-
-          var drawer = document.getElementById('mediaSourceDrawer');
-          var drawerTitle = document.getElementById('mediaDrawerTitle');
-          var urlInput = document.getElementById('mediaUrlInput');
-          var statusMsg = document.getElementById('mediaStatusMessage');
-
-          document.querySelectorAll('.load-custom-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              activeCardId = btn.getAttribute('data-media-card');
-              var defaultPath = btn.getAttribute('data-default-path') || '';
-              if (drawer && drawerTitle && urlInput) {
-                drawerTitle.textContent = 'Set Media Source — ' + (cardMeta[activeCardId] ? cardMeta[activeCardId].title : '');
-                urlInput.value = defaultPath;
-                if (statusMsg) statusMsg.classList.add('hidden');
-                drawer.classList.remove('hidden');
-                urlInput.focus();
-              }
-            });
-          });
-
-          var closeBtn = document.getElementById('closeMediaDrawerBtn');
-          if (closeBtn && drawer) {
-            closeBtn.addEventListener('click', function () {
-              drawer.classList.add('hidden');
-            });
-          }
-
-          var sourceForm = document.getElementById('mediaSourceForm');
-          if (sourceForm && urlInput) {
-            sourceForm.addEventListener('submit', function (e) {
-              e.preventDefault();
-              if (activeCardId) {
-                applyMediaSource(activeCardId, urlInput.value, null);
-              }
-            });
-          }
-
-          var resetBtn = document.getElementById('resetMediaCardBtn');
-          if (resetBtn) {
-            resetBtn.addEventListener('click', function () {
-              if (activeCardId) {
-                if (urlInput) urlInput.value = '';
-                resetCardToArtwork(activeCardId);
-                if (statusMsg) {
-                  statusMsg.textContent = 'Restored fallback artwork.';
-                  statusMsg.classList.remove('hidden');
-                }
-              }
-            });
-          }
-
-          document.querySelectorAll('input[type="file"][data-file-card]').forEach(function (input) {
-            input.addEventListener('change', function () {
-              var cardId = input.getAttribute('data-file-card');
-              var file = input.files && input.files[0];
-              if (cardId && file) {
-                applyMediaSource(cardId, '', file);
-              }
-            });
-          });
-        } catch (err) {
-          console.error('Page initialization error:', err);
-        }
+        });
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
-      }
+      document.querySelectorAll('input[type="file"][data-upload]').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          var card = inp.getAttribute('data-upload');
+          var file = inp.files && inp.files[0];
+          if (card && file) {
+            if (loaderBar) loaderBar.classList.add('open');
+            setCardMedia(card, '', file);
+          }
+        });
+      });
     })();
   </script>
 </body>
