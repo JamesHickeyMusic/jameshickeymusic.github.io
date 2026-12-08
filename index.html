@@ -18,7 +18,7 @@
             overflow-x: hidden;
         }
 
-        /* Faint Ambient Background Video */
+        /* Faint Ambient Background Video (51s loop) */
         .bg-video-wrap {
             position: fixed;
             top: 0;
@@ -366,10 +366,10 @@
 </head>
 <body>
 
-    <!-- Faint Looping Background Video -->
+    <!-- Faint Looping 51s Background Video -->
     <div class="bg-video-wrap">
-        <video autoplay muted loop playsinline>
-            <source src="bg-video.mp4" type="video/mp4">
+        <video id="bgVideo" autoplay muted loop playsinline preload="auto">
+            <source src="videobg(1).mp4" type="video/mp4">
         </video>
         <div class="bg-video-overlay"></div>
     </div>
@@ -549,6 +549,18 @@
             </div>
         </div>
     </section>
+
+    <script>
+        (function () {
+            const video = document.getElementById("bgVideo");
+            if (!video) return;
+            video.muted = true;
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(function () {});
+            }
+        })();
+    </script>
 
 </body>
 </html>
