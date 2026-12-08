@@ -314,12 +314,47 @@
       border-color: rgba(255, 255, 255, 0.35);
     }
 
-    .video-toggle-btn {
+    /* Background HUD status + play/pause control */
+    .hero-bg-hud {
       position: absolute;
       right: 24px;
       bottom: 24px;
       z-index: 3;
-      background: rgba(10, 10, 12, 0.82);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hero-bg-status {
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-slate);
+      flex-shrink: 0;
+    }
+
+    .status-dot.paused {
+      background-color: var(--text-muted);
+    }
+
+    .video-toggle-btn {
+      background: rgba(10, 10, 12, 0.85);
       border: 1px solid var(--border-hairline);
       color: var(--text-secondary);
       font-family: var(--font-mono);
@@ -958,26 +993,28 @@
   </header>
 
   <main>
-    <!-- 1. HERO SECTION WITH BACKGROUND VIDEO -->
+    <!-- 1. HERO SECTION WITH PROCEDURAL SCORE CANVAS & OPTIONAL LOCAL MP4 -->
     <section id="top" class="hero">
       <div class="hero-video-wrap" aria-hidden="true">
+        <!-- Live animated procedural cinematic score waveform, harmonic staff & embers -->
+        <canvas id="heroScoreCanvas" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+
         <!--
-          GITHUB PAGES VIDEO SETUP:
-          1. Place your own MP4 file at `assets/hero-bg.mp4` in your repository for instant local playback.
-          2. If `assets/hero-bg.mp4` is not present yet, the browser automatically falls back to the verified dark studio/orchestral stream below.
+          OPTIONAL LOCAL VIDEO OVERLAY:
+          Add `./assets/hero-bg.mp4` or `./hero-bg.mp4` to your repository if you want a local MP4
+          blended over the live procedural score backdrop. No broken external video URLs are used.
         -->
         <video
           id="heroBgVideo"
           class="hero-bg-video"
-          autoplay
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
+          style="position: relative; z-index: 1; display: none;"
         >
-          <source src="assets/hero-bg.mp4" type="video/mp4" />
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-pianist-playing-on-a-grand-piano-42882-large.mp4" type="video/mp4" />
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-violinist-playing-in-a-dark-studio-41615-large.mp4" type="video/mp4" />
+          <source src="./assets/hero-bg.mp4" type="video/mp4" />
+          <source src="./hero-bg.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
@@ -993,9 +1030,15 @@
         </div>
       </div>
 
-      <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or play background video">
-        PAUSE BG
-      </button>
+      <div class="hero-bg-hud">
+        <span id="heroBgStatus" class="hero-bg-status" role="status" aria-live="polite">
+          <span id="heroStatusDot" class="status-dot"></span>
+          <span id="heroStatusText">LIVE PROCEDURAL SCORE BACKDROP</span>
+        </span>
+        <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or resume hero background">
+          PAUSE BG
+        </button>
+      </div>
     </section>
 
     <!-- 2. WHO AM I & CREDENTIALS -->
@@ -1409,48 +1452,265 @@
       }
 
       /* ------------------------------------------------------------------------
-         1. RELIABLE HERO BACKGROUND VIDEO INITIALIZATION & PLAY/PAUSE CONTROL
+         1. PROCEDURAL CINEMATIC SCORE CANVAS + OPTIONAL LOCAL MP4 SYNC
          ------------------------------------------------------------------------ */
       var bgVideo = document.getElementById('heroBgVideo');
+      var scoreCanvas = document.getElementById('heroScoreCanvas');
       var toggleBtn = document.getElementById('toggleBgVideoBtn');
+      var statusText = document.getElementById('heroStatusText');
+      var statusDot = document.getElementById('heroStatusDot');
 
+      var bgPaused = false;
+      var localVideoActive = false;
+      var animFrameId = null;
+      var simTime = 0;
+      var lastTimestamp = null;
+      var embers = [];
+
+      function updateBgStatusLabel() {
+        if (!statusText || !statusDot) return;
+        statusDot.classList.toggle('paused', bgPaused);
+        if (localVideoActive) {
+          statusText.textContent = bgPaused
+            ? 'LOCAL MP4 + SCORE PAUSED'
+            : 'LOCAL MP4 + PROCEDURAL SCORE ACTIVE';
+        } else {
+          statusText.textContent = bgPaused
+            ? 'PROCEDURAL SCORE PAUSED'
+            : 'LIVE PROCEDURAL SCORE BACKDROP (NO MP4 NEEDED)';
+        }
+        if (toggleBtn) {
+          toggleBtn.textContent = bgPaused ? 'RESUME BG' : 'PAUSE BG';
+        }
+      }
+
+      function initEmbers(width, height) {
+        var count = Math.max(24, Math.min(64, Math.floor((width * height) / 22000)));
+        embers = [];
+        for (var i = 0; i < count; i++) {
+          embers.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -(8 + Math.random() * 20),
+            radius: 0.8 + Math.random() * 1.8,
+            alpha: 0.14 + Math.random() * 0.36,
+            phase: Math.random() * Math.PI * 2,
+            isSlate: Math.random() > 0.72
+          });
+        }
+      }
+
+      function resizeScoreCanvas() {
+        if (!scoreCanvas || !scoreCanvas.parentElement) return;
+        var rect = scoreCanvas.parentElement.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = Math.max(1, Math.floor(rect.width));
+        var h = Math.max(1, Math.floor(rect.height));
+        scoreCanvas.width = Math.floor(w * dpr);
+        scoreCanvas.height = Math.floor(h * dpr);
+        var ctx = scoreCanvas.getContext('2d');
+        if (ctx) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        if (embers.length === 0) {
+          initEmbers(w, h);
+        }
+      }
+
+      function renderProceduralScore(dt) {
+        if (!scoreCanvas) return;
+        var ctx = scoreCanvas.getContext('2d');
+        if (!ctx) return;
+
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = scoreCanvas.width / dpr;
+        var h = scoreCanvas.height / dpr;
+        if (w <= 0 || h <= 0) return;
+
+        if (!bgPaused) {
+          simTime += dt;
+        }
+
+        /* Subtle dark charcoal/obsidian motion wash */
+        var grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#060608');
+        grad.addColorStop(0.5, '#0b0c10');
+        grad.addColorStop(1, '#050507');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        /* Subtle dark smoke/ember ambient glow */
+        var pulse = 0.5 + 0.5 * Math.sin(simTime * 0.65);
+        var glow = ctx.createRadialGradient(
+          w * (0.52 + 0.08 * Math.sin(simTime * 0.25)),
+          h * 0.48,
+          20,
+          w * 0.5,
+          h * 0.5,
+          Math.max(w, h) * 0.58
+        );
+        glow.addColorStop(0, 'rgba(56, 189, 248, ' + (0.045 + pulse * 0.035).toFixed(3) + ')');
+        glow.addColorStop(0.55, 'rgba(228, 228, 231, 0.025)');
+        glow.addColorStop(1, 'rgba(5, 5, 6, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        /* Orchestral harmonic five-line staff bands */
+        var staffCenterY = h * 0.52;
+        var lineSpacing = Math.max(9, Math.min(15, h * 0.022));
+        for (var s = -2; s <= 2; s++) {
+          ctx.beginPath();
+          var baseLineY = staffCenterY + s * lineSpacing;
+          for (var x = 0; x <= w; x += 16) {
+            var harmonic =
+              Math.sin(x * 0.0042 + simTime * 0.9 + s * 0.35) * (6 + s * 1.4) +
+              Math.cos(x * 0.011 - simTime * 1.45) * 3.5;
+            var y = baseLineY + harmonic;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = s === 0
+            ? 'rgba(228, 228, 231, 0.14)'
+            : 'rgba(161, 161, 170, 0.075)';
+          ctx.lineWidth = s === 0 ? 1.15 : 0.85;
+          ctx.stroke();
+        }
+
+        /* Cinematic score waveform envelope (low brass / sub / strings pulse) */
+        var waveSteps = Math.max(90, Math.floor(w / 10));
+        var stepWidth = w / waveSteps;
+        for (var i = 0; i <= waveSteps; i++) {
+          var wx = i * stepWidth;
+          var normX = i / waveSteps;
+          var envelope = Math.sin(normX * Math.PI);
+          var trailerCue =
+            0.45 +
+            0.32 * Math.sin(normX * 14.0 - simTime * 2.8) +
+            0.23 * Math.cos(normX * 29.0 + simTime * 4.1);
+          var barHeight = Math.max(3, envelope * trailerCue * (h * 0.24));
+
+          ctx.fillStyle = i % 3 === 0
+            ? 'rgba(56, 189, 248, 0.22)'
+            : 'rgba(228, 228, 231, 0.14)';
+          ctx.fillRect(
+            wx - Math.min(2.5, stepWidth * 0.3),
+            staffCenterY - barHeight * 0.5,
+            Math.max(1.5, Math.min(4, stepWidth * 0.55)),
+            barHeight
+          );
+        }
+
+        /* Continuous waveform contour line across the score */
+        ctx.beginPath();
+        for (var cx = 0; cx <= w; cx += 8) {
+          var cn = cx / w;
+          var cEnv = 0.35 + 0.65 * Math.sin(cn * Math.PI);
+          var wy =
+            staffCenterY +
+            Math.sin(cx * 0.008 - simTime * 2.1) * 26 * cEnv +
+            Math.cos(cx * 0.023 + simTime * 3.4) * 11 * cEnv;
+          if (cx === 0) ctx.moveTo(cx, wy);
+          else ctx.lineTo(cx, wy);
+        }
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        /* Subtle dark ember & dust particles */
+        for (var e = 0; e < embers.length; e++) {
+          var em = embers[e];
+          if (!bgPaused) {
+            em.x += (em.vx + Math.sin(simTime * 0.8 + em.phase) * 6) * dt;
+            em.y += em.vy * dt;
+            if (em.y < -12) {
+              em.y = h + 12;
+              em.x = Math.random() * w;
+            }
+            if (em.x < -12) em.x = w + 12;
+            if (em.x > w + 12) em.x = -12;
+          }
+          var flicker = em.alpha * (0.7 + 0.3 * Math.sin(simTime * 2.5 + em.phase));
+          ctx.beginPath();
+          ctx.arc(em.x, em.y, em.radius, 0, Math.PI * 2);
+          ctx.fillStyle = em.isSlate
+            ? 'rgba(56, 189, 248, ' + flicker.toFixed(3) + ')'
+            : 'rgba(228, 228, 231, ' + flicker.toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
+
+      function loopScore(timestamp) {
+        if (lastTimestamp === null) lastTimestamp = timestamp;
+        var dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+        lastTimestamp = timestamp;
+        renderProceduralScore(dt);
+        animFrameId = window.requestAnimationFrame(loopScore);
+      }
+
+      resizeScoreCanvas();
+      window.addEventListener('resize', function () {
+        resizeScoreCanvas();
+        renderProceduralScore(0);
+      });
+      animFrameId = window.requestAnimationFrame(loopScore);
+
+      /* Check optional local MP4 video without failing if absent */
       if (bgVideo) {
         bgVideo.muted = true;
         bgVideo.defaultMuted = true;
         bgVideo.playsInline = true;
 
-        var attemptPlay = function () {
-          var playPromise = bgVideo.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(function () {
-              /* Autoplay blocked by browser power-saving mode: retry on first user interaction */
-              var resumeOnTouch = function () {
-                bgVideo.play().catch(function () {});
-                window.removeEventListener('pointerdown', resumeOnTouch);
-              };
-              window.addEventListener('pointerdown', resumeOnTouch, { once: true });
-            });
+        var sources = bgVideo.querySelectorAll('source');
+        var candidateSrcs = [];
+        sources.forEach(function (s) {
+          var u = s.getAttribute('src');
+          if (u) candidateSrcs.push(u);
+        });
+
+        /* Probe local MP4s via HEAD/GET so missing repo files stay silent */
+        (function probeLocalVideo(idx) {
+          if (idx >= candidateSrcs.length) {
+            localVideoActive = false;
+            bgVideo.style.display = 'none';
+            updateBgStatusLabel();
+            return;
           }
-        };
-
-        if (bgVideo.readyState >= 2) {
-          attemptPlay();
-        } else {
-          bgVideo.addEventListener('loadeddata', attemptPlay, { once: true });
-        }
-
-        if (toggleBtn) {
-          toggleBtn.addEventListener('click', function () {
-            if (bgVideo.paused) {
-              bgVideo.play().catch(function () {});
-              toggleBtn.textContent = 'PAUSE BG';
-            } else {
-              bgVideo.pause();
-              toggleBtn.textContent = 'PLAY BG';
-            }
-          });
-        }
+          var url = candidateSrcs[idx];
+          fetch(url, { method: 'GET' })
+            .then(function (res) {
+              var ct = (res.headers.get('content-type') || '').toLowerCase();
+              if (res.ok && ct.indexOf('video') !== -1) {
+                bgVideo.src = url;
+                bgVideo.style.display = 'block';
+                localVideoActive = true;
+                updateBgStatusLabel();
+                bgVideo.play().catch(function () {});
+              } else {
+                probeLocalVideo(idx + 1);
+              }
+            })
+            .catch(function () {
+              probeLocalVideo(idx + 1);
+            });
+        })(0);
       }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          bgPaused = !bgPaused;
+          if (bgVideo && localVideoActive) {
+            if (bgPaused) {
+              bgVideo.pause();
+            } else {
+              bgVideo.play().catch(function () {});
+            }
+          }
+          updateBgStatusLabel();
+        });
+      }
+
+      updateBgStatusLabel();
 
       /* ------------------------------------------------------------------------
          2. HORIZONTAL SCROLL SHOWCASE CONTROLS
