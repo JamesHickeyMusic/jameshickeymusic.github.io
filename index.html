@@ -180,11 +180,11 @@
     }
 
     /* ==========================================================================
-       4. HERO SECTION WITH RELIABLE BACKGROUND VIDEO
+       4. HERO SECTION WITH DIRECT GITHUB BACKGROUND VIDEO
        ========================================================================== */
     .hero {
       position: relative;
-      min-height: 78vh;
+      min-height: 82vh;
       display: flex;
       align-items: center;
       border-bottom: 1px solid var(--border-hairline);
@@ -192,31 +192,33 @@
       overflow: hidden;
     }
 
-    /* Background video layer — replace assets/hero-bg.mp4 in your repo for instant local loading */
+    /* Full-bleed background video container */
     .hero-video-wrap {
       position: absolute;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: #050506;
+      background-color: #050506;
     }
 
     .hero-bg-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.48;
-      filter: grayscale(35%) contrast(1.08);
+      display: block;
+      opacity: 0.85;
+      filter: contrast(1.04);
+      transition: opacity 0.4s ease;
     }
 
-    /* Dark obsidian vignette so typography stays sharp and legible */
+    /* Balanced dark vignette so video shines through while white typography stays crisp */
     .hero-vignette {
       position: absolute;
       inset: 0;
       z-index: 1;
       background:
-        linear-gradient(180deg, rgba(5, 5, 6, 0.76) 0%, rgba(5, 5, 6, 0.62) 48%, rgba(5, 5, 6, 0.96) 100%),
-        radial-gradient(circle at 50% 45%, rgba(5, 5, 6, 0.35) 0%, rgba(5, 5, 6, 0.88) 100%);
+        linear-gradient(180deg, rgba(5, 5, 6, 0.45) 0%, rgba(5, 5, 6, 0.72) 60%, #050506 100%),
+        radial-gradient(circle at 30% 45%, rgba(5, 5, 6, 0.25) 0%, rgba(5, 5, 6, 0.78) 100%);
       pointer-events: none;
     }
 
@@ -983,7 +985,7 @@
     <div class="container nav-inner">
       <a href="#top" class="nav-brand">James Hickey</a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#who-am-i">Who I Am</a>
+        <a href="#about">Who I Am</a>
         <a href="#credits" class="nav-hide-mobile">Credits</a>
         <a href="#tuition">Tuition &amp; Pricing</a>
         <a href="#visuals" class="nav-hide-mobile">Showcases</a>
@@ -993,28 +995,27 @@
   </header>
 
   <main>
-    <!-- 1. HERO SECTION WITH PROCEDURAL SCORE CANVAS & OPTIONAL LOCAL MP4 -->
+    <!-- 1. HERO SECTION WITH DIRECT GITHUB BACKGROUND VIDEO -->
     <section id="top" class="hero">
       <div class="hero-video-wrap" aria-hidden="true">
-        <!-- Live animated procedural cinematic score waveform, harmonic staff & embers -->
-        <canvas id="heroScoreCanvas" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
-
-        <!--
-          OPTIONAL LOCAL VIDEO OVERLAY:
-          Add `./assets/hero-bg.mp4` or `./hero-bg.mp4` to your repository if you want a local MP4
-          blended over the live procedural score backdrop. No broken external video URLs are used.
-        -->
         <video
           id="heroBgVideo"
           class="hero-bg-video"
+          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
-          style="position: relative; z-index: 1; display: none;"
+          preload="auto"
         >
-          <source src="./assets/hero-bg.mp4" type="video/mp4" />
-          <source src="./hero-bg.mp4" type="video/mp4" />
+          <source src="video_1.mp4" type="video/mp4" />
+          <source src="assets/video_1.mp4" type="video/mp4" />
+          <source src="hero-bg.mp4" type="video/mp4" />
+          <source src="assets/hero-bg.mp4" type="video/mp4" />
+          <source src="bg.mp4" type="video/mp4" />
+          <source src="assets/bg.mp4" type="video/mp4" />
+          <source src="video.mp4" type="video/mp4" />
+          <source src="assets/video.mp4" type="video/mp4" />
+          <source src="background.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
@@ -1026,23 +1027,26 @@
 
         <div class="hero-actions">
           <a href="#sign-up" class="btn-primary">Book Tuition</a>
-          <a href="#credits" class="btn-secondary">View Credits &amp; Pricing</a>
+          <a href="#credits" class="btn-secondary">Credits &amp; Reel</a>
         </div>
       </div>
 
       <div class="hero-bg-hud">
-        <span id="heroBgStatus" class="hero-bg-status" role="status" aria-live="polite">
-          <span id="heroStatusDot" class="status-dot"></span>
-          <span id="heroStatusText">LIVE PROCEDURAL SCORE BACKDROP</span>
+        <span id="heroBgStatus" class="hero-bg-status" role="status" aria-live="polite" style="display: none;">
+          <span id="heroStatusDot" class="status-dot paused"></span>
+          <span id="heroStatusText">UPLOAD video_1.mp4 OR hero-bg.mp4 TO REPO ROOT</span>
         </span>
-        <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or resume hero background">
-          PAUSE BG
+        <button type="button" id="toggleAudioVideoBtn" class="video-toggle-btn" aria-label="Mute or unmute hero background video" style="display: none;">
+          UNMUTE
+        </button>
+        <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or play hero background video" style="display: none;">
+          PAUSE VIDEO
         </button>
       </div>
     </section>
 
     <!-- 2. WHO AM I & CREDENTIALS -->
-    <section id="who-am-i" class="section">
+    <section id="about" class="section">
       <div class="container">
         <p class="eyebrow"><span class="eyebrow-accent">/</span>01 &mdash; Background</p>
         <h2 class="section-title">Who I Am</h2>
@@ -1053,7 +1057,7 @@
               I am a Sydney-based trailer composer, orchestrator, and composition tutor writing music for motion picture advertising, production catalogs, stage productions, and interactive media. My work sits at the intersection of acoustic orchestral writing, detailed virtual mockup programming, and modern trailer sound design.
             </p>
             <p>
-              At the University of Sydney, I study Digital Music and Media at the Sydney Conservatorium of Music alongside a Bachelor of Arts in music, literature, and languages. That combination shapes how I approach dramatic pacing, harmonic tension, and structural clarity in both commercial cues and concert scores.
+              At the University of Sydney, I study Digital Music and Media at the Sydney Conservatorium of Music alongside English Literature at the University of Sydney. That combination shapes how I approach dramatic pacing, harmonic tension, and structural clarity in both commercial cues and concert scores.
             </p>
             <p>
               Alongside writing for international trailer houses and producing official product demos for Vienna Symphonic Library and Sample Modeling, I work 1-on-1 with composers and HSC music students to sharpen their orchestration, DAW workflow, and portfolio submissions.
@@ -1062,26 +1066,26 @@
 
           <div class="stat-stack">
             <div class="stat-card">
-              <div class="stat-label">University Composition Mark</div>
+              <div class="stat-label">Academic Composition Results</div>
               <div class="stat-value"><span>99%</span> University Composition</div>
               <p class="stat-desc">
-                Awarded 99% for university composition coursework at the Sydney Conservatorium of Music / University of Sydney, following a top-band HSC Music composition high score.
+                Awarded 99% in University Composition at the Sydney Conservatorium of Music / University of Sydney, following a top-band HSC Music High Score.
               </p>
             </div>
 
             <div class="stat-card">
-              <div class="stat-label">Academic Training</div>
-              <div class="stat-value">Sydney Conservatorium &amp; Arts</div>
+              <div class="stat-label">Degree &amp; Institution</div>
+              <div class="stat-value">Sydney Conservatorium &amp; USYD</div>
               <p class="stat-desc">
-                Digital Music and Media at the Sydney Conservatorium of Music paired with a Bachelor of Arts at the University of Sydney.
+                Digital Music and Media at the Sydney Conservatorium of Music paired with English Literature at the University of Sydney.
               </p>
             </div>
 
             <div class="stat-card">
-              <div class="stat-label">Commercial &amp; Studio Practice</div>
-              <div class="stat-value">Trailers, Catalogs &amp; Official Demos</div>
+              <div class="stat-label">Developer &amp; Studio Roles</div>
+              <div class="stat-value">VSL, Sample Modeling &amp; CSS</div>
               <p class="stat-desc">
-                Active releases across major trailer and production music libraries alongside official sample-library demonstration work.
+                Official demo composer for Vienna Symphonic Library and Sample Modeling, plus social media and community management for Cinematic Studio Series.
               </p>
             </div>
           </div>
@@ -1093,9 +1097,9 @@
     <section id="credits" class="section">
       <div class="container">
         <p class="eyebrow"><span class="eyebrow-accent">/</span>02 &mdash; Selected Work</p>
-        <h2 class="section-title">Credits &amp; Catalogs</h2>
+        <h2 class="section-title">Credits &amp; Industry Work</h2>
         <p class="section-lead">
-          Selected trailer and production music catalogs, software developer collaborations, and original stage and game projects.
+          Selected trailer and production music catalogs, sample library developer demos, and original stage and interactive scores.
         </p>
 
         <div class="credits-grid">
@@ -1113,39 +1117,39 @@
             </ul>
           </div>
 
-          <!-- Column 2: Official Demo Composer & Community -->
+          <!-- Column 2: Sample Library Developers -->
           <div class="credit-panel">
-            <h3>Sample Libraries &amp; Media</h3>
+            <h3>Sample Library Developers</h3>
             <p class="credit-sub">Official demos, videos &amp; community management</p>
             <div class="credit-detail-block">
-              <div class="credit-detail-title">Vienna Symphonic Library (VSL)</div>
-              <p class="credit-detail-text">Official demo composer and video presenter for product launches and educational walkthroughs.</p>
+              <div class="credit-detail-title">Vienna Symphonic Library</div>
+              <p class="credit-detail-text">Official demos for Synchron Prime Orchestra, Synchron Fazioli F308, Big Bang Orchestra, Studio Special Editions, and EDU Month.</p>
             </div>
             <div class="credit-detail-block">
               <div class="credit-detail-title">Sample Modeling</div>
-              <p class="credit-detail-text">Official demo composer showcasing expressive solo brass, woodwind, and string instruments.</p>
+              <p class="credit-detail-text">Official demo composer for The Trumpet v3, Solo Strings &amp; Brass.</p>
             </div>
             <div class="credit-detail-block">
               <div class="credit-detail-title">Cinematic Studio Series</div>
-              <p class="credit-detail-text">Social media and community management alongside score showcases.</p>
+              <p class="credit-detail-text">Social media and community management alongside orchestral score showcases.</p>
             </div>
           </div>
 
-          <!-- Column 3: Stage & Game Scoring -->
+          <!-- Column 3: Stage & Original Scores -->
           <div class="credit-panel">
-            <h3>Stage &amp; Game Scoring</h3>
-            <p class="credit-sub">Original theatrical &amp; interactive scores</p>
+            <h3>Stage &amp; Original Scores</h3>
+            <p class="credit-sub">Original theatrical, game &amp; custom instrument work</p>
             <div class="credit-detail-block">
               <div class="credit-detail-title">Over The Horizon</div>
-              <p class="credit-detail-text">Original stage musical composed in collaboration with writer Aron van Loenhout.</p>
+              <p class="credit-detail-text">Original Stage Musical composed in collaboration with Dutch lyricist Aron van Loenhout.</p>
             </div>
             <div class="credit-detail-block">
               <div class="credit-detail-title">Odyssey of Sound</div>
-              <p class="credit-detail-text">Original interactive and game scoring work.</p>
+              <p class="credit-detail-text">Original Fantasy Game Soundtrack.</p>
             </div>
             <div class="credit-detail-block">
-              <div class="credit-detail-title">HSC &amp; Portfolio Mockups</div>
-              <p class="credit-detail-text">Full orchestral DAW realizations and score preparation for senior music students.</p>
+              <div class="credit-detail-title">Tectonic Percussion</div>
+              <p class="credit-detail-text">Custom Kontakt 8 Percussion Library developed for hybrid trailer scoring.</p>
             </div>
           </div>
         </div>
@@ -1156,7 +1160,7 @@
     <section id="tuition" class="section">
       <div class="container">
         <p class="eyebrow"><span class="eyebrow-accent">/</span>03 &mdash; Tuition</p>
-        <h2 class="section-title">1-on-1 Composition Tuition &amp; Pricing</h2>
+        <h2 class="section-title">1-on-1 Composition &amp; Production Tuition</h2>
         <p class="section-lead">
           Practical, DAW-based sessions available online or in Sydney, tailored to orchestral-hybrid production, virtual mockups, and HSC Music composition.
         </p>
@@ -1200,7 +1204,7 @@
               <h4 class="price-name">Standard Session</h4>
               <div class="price-amount">$90 AUD <small>/ 45 mins</small></div>
               <p class="price-desc">
-                1-on-1 online or Sydney session covering composition, orchestration, MIDI mockup programming, or HSC portfolio mentoring.
+                1-on-1 online or Sydney session covering composition, orchestration, DAW workflow, and mockup feedback.
               </p>
             </div>
             <a href="#sign-up" class="price-link">Book Standard Session &rarr;</a>
@@ -1210,9 +1214,9 @@
             <div>
               <div class="price-tag">Tuition + Production</div>
               <h4 class="price-name">Standard Session + HSC Virtual Mockup</h4>
-              <div class="price-amount">+$80 AUD <small>add-on</small></div>
+              <div class="price-amount">$170 AUD <small>($90 + $80)</small></div>
               <p class="price-desc">
-                Combines a 45-minute 1-on-1 session ($90 AUD) with a full professional DAW realization and realistic orchestral mockup of your HSC score using industry sample libraries.
+                45-minute tuition session plus full virtual orchestral/hybrid realisation of your HSC composition.
               </p>
             </div>
             <a href="#sign-up" class="price-link">Select Session + Mockup &rarr;</a>
@@ -1221,10 +1225,10 @@
           <div class="price-card">
             <div>
               <div class="price-tag">Standalone Production</div>
-              <h4 class="price-name">HSC Virtual Mockup Enquiry</h4>
-              <div class="price-amount">+$80 AUD <small>mockup rate</small></div>
+              <h4 class="price-name">HSC Virtual Mockup Only</h4>
+              <div class="price-amount">$80 AUD <small>mockup rate</small></div>
               <p class="price-desc">
-                Standalone professional audio mockup production for HSC Music 1, Music 2, or Music Extension submissions.
+                Professional virtual instrument mockup, MIDI phrasing, and mix polish of your HSC score for submission.
               </p>
             </div>
             <a href="#sign-up" class="price-link">Enquire About Mockup &rarr;</a>
@@ -1433,10 +1437,10 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-title">James Hickey &mdash; Trailer Composer and Composition Tutor</p>
-        <p class="footer-meta">Sydney Conservatorium of Music &bull; University of Sydney &bull; &copy; <span id="copyrightYear">2026</span> James Hickey</p>
+        <p class="footer-meta">Sydney, NSW, Australia &bull; Sydney Conservatorium of Music &bull; University of Sydney &bull; &copy; <span id="copyrightYear">2026</span> James Hickey</p>
       </div>
       <div class="footer-links">
-        <a href="#who-am-i">Who I Am</a>
+        <a href="#about">Who I Am</a>
         <a href="#credits">Credits</a>
         <a href="#tuition">Tuition &amp; Pricing</a>
         <a href="#sign-up">Sign Up Form</a>
@@ -1452,51 +1456,133 @@
       }
 
       /* ------------------------------------------------------------------------
-         1. PROCEDURAL CINEMATIC SCORE CANVAS + OPTIONAL LOCAL MP4 SYNC
+         1. DIRECT HERO BACKGROUND VIDEO AUTO-DETECTION & CONTROLS
          ------------------------------------------------------------------------ */
       var bgVideo = document.getElementById('heroBgVideo');
-      var scoreCanvas = document.getElementById('heroScoreCanvas');
-      var toggleBtn = document.getElementById('toggleBgVideoBtn');
+      var togglePlayBtn = document.getElementById('toggleBgVideoBtn');
+      var toggleAudioBtn = document.getElementById('toggleAudioVideoBtn');
+      var statusBadge = document.getElementById('heroBgStatus');
       var statusText = document.getElementById('heroStatusText');
       var statusDot = document.getElementById('heroStatusDot');
 
-      var bgPaused = false;
-      var localVideoActive = false;
-      var animFrameId = null;
-      var simTime = 0;
-      var lastTimestamp = null;
-      var embers = [];
+      var candidatePaths = [
+        'video_1.mp4',
+        'assets/video_1.mp4',
+        'hero-bg.mp4',
+        'assets/hero-bg.mp4',
+        'bg.mp4',
+        'assets/bg.mp4',
+        'video.mp4',
+        'assets/video.mp4',
+        'background.mp4'
+      ];
 
-      function updateBgStatusLabel() {
-        if (!statusText || !statusDot) return;
-        statusDot.classList.toggle('paused', bgPaused);
-        if (localVideoActive) {
-          statusText.textContent = bgPaused
-            ? 'LOCAL MP4 + SCORE PAUSED'
-            : 'LOCAL MP4 + PROCEDURAL SCORE ACTIVE';
-        } else {
-          statusText.textContent = bgPaused
-            ? 'PROCEDURAL SCORE PAUSED'
-            : 'LIVE PROCEDURAL SCORE BACKDROP (NO MP4 NEEDED)';
+      function activateVideoControls(loadedPath) {
+        if (statusBadge) {
+          statusBadge.style.display = 'none';
         }
-        if (toggleBtn) {
-          toggleBtn.textContent = bgPaused ? 'RESUME BG' : 'PAUSE BG';
+        if (toggleAudioBtn) {
+          toggleAudioBtn.style.display = 'inline-block';
+          toggleAudioBtn.textContent = bgVideo.muted ? 'UNMUTE' : 'MUTE';
+        }
+        if (togglePlayBtn) {
+          togglePlayBtn.style.display = 'inline-block';
+          togglePlayBtn.textContent = bgVideo.paused ? 'PLAY VIDEO' : 'PAUSE VIDEO';
         }
       }
 
-      function initEmbers(width, height) {
-        var count = Math.max(24, Math.min(64, Math.floor((width * height) / 22000)));
-        embers = [];
-        for (var i = 0; i < count; i++) {
-          embers.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 14,
-            vy: -(8 + Math.random() * 20),
-            radius: 0.8 + Math.random() * 1.8,
-            alpha: 0.14 + Math.random() * 0.36,
-            phase: Math.random() * Math.PI * 2,
-            isSlate: Math.random() > 0.72
+      function showMissingVideoNotice() {
+        if (!bgVideo) return;
+        bgVideo.style.display = 'none';
+        if (toggleAudioBtn) toggleAudioBtn.style.display = 'none';
+        if (togglePlayBtn) togglePlayBtn.style.display = 'none';
+        if (statusBadge && statusText && statusDot) {
+          statusDot.classList.add('paused');
+          statusText.textContent = 'VIDEO STANDBY: PLACE video_1.mp4 OR hero-bg.mp4 IN REPO ROOT';
+          statusBadge.style.display = 'inline-flex';
+        }
+      }
+
+      if (bgVideo) {
+        bgVideo.muted = true;
+        bgVideo.defaultMuted = true;
+        bgVideo.playsInline = true;
+        bgVideo.loop = true;
+
+        var videoConnected = false;
+
+        bgVideo.addEventListener('loadeddata', function () {
+          videoConnected = true;
+          bgVideo.style.display = 'block';
+          bgVideo.play().catch(function () {});
+          activateVideoControls(bgVideo.currentSrc);
+        });
+
+        bgVideo.addEventListener('playing', function () {
+          videoConnected = true;
+          activateVideoControls(bgVideo.currentSrc);
+        });
+
+        /* Probe candidate paths in order so the exact GitHub file binds immediately without 404 console spam */
+        (function tryNextPath(index) {
+          if (videoConnected) return;
+          if (index >= candidatePaths.length) {
+            showMissingVideoNotice();
+            return;
+          }
+
+          var path = candidatePaths[index];
+          fetch(path, { method: 'HEAD' })
+            .then(function (response) {
+              if (response.ok) {
+                bgVideo.src = path;
+                bgVideo.load();
+                bgVideo.play().then(function () {
+                  activateVideoControls(path);
+                }).catch(function () {
+                  activateVideoControls(path);
+                });
+              } else {
+                tryNextPath(index + 1);
+              }
+            })
+            .catch(function () {
+              /* Fallback for file:// local previews where fetch HEAD may be blocked */
+              var probe = document.createElement('video');
+              probe.preload = 'metadata';
+              probe.onloadedmetadata = function () {
+                bgVideo.src = path;
+                bgVideo.load();
+                bgVideo.play().catch(function () {});
+                activateVideoControls(path);
+              };
+              probe.onerror = function () {
+                tryNextPath(index + 1);
+              };
+              probe.src = path;
+            });
+        })(0);
+
+        if (togglePlayBtn) {
+          togglePlayBtn.addEventListener('click', function () {
+            if (bgVideo.paused) {
+              bgVideo.play().then(function () {
+                togglePlayBtn.textContent = 'PAUSE VIDEO';
+              }).catch(function () {});
+            } else {
+              bgVideo.pause();
+              togglePlayBtn.textContent = 'PLAY VIDEO';
+            }
+          });
+        }
+
+        if (toggleAudioBtn) {
+          toggleAudioBtn.addEventListener('click', function () {
+            bgVideo.muted = !bgVideo.muted;
+            if (!bgVideo.muted && bgVideo.paused) {
+              bgVideo.play().catch(function () {});
+            }
+            toggleAudioBtn.textContent = bgVideo.muted ? 'UNMUTE' : 'MUTE';
           });
         }
       }
