@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>James Hickey | Composer, Producer & Tutor</title>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             background-color: #05070c;
             color: #94a3b8;
@@ -73,22 +76,49 @@
         .subtitle { color: #cbd5e1; font-size: 1.25rem; font-weight: 500; margin: 0; }
         .meta { color: #64748b; font-size: 0.85rem; margin-top: 8px; }
         
+        /* Navigation Button Row */
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 28px;
+        }
+        .btn-nav {
+            background-color: rgba(15, 23, 42, 0.75);
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            font-weight: 700;
+            padding: 11px 18px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            background-color: rgba(30, 41, 59, 0.9);
+            border-color: #64748b;
+            color: #ffffff;
+        }
         .btn-gold {
             background: linear-gradient(135deg, #e2e8f0 0%, #ffffff 100%);
             color: #0f172a;
+            border: 1px solid #ffffff;
             font-weight: 700;
-            padding: 14px 28px;
+            padding: 11px 20px;
             border-radius: 4px;
             text-decoration: none;
-            font-size: 0.9rem;
-            display: inline-block;
-            margin-top: 24px;
+            font-size: 0.8rem;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            box-shadow: 0 4px 20px rgba(255,255,255,0.05);
+            box-shadow: 0 4px 20px rgba(255,255,255,0.08);
             transition: transform 0.2s;
         }
         .btn-gold:hover { transform: translateY(-2px); }
+
         .divider { border-top: 1px solid #1e293b; }
         .section-title { color: #ffffff; font-size: 1.5rem; font-weight: 700; margin: 0 0 28px 0; letter-spacing: -0.02rem; text-transform: uppercase; }
         
@@ -219,6 +249,41 @@
         }
         .offer-card h3 { color: #ffffff; margin: 0 0 8px 0; font-size: 1.1rem; }
         .offer-card p { margin: 0; font-size: 0.9rem; color: #94a3b8; }
+
+        /* Testimonials Grid */
+        .testimonial-grid {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 20px;
+        }
+        @media (min-width: 640px) {
+            .testimonial-grid { grid-template-cols: repeat(2, 1fr); }
+        }
+        .testimonial-card {
+            background-color: rgba(15, 23, 42, 0.5);
+            border: 1px solid #1e293b;
+            border-radius: 6px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .testimonial-quote {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            font-style: italic;
+            margin: 0 0 16px 0;
+            line-height: 1.7;
+        }
+        .testimonial-author strong {
+            color: #ffffff;
+            display: block;
+            font-size: 0.88rem;
+        }
+        .testimonial-author span {
+            color: #64748b;
+            font-size: 0.78rem;
+        }
         
         /* Pricing Grid */
         .pricing-grid {
@@ -303,7 +368,6 @@
 
     <!-- Faint Looping Background Video -->
     <div class="bg-video-wrap">
-        <!-- Upload bg-video.mp4 to the repo root if using a background video -->
         <video autoplay muted loop playsinline>
             <source src="bg-video.mp4" type="video/mp4">
         </video>
@@ -318,7 +382,13 @@
         <h1>JAMES HICKEY</h1>
         <p class="subtitle">Epic Trailer Composer & Orchestrator</p>
         <p class="meta">Sydney Conservatorium of Music • University of Sydney</p>
-        <a href="#tuition" class="btn-gold">View Tuition Rates</a>
+        <nav class="nav-buttons" aria-label="Section Navigation">
+            <a href="#about" class="btn-nav">About Me</a>
+            <a href="#offer" class="btn-nav">What I Offer</a>
+            <a href="#credentials" class="btn-nav">Credentials</a>
+            <a href="#testimonials" class="btn-nav">Testimonials</a>
+            <a href="#tuition" class="btn-gold">Tuition Rates</a>
+        </nav>
     </header>
 
     <!-- Credits & Industry Affiliations -->
@@ -354,9 +424,9 @@
         </div>
     </section>
 
-    <!-- About Me & Track Record -->
-    <section class="divider">
-        <h2 class="section-title">About & Track Record</h2>
+    <!-- About Me & Credentials Section -->
+    <section id="about" class="divider">
+        <h2 class="section-title">About Me</h2>
         <div class="bio-grid">
             <div class="bio-text">
                 <p>
@@ -369,7 +439,7 @@
                     Working from his Sydney studio, James collaborates with clients and companies across Europe, the United States, and beyond. He has contributed library music to <span>APM Music (Hollywood)</span> and <span>Cézame Music Agency (France)</span>, produced acoustic and cinematic projects with vocalists from <span>The Voice</span>, and maintains active industry ties with <span>Really Slow Motion</span>, <span>Insignia MX</span>, <span>Brand X Music</span>, <span>Avalon Zero</span>, <span>Cinematic Studio Series</span>, and <span>Performance Samples</span>.
                 </p>
             </div>
-            <div class="pedigree-card">
+            <div id="credentials" class="pedigree-card">
                 <h3>Credentials</h3>
                 <ul class="pedigree-list">
                     <li>
@@ -397,9 +467,9 @@
         </div>
     </section>
 
-    <!-- Value Proposition: What I Do For YOU -->
-    <section class="divider">
-        <h2 class="section-title">What I Do For You</h2>
+    <!-- What I Offer -->
+    <section id="offer" class="divider">
+        <h2 class="section-title">What I Offer</h2>
         <div class="offer-card">
             <h3>Realise Your Creative Mind</h3>
             <p>Have an incredible symphonic melody or aggressive trailer concept locked in your head? I teach you exactly how to translate your mental ideas straight into your DAW setup without losing emotional impact.</p>
@@ -432,6 +502,27 @@
                 <p>Cinematic Trailer Suite</p>
             </div>
             <audio controls><source src="epic-finale.mp3" type="audio/mpeg"></audio>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="divider">
+        <h2 class="section-title">Testimonials</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"James completely transformed how I shape virtual strings and brass. His feedback on MIDI expression and pacing gave my cue real cinematic weight."</p>
+                <div class="testimonial-author">
+                    <strong>Composition Student</strong>
+                    <span>Orchestral & Trailer Production</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"Working with James on my HSC composition and audio mockup took the stress out of production and helped bring my score to life."</p>
+                <div class="testimonial-author">
+                    <strong>HSC Music Student</strong>
+                    <span>HSC Composition & Mockup</span>
+                </div>
+            </div>
         </div>
     </section>
 
