@@ -1007,15 +1007,15 @@
           playsinline
           preload="auto"
         >
+          <source src="videobg(1).mp4" type="video/mp4" />
+          <source src="videobg%281%29.mp4" type="video/mp4" />
+          <source src="assets/videobg(1).mp4" type="video/mp4" />
           <source src="video_1.mp4" type="video/mp4" />
           <source src="assets/video_1.mp4" type="video/mp4" />
           <source src="hero-bg.mp4" type="video/mp4" />
           <source src="assets/hero-bg.mp4" type="video/mp4" />
           <source src="bg.mp4" type="video/mp4" />
           <source src="assets/bg.mp4" type="video/mp4" />
-          <source src="video.mp4" type="video/mp4" />
-          <source src="assets/video.mp4" type="video/mp4" />
-          <source src="background.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
@@ -1034,7 +1034,7 @@
       <div class="hero-bg-hud">
         <span id="heroBgStatus" class="hero-bg-status" role="status" aria-live="polite" style="display: none;">
           <span id="heroStatusDot" class="status-dot paused"></span>
-          <span id="heroStatusText">UPLOAD video_1.mp4 OR hero-bg.mp4 TO REPO ROOT</span>
+          <span id="heroStatusText">UPLOAD videobg(1).mp4 TO REPO ROOT</span>
         </span>
         <button type="button" id="toggleAudioVideoBtn" class="video-toggle-btn" aria-label="Mute or unmute hero background video" style="display: none;">
           UNMUTE
@@ -1466,6 +1466,10 @@
       var statusDot = document.getElementById('heroStatusDot');
 
       var candidatePaths = [
+        'videobg(1).mp4',
+        'videobg%281%29.mp4',
+        'assets/videobg(1).mp4',
+        'assets/videobg%281%29.mp4',
         'video_1.mp4',
         'assets/video_1.mp4',
         'hero-bg.mp4',
@@ -1477,7 +1481,7 @@
         'background.mp4'
       ];
 
-      function activateVideoControls(loadedPath) {
+      function activateVideoControls() {
         if (statusBadge) {
           statusBadge.style.display = 'none';
         }
@@ -1498,7 +1502,7 @@
         if (togglePlayBtn) togglePlayBtn.style.display = 'none';
         if (statusBadge && statusText && statusDot) {
           statusDot.classList.add('paused');
-          statusText.textContent = 'VIDEO STANDBY: PLACE video_1.mp4 OR hero-bg.mp4 IN REPO ROOT';
+          statusText.textContent = 'VIDEO STANDBY: PLACE videobg(1).mp4 IN REPO ROOT';
           statusBadge.style.display = 'inline-flex';
         }
       }
@@ -1515,15 +1519,15 @@
           videoConnected = true;
           bgVideo.style.display = 'block';
           bgVideo.play().catch(function () {});
-          activateVideoControls(bgVideo.currentSrc);
+          activateVideoControls();
         });
 
         bgVideo.addEventListener('playing', function () {
           videoConnected = true;
-          activateVideoControls(bgVideo.currentSrc);
+          activateVideoControls();
         });
 
-        /* Probe candidate paths in order so the exact GitHub file binds immediately without 404 console spam */
+        /* Probe candidate paths in order so the exact GitHub file binds immediately */
         (function tryNextPath(index) {
           if (videoConnected) return;
           if (index >= candidatePaths.length) {
@@ -1538,23 +1542,23 @@
                 bgVideo.src = path;
                 bgVideo.load();
                 bgVideo.play().then(function () {
-                  activateVideoControls(path);
+                  activateVideoControls();
                 }).catch(function () {
-                  activateVideoControls(path);
+                  activateVideoControls();
                 });
               } else {
                 tryNextPath(index + 1);
               }
             })
             .catch(function () {
-              /* Fallback for file:// local previews where fetch HEAD may be blocked */
+              /* Fallback for local file:// previews where fetch HEAD may be blocked */
               var probe = document.createElement('video');
               probe.preload = 'metadata';
               probe.onloadedmetadata = function () {
                 bgVideo.src = path;
                 bgVideo.load();
                 bgVideo.play().catch(function () {});
-                activateVideoControls(path);
+                activateVideoControls();
               };
               probe.onerror = function () {
                 tryNextPath(index + 1);
@@ -1586,217 +1590,6 @@
           });
         }
       }
-
-      function resizeScoreCanvas() {
-        if (!scoreCanvas || !scoreCanvas.parentElement) return;
-        var rect = scoreCanvas.parentElement.getBoundingClientRect();
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var w = Math.max(1, Math.floor(rect.width));
-        var h = Math.max(1, Math.floor(rect.height));
-        scoreCanvas.width = Math.floor(w * dpr);
-        scoreCanvas.height = Math.floor(h * dpr);
-        var ctx = scoreCanvas.getContext('2d');
-        if (ctx) {
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        if (embers.length === 0) {
-          initEmbers(w, h);
-        }
-      }
-
-      function renderProceduralScore(dt) {
-        if (!scoreCanvas) return;
-        var ctx = scoreCanvas.getContext('2d');
-        if (!ctx) return;
-
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var w = scoreCanvas.width / dpr;
-        var h = scoreCanvas.height / dpr;
-        if (w <= 0 || h <= 0) return;
-
-        if (!bgPaused) {
-          simTime += dt;
-        }
-
-        /* Subtle dark charcoal/obsidian motion wash */
-        var grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#060608');
-        grad.addColorStop(0.5, '#0b0c10');
-        grad.addColorStop(1, '#050507');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        /* Subtle dark smoke/ember ambient glow */
-        var pulse = 0.5 + 0.5 * Math.sin(simTime * 0.65);
-        var glow = ctx.createRadialGradient(
-          w * (0.52 + 0.08 * Math.sin(simTime * 0.25)),
-          h * 0.48,
-          20,
-          w * 0.5,
-          h * 0.5,
-          Math.max(w, h) * 0.58
-        );
-        glow.addColorStop(0, 'rgba(56, 189, 248, ' + (0.045 + pulse * 0.035).toFixed(3) + ')');
-        glow.addColorStop(0.55, 'rgba(228, 228, 231, 0.025)');
-        glow.addColorStop(1, 'rgba(5, 5, 6, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, w, h);
-
-        /* Orchestral harmonic five-line staff bands */
-        var staffCenterY = h * 0.52;
-        var lineSpacing = Math.max(9, Math.min(15, h * 0.022));
-        for (var s = -2; s <= 2; s++) {
-          ctx.beginPath();
-          var baseLineY = staffCenterY + s * lineSpacing;
-          for (var x = 0; x <= w; x += 16) {
-            var harmonic =
-              Math.sin(x * 0.0042 + simTime * 0.9 + s * 0.35) * (6 + s * 1.4) +
-              Math.cos(x * 0.011 - simTime * 1.45) * 3.5;
-            var y = baseLineY + harmonic;
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = s === 0
-            ? 'rgba(228, 228, 231, 0.14)'
-            : 'rgba(161, 161, 170, 0.075)';
-          ctx.lineWidth = s === 0 ? 1.15 : 0.85;
-          ctx.stroke();
-        }
-
-        /* Cinematic score waveform envelope (low brass / sub / strings pulse) */
-        var waveSteps = Math.max(90, Math.floor(w / 10));
-        var stepWidth = w / waveSteps;
-        for (var i = 0; i <= waveSteps; i++) {
-          var wx = i * stepWidth;
-          var normX = i / waveSteps;
-          var envelope = Math.sin(normX * Math.PI);
-          var trailerCue =
-            0.45 +
-            0.32 * Math.sin(normX * 14.0 - simTime * 2.8) +
-            0.23 * Math.cos(normX * 29.0 + simTime * 4.1);
-          var barHeight = Math.max(3, envelope * trailerCue * (h * 0.24));
-
-          ctx.fillStyle = i % 3 === 0
-            ? 'rgba(56, 189, 248, 0.22)'
-            : 'rgba(228, 228, 231, 0.14)';
-          ctx.fillRect(
-            wx - Math.min(2.5, stepWidth * 0.3),
-            staffCenterY - barHeight * 0.5,
-            Math.max(1.5, Math.min(4, stepWidth * 0.55)),
-            barHeight
-          );
-        }
-
-        /* Continuous waveform contour line across the score */
-        ctx.beginPath();
-        for (var cx = 0; cx <= w; cx += 8) {
-          var cn = cx / w;
-          var cEnv = 0.35 + 0.65 * Math.sin(cn * Math.PI);
-          var wy =
-            staffCenterY +
-            Math.sin(cx * 0.008 - simTime * 2.1) * 26 * cEnv +
-            Math.cos(cx * 0.023 + simTime * 3.4) * 11 * cEnv;
-          if (cx === 0) ctx.moveTo(cx, wy);
-          else ctx.lineTo(cx, wy);
-        }
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-
-        /* Subtle dark ember & dust particles */
-        for (var e = 0; e < embers.length; e++) {
-          var em = embers[e];
-          if (!bgPaused) {
-            em.x += (em.vx + Math.sin(simTime * 0.8 + em.phase) * 6) * dt;
-            em.y += em.vy * dt;
-            if (em.y < -12) {
-              em.y = h + 12;
-              em.x = Math.random() * w;
-            }
-            if (em.x < -12) em.x = w + 12;
-            if (em.x > w + 12) em.x = -12;
-          }
-          var flicker = em.alpha * (0.7 + 0.3 * Math.sin(simTime * 2.5 + em.phase));
-          ctx.beginPath();
-          ctx.arc(em.x, em.y, em.radius, 0, Math.PI * 2);
-          ctx.fillStyle = em.isSlate
-            ? 'rgba(56, 189, 248, ' + flicker.toFixed(3) + ')'
-            : 'rgba(228, 228, 231, ' + flicker.toFixed(3) + ')';
-          ctx.fill();
-        }
-      }
-
-      function loopScore(timestamp) {
-        if (lastTimestamp === null) lastTimestamp = timestamp;
-        var dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
-        lastTimestamp = timestamp;
-        renderProceduralScore(dt);
-        animFrameId = window.requestAnimationFrame(loopScore);
-      }
-
-      resizeScoreCanvas();
-      window.addEventListener('resize', function () {
-        resizeScoreCanvas();
-        renderProceduralScore(0);
-      });
-      animFrameId = window.requestAnimationFrame(loopScore);
-
-      /* Check optional local MP4 video without failing if absent */
-      if (bgVideo) {
-        bgVideo.muted = true;
-        bgVideo.defaultMuted = true;
-        bgVideo.playsInline = true;
-
-        var sources = bgVideo.querySelectorAll('source');
-        var candidateSrcs = [];
-        sources.forEach(function (s) {
-          var u = s.getAttribute('src');
-          if (u) candidateSrcs.push(u);
-        });
-
-        /* Probe local MP4s via HEAD/GET so missing repo files stay silent */
-        (function probeLocalVideo(idx) {
-          if (idx >= candidateSrcs.length) {
-            localVideoActive = false;
-            bgVideo.style.display = 'none';
-            updateBgStatusLabel();
-            return;
-          }
-          var url = candidateSrcs[idx];
-          fetch(url, { method: 'GET' })
-            .then(function (res) {
-              var ct = (res.headers.get('content-type') || '').toLowerCase();
-              if (res.ok && ct.indexOf('video') !== -1) {
-                bgVideo.src = url;
-                bgVideo.style.display = 'block';
-                localVideoActive = true;
-                updateBgStatusLabel();
-                bgVideo.play().catch(function () {});
-              } else {
-                probeLocalVideo(idx + 1);
-              }
-            })
-            .catch(function () {
-              probeLocalVideo(idx + 1);
-            });
-        })(0);
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-          bgPaused = !bgPaused;
-          if (bgVideo && localVideoActive) {
-            if (bgPaused) {
-              bgVideo.pause();
-            } else {
-              bgVideo.play().catch(function () {});
-            }
-          }
-          updateBgStatusLabel();
-        });
-      }
-
-      updateBgStatusLabel();
 
       /* ------------------------------------------------------------------------
          2. HORIZONTAL SCROLL SHOWCASE CONTROLS
