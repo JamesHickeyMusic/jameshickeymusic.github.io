@@ -4,105 +4,233 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>James Hickey | Composer & Orchestrator</title>
-    <!-- Supported Tailwind CSS v3 Play CDN -->
-    <script src="https://tailwindcss.com"></script>
+    <style>
+        /* Pure, raw CSS fallback styles to bypass GitHub's script blocking */
+        body {
+            background-color: #0b0f19;
+            color: #94a3b8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header, section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            box-sizing: border-box;
+        }
+        header {
+            padding-top: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            header { display: flex; flex-direction: row; text-align: left; }
+        }
+        h1 { color: #ffffff; font-size: 2.5rem; font-weight: 800; margin: 0 0 8px 0; letter-spacing: -0.025em; }
+        .subtitle { color: #cbd5e1; font-size: 1.25rem; font-weight: 500; margin: 0; }
+        .meta { color: #64748b; font-size: 0.85rem; margin-top: 8px; }
+        .btn-white {
+            background-color: #ffffff;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            display: inline-block;
+            margin-top: 24px;
+            transition: background 0.2s;
+        }
+        .btn-white:hover { background-color: #e2e8f0; }
+        .divider { border-top: 1px solid #1e293b; }
+        .section-title { color: #ffffff; font-size: 1.25rem; font-weight: 700; margin: 0 0 24px 0; }
+        .uppercase-label { text-transform: uppercase; font-size: 10px; tracking-widest: 0.1em; color: #64748b; font-weight: 600; margin-bottom: 24px; }
+        .grid-affiliations {
+            display: grid;
+            grid-template-cols: repeat(2, 1fr);
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .grid-affiliations { grid-template-cols: repeat(4, 1fr); }
+        }
+        .card-aff {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            padding: 16px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+        .grid-bio {
+            display: grid;
+            grid-template-cols: 1fr;
+            gap: 32px;
+        }
+        @media (min-width: 768px) {
+            .grid-bio { grid-template-cols: 2fr 1fr; }
+        }
+        .bio-text p { font-size: 0.875rem; color: #94a3b8; margin: 0 0 16px 0; }
+        .bio-text p span { color: #ffffff; font-weight: 500; }
+        .pedigree-box {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            padding: 24px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pedigree-title { font-size: 0.875rem; font-weight: 600; color: #ffffff; text-transform: uppercase; margin: 0 0 12px 0; }
+        .pedigree-list { list-style: none; padding: 0; margin: 0; font-size: 0.8125rem; color: #94a3b8; }
+        .pedigree-list li { margin-bottom: 8px; }
+        .pedigree-footer { font-size: 11px; color: #64748b; font-style: italic; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(30, 41, 59, 0.6); }
+        .track-row {
+            background-color: rgba(15, 23, 42, 0.2);
+            border: 1px solid #1e293b;
+            padding: 16px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        @media (min-width: 640px) {
+            .track-row { flex-direction: row; }
+        }
+        .track-info h3 { font-size: 0.875rem; font-weight: 700; color: #ffffff; margin: 0; }
+        .track-info p { font-size: 0.75rem; color: #64748b; margin: 2px 0 0 0; }
+        audio { width: 100%; max-width: 256px; height: 32px; }
+        .tuition-box {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), transparent);
+            border: 1px solid rgba(30, 41, 59, 0.6);
+            border-radius: 4px;
+            padding: 48px 24px;
+            text-align: center;
+            margin: 64px auto;
+        }
+        .tuition-box p { font-size: 0.875rem; max-width: 500px; margin: 0 auto 24px auto; }
+        .flex-buttons { display: flex; flex-direction: column; gap: 12px; justify-content: center; align-items: center; }
+        @media (min-width: 640px) {
+            .flex-buttons { flex-direction: row; }
+        }
+        .btn-blue {
+            background-color: #2563eb;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        @media (min-width: 640px) { .btn-blue { width: auto; } }
+        .btn-blue:hover { background-color: #3b82f6; }
+        .btn-outline {
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        @media (min-width: 640px) { .btn-outline { width: auto; } }
+        .btn-outline:hover { background-color: #1e293b; }
+    </style>
 </head>
-<body class="bg-[#0b0f19] text-slate-400 min-h-screen font-sans">
+<body>
 
     <!-- Header / Hero Section -->
-    <header class="max-w-4xl mx-auto px-6 pt-24 pb-16 text-center md:text-left md:flex items-center justify-between">
+    <header>
         <div>
-            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2">JAMES HICKEY</h1>
-            <p class="text-lg md:text-xl text-slate-300 font-medium tracking-wide">Epic Trailer Composer & Orchestrator</p>
-            <p class="text-xs text-slate-500 mt-2">Sydney Conservatorium of Music • HSC Music Alumnus</p>
+            <h1>JAMES HICKEY</h1>
+            <p class="subtitle">Epic Trailer Composer & Orchestrator</p>
+            <p class="meta">Sydney Conservatorium of Music • HSC Music Alumnus</p>
         </div>
-        <div class="mt-8 md:mt-0">
-            <a href="#tuition" class="inline-block bg-white text-slate-900 font-bold px-6 py-3 rounded text-sm hover:bg-slate-200 transition-all duration-200 shadow-lg">
-                Book Composition Tuition
-            </a>
+        <div>
+            <a href="#tuition" class="btn-white">Book Composition Tuition</a>
         </div>
     </header>
 
     <!-- Credits & Industry Affiliations -->
-    <section class="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800">
-        <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-6">Music Featured By / In Collaboration With</p>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm font-semibold tracking-wider text-slate-400">
-            <div class="p-4 bg-slate-900/40 rounded border border-slate-800/60">CEZAME</div>
-            <div class="p-4 bg-slate-900/40 rounded border border-slate-800/60">APM MUSIC</div>
-            <div class="p-4 bg-slate-900/40 rounded border border-slate-800/60">SAMPLE MODELING</div>
-            <div class="p-4 bg-slate-900/40 rounded border border-slate-800/60">VSL</div>
+    <section class="divider">
+        <p class="uppercase-label">Music Featured By / In Collaboration With</p>
+        <div class="grid-affiliations">
+            <div class="card-aff">CEZAME</div>
+            <div class="card-aff">APM MUSIC</div>
+            <div class="card-aff">SAMPLE MODELING</div>
+            <div class="card-aff">VSL</div>
         </div>
     </section>
 
     <!-- Bio / Pedigree Section -->
-    <section class="max-w-4xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8 border-t border-slate-800">
-        <div class="md:col-span-2">
-            <h2 class="text-xl font-bold text-white mb-4">About Me</h2>
-            <p class="text-slate-400 text-sm leading-relaxed mb-4">
-                I am a professional trailer music composer specialising in massive, high-impact cinematic orchestral music. Heavily mentored and tutored by industry veterans at <span class="text-white font-medium">Really Slow Motion</span> and <span class="text-white font-medium">Brand X Music</span>, my signature style blends aggressive, hybrid epic trailer elements with hyper-realistic orchestral simulation.
-            </p>
-            <p class="text-slate-400 text-sm leading-relaxed">
-                Beyond library composition for Hollywood sync houses, I work closely with cutting-edge instrument developers including <span class="text-white font-medium">Sample Modeling</span> and the <span class="text-white font-medium">Vienna Symphonic Library (VSL)</span>, beta-testing and crafting performance demonstrations that showcase next-generation virtual orchestration capabilities.
-            </p>
-        </div>
-        <div class="bg-slate-900/40 p-6 rounded border border-slate-800/60 flex flex-col justify-between">
-            <div>
-                <h3 class="text-sm font-semibold text-white mb-3 tracking-wide uppercase">The Pedigree</h3>
-                <ul class="text-xs text-slate-400 space-y-2">
-                    <li>• Current Student at Sydney Con</li>
-                    <li>• HSC Music Extension Alumnus</li>
-                    <li>• Advanced Cinematic Mockups</li>
-                    <li>• Hybrid Sound Design Specialist</li>
-                </ul>
+    <section class="divider">
+        <div class="grid-bio">
+            <div class="bio-text">
+                <h2 class="section-title">About Me</h2>
+                <p>I am a professional trailer music composer specialising in massive, high-impact cinematic orchestral music. Heavily mentored and tutored by industry veterans at <span>Really Slow Motion</span> and <span>Brand X Music</span>, my signature style blends aggressive, hybrid epic trailer elements with hyper-realistic orchestral simulation.</p>
+                <p>Beyond library composition for Hollywood sync houses, I work closely with cutting-edge instrument developers including <span>Sample Modeling</span> and the <span>Vienna Symphonic Library (VSL)</span>, beta-testing and crafting performance demonstrations that showcase next-generation virtual orchestration capabilities.</p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-800/60 text-[11px] text-slate-500 italic">
-                Inspired by the uncompromising performance-driven ethos of Jasper Blunk.
+            <div class="pedigree-box">
+                <div>
+                    <h3 class="pedigree-title">The Pedigree</h3>
+                    <ul class="pedigree-list">
+                        <li>• Current Student at Sydney Con</li>
+                        <li>• HSC Music Extension Alumnus</li>
+                        <li>• Advanced Cinematic Mockups</li>
+                        <li>• Hybrid Sound Design Specialist</li>
+                    </ul>
+                </div>
+                <div class="pedigree-footer">Inspired by the uncompromising performance-driven ethos of Jasper Blunk.</div>
             </div>
         </div>
     </section>
 
-    <!-- Portfolio / Audio Reel (Jasper Blunk Style) -->
-    <section class="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800">
-        <h2 class="text-xl font-bold text-white mb-6">Selected Works & Demos</h2>
-        <div class="space-y-3">
-            <!-- Track 1 -->
-            <div class="p-4 bg-slate-900/20 rounded border border-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 hover:border-slate-700 transition-all duration-200">
-                <div>
-                    <h3 class="text-sm font-bold text-white">Epic Trailer Showcase Track</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Published via Cezame Music / APM</p>
-                </div>
-                <audio controls class="w-full sm:w-64 h-8 accent-white">
-                    <source src="YOUR_AUDIO_FILE_URL.mp3" type="audio/mpeg">
-                </audio>
+    <!-- Portfolio / Audio Reel -->
+    <section class="divider">
+        <h2 class="section-title">Selected Works & Demos</h2>
+        
+        <!-- Track 1 -->
+        <div class="track-row">
+            <div class="track-info">
+                <h3>Epic Trailer Showcase Track</h3>
+                <p>Published via Cezame Music / APM</p>
             </div>
-            <!-- Track 2 -->
-            <div class="p-4 bg-slate-900/20 rounded border border-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 hover:border-slate-700 transition-all duration-200">
-                <div>
-                    <h3 class="text-sm font-bold text-white">Official VSL / Sample Modeling Demo</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Demonstrating ultra-playable physical modeling woodwinds</p>
-                </div>
-                <audio controls class="w-full sm:w-64 h-8 accent-white">
-                    <source src="YOUR_AUDIO_FILE_URL_2.mp3" type="audio/mpeg">
-                </audio>
+            <audio controls>
+                <source src="YOUR_AUDIO_FILE_URL.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        
+        <!-- Track 2 -->
+        <div class="track-row">
+            <div class="track-info">
+                <h3>Official VSL / Sample Modeling Demo</h3>
+                <p>Demonstrating ultra-playable physical modeling woodwinds</p>
             </div>
+            <audio controls>
+                <source src="YOUR_AUDIO_FILE_URL_2.mp3" type="audio/mpeg">
+            </audio>
         </div>
     </section>
 
     <!-- Tuition Holiday Program Section -->
-    <section id="tuition" class="max-w-4xl mx-auto px-6 py-12 my-16 bg-gradient-to-b from-slate-900/40 to-transparent rounded border border-slate-800/60 text-center">
-        <h2 class="text-2xl font-bold text-white mb-3">Orchestral & Trailer Composition Tuition</h2>
-        <p class="text-slate-400 text-sm max-w-xl mx-auto mb-6 leading-relaxed">
-            Available strictly over the university summer holidays. Learn advanced MIDI CC automation, Hollywood-tier mixing structures, hybrid sound design, and track formatting for major libraries. Perfect for aspiring film composers or HSC Music students wanting top bands.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
-            <a href="mailto:your.email@https://gmail.com" class="bg-blue-600 text-white text-xs font-bold tracking-wider uppercase px-6 py-3 rounded hover:bg-blue-500 transition-all duration-200 w-full sm:w-auto shadow-md">
-                Enquire via Email
-            </a>
-            <a href="https://calendly.com" target="_blank" class="border border-slate-700 text-slate-300 text-xs font-bold tracking-wider uppercase px-6 py-3 rounded hover:bg-slate-800 transition-all duration-200 w-full sm:w-auto">
-                View Availability
-            </a>
-        </div>
-    </section>
-
-</body>
-</html>
+    <section id="tuition" class="tuition-box">
+        <h2 class="section-title" style="font-size: 1.75rem;">Orchestral & Trailer Composition Tuition</h2>
+        <p>Available strictly over the university summer holidays. Learn advanced MIDI CC automation, Hollywood-tier mixing structures, hybrid sound design, and track formatting for major libraries. Perfect for aspiring film composers or HSC Music students wanting top bands.</p>
+        <div class="flex-buttons">
