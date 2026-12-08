@@ -1001,6 +1001,7 @@
         <video
           id="heroBgVideo"
           class="hero-bg-video"
+          src="videobg(1).mp4"
           autoplay
           muted
           loop
@@ -1009,13 +1010,7 @@
         >
           <source src="videobg(1).mp4" type="video/mp4" />
           <source src="videobg%281%29.mp4" type="video/mp4" />
-          <source src="assets/videobg(1).mp4" type="video/mp4" />
-          <source src="video_1.mp4" type="video/mp4" />
-          <source src="assets/video_1.mp4" type="video/mp4" />
-          <source src="hero-bg.mp4" type="video/mp4" />
-          <source src="assets/hero-bg.mp4" type="video/mp4" />
-          <source src="bg.mp4" type="video/mp4" />
-          <source src="assets/bg.mp4" type="video/mp4" />
+          <source src="https://jameshickeymusic.github.io/videobg(1).mp4" type="video/mp4" />
         </video>
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
@@ -1032,14 +1027,10 @@
       </div>
 
       <div class="hero-bg-hud">
-        <span id="heroBgStatus" class="hero-bg-status" role="status" aria-live="polite" style="display: none;">
-          <span id="heroStatusDot" class="status-dot paused"></span>
-          <span id="heroStatusText">UPLOAD videobg(1).mp4 TO REPO ROOT</span>
-        </span>
-        <button type="button" id="toggleAudioVideoBtn" class="video-toggle-btn" aria-label="Mute or unmute hero background video" style="display: none;">
+        <button type="button" id="toggleAudioVideoBtn" class="video-toggle-btn" aria-label="Mute or unmute hero background video">
           UNMUTE
         </button>
-        <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or play hero background video" style="display: none;">
+        <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or play hero background video">
           PAUSE VIDEO
         </button>
       </div>
@@ -1456,56 +1447,11 @@
       }
 
       /* ------------------------------------------------------------------------
-         1. DIRECT HERO BACKGROUND VIDEO AUTO-DETECTION & CONTROLS
+         1. DIRECT HERO BACKGROUND VIDEO (videobg(1).mp4) & CONTROLS
          ------------------------------------------------------------------------ */
       var bgVideo = document.getElementById('heroBgVideo');
       var togglePlayBtn = document.getElementById('toggleBgVideoBtn');
       var toggleAudioBtn = document.getElementById('toggleAudioVideoBtn');
-      var statusBadge = document.getElementById('heroBgStatus');
-      var statusText = document.getElementById('heroStatusText');
-      var statusDot = document.getElementById('heroStatusDot');
-
-      var candidatePaths = [
-        'videobg(1).mp4',
-        'videobg%281%29.mp4',
-        'assets/videobg(1).mp4',
-        'assets/videobg%281%29.mp4',
-        'video_1.mp4',
-        'assets/video_1.mp4',
-        'hero-bg.mp4',
-        'assets/hero-bg.mp4',
-        'bg.mp4',
-        'assets/bg.mp4',
-        'video.mp4',
-        'assets/video.mp4',
-        'background.mp4'
-      ];
-
-      function activateVideoControls() {
-        if (statusBadge) {
-          statusBadge.style.display = 'none';
-        }
-        if (toggleAudioBtn) {
-          toggleAudioBtn.style.display = 'inline-block';
-          toggleAudioBtn.textContent = bgVideo.muted ? 'UNMUTE' : 'MUTE';
-        }
-        if (togglePlayBtn) {
-          togglePlayBtn.style.display = 'inline-block';
-          togglePlayBtn.textContent = bgVideo.paused ? 'PLAY VIDEO' : 'PAUSE VIDEO';
-        }
-      }
-
-      function showMissingVideoNotice() {
-        if (!bgVideo) return;
-        bgVideo.style.display = 'none';
-        if (toggleAudioBtn) toggleAudioBtn.style.display = 'none';
-        if (togglePlayBtn) togglePlayBtn.style.display = 'none';
-        if (statusBadge && statusText && statusDot) {
-          statusDot.classList.add('paused');
-          statusText.textContent = 'VIDEO STANDBY: PLACE videobg(1).mp4 IN REPO ROOT';
-          statusBadge.style.display = 'inline-flex';
-        }
-      }
 
       if (bgVideo) {
         bgVideo.muted = true;
@@ -1513,59 +1459,19 @@
         bgVideo.playsInline = true;
         bgVideo.loop = true;
 
-        var videoConnected = false;
-
-        bgVideo.addEventListener('loadeddata', function () {
-          videoConnected = true;
-          bgVideo.style.display = 'block';
-          bgVideo.play().catch(function () {});
-          activateVideoControls();
-        });
-
-        bgVideo.addEventListener('playing', function () {
-          videoConnected = true;
-          activateVideoControls();
-        });
-
-        /* Probe candidate paths in order so the exact GitHub file binds immediately */
-        (function tryNextPath(index) {
-          if (videoConnected) return;
-          if (index >= candidatePaths.length) {
-            showMissingVideoNotice();
-            return;
-          }
-
-          var path = candidatePaths[index];
-          fetch(path, { method: 'HEAD' })
-            .then(function (response) {
-              if (response.ok) {
-                bgVideo.src = path;
-                bgVideo.load();
-                bgVideo.play().then(function () {
-                  activateVideoControls();
-                }).catch(function () {
-                  activateVideoControls();
-                });
-              } else {
-                tryNextPath(index + 1);
-              }
-            })
-            .catch(function () {
-              /* Fallback for local file:// previews where fetch HEAD may be blocked */
-              var probe = document.createElement('video');
-              probe.preload = 'metadata';
-              probe.onloadedmetadata = function () {
-                bgVideo.src = path;
-                bgVideo.load();
-                bgVideo.play().catch(function () {});
-                activateVideoControls();
-              };
-              probe.onerror = function () {
-                tryNextPath(index + 1);
-              };
-              probe.src = path;
+        var startPlayback = function () {
+          var playPromise = bgVideo.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(function () {
+              if (togglePlayBtn) togglePlayBtn.textContent = 'PAUSE VIDEO';
+            }).catch(function () {
+              if (togglePlayBtn) togglePlayBtn.textContent = 'PLAY VIDEO';
             });
-        })(0);
+          }
+        };
+
+        bgVideo.addEventListener('loadeddata', startPlayback);
+        startPlayback();
 
         if (togglePlayBtn) {
           togglePlayBtn.addEventListener('click', function () {
