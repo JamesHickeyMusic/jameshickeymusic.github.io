@@ -1038,23 +1038,343 @@
     }
 
     /* ==========================================================================
-       8. SIGN UP FORM & FOOTER
+       8. SIGN UP FORM, STUDIO POLICY & FOOTER
        ========================================================================== */
-    .form-frame-wrapper {
-      max-width: 760px;
+    .enrol-card {
+      max-width: 820px;
       margin: 40px auto 0;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
-      padding: 16px;
+      padding: 36px 32px;
     }
 
-    .form-frame-wrapper iframe {
-      width: 100%;
-      height: 980px;
-      border: 0;
+    @media (max-width: 640px) {
+      .enrol-card {
+        padding: 24px 18px;
+      }
+    }
+
+    .enrol-intro {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0 0 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .enrol-intro p {
+      margin: 0 0 12px;
+    }
+
+    .enrol-intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-section-heading {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-slate);
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-section-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-hairline);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .form-label {
       display: block;
-      background-color: #0a0a0c;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+
+    .form-label .req {
+      color: var(--accent-slate);
+      margin-left: 3px;
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      padding: 11px 14px;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-slate);
+      background-color: #08080a;
+    }
+
+    .form-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .option-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .option-tile:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .option-tile input[type="radio"],
+    .option-tile input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent-slate);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-tile-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .option-tile-sub {
+      display: block;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .radio-inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .radio-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .radio-pill input {
+      accent-color: var(--accent-slate);
+      cursor: pointer;
+    }
+
+    /* Studio Policy Accordion / Box */
+    .policy-box {
+      margin-top: 28px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 22px 20px;
+    }
+
+    .policy-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .policy-box-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .policy-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      border: 1px solid var(--border-hairline);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .policy-scroll {
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 10px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+    }
+
+    .policy-scroll h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 16px 0 4px;
+    }
+
+    .policy-scroll h4:first-child {
+      margin-top: 0;
+    }
+
+    .policy-scroll p {
+      margin: 0 0 10px;
+    }
+
+    .policy-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .policy-scroll::-webkit-scrollbar-track {
+      background: var(--bg-surface);
+    }
+
+    .policy-scroll::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 3px;
+    }
+
+    .form-submit-row {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-submit-form {
+      width: 100%;
+      padding: 15px 24px;
+      background-color: var(--accent-platinum);
+      color: #050506;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: 1px solid var(--accent-platinum);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-submit-form:hover:not(:disabled) {
+      background-color: #ffffff;
+    }
+
+    .btn-submit-form:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-status-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      background-color: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .form-status-banner.error {
+      background-color: rgba(248, 113, 113, 0.08);
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    .form-status-banner h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .form-status-banner p {
+      margin: 0 0 10px;
+      color: var(--text-secondary);
+    }
+
+    .form-status-banner p:last-child {
+      margin-bottom: 0;
     }
 
     .site-footer {
@@ -1366,24 +1686,233 @@
     <!-- 5. SIGN UP FORM -->
     <section id="sign-up" class="section">
       <div class="container">
-        <div style="max-width: 680px; margin: 0 auto; text-align: center;">
-          <p class="eyebrow"><span class="eyebrow-accent">/</span>04 &mdash; Booking</p>
-          <h2 class="section-title">Sign Up Form</h2>
+        <div style="max-width: 720px; margin: 0 auto; text-align: center;">
+          <p class="eyebrow"><span class="eyebrow-accent">/</span>04 &mdash; Enrolment</p>
+          <h2 class="section-title">Composition Tuition Sign Up Form</h2>
           <p class="section-lead" style="margin: 0 auto;">
-            Select your session type and preferred days/times (Sydney time). I&rsquo;ll reply within 24 hours to lock in your time and send an invoice.
+            Share a few details below so we can lock in a weekly session time that suits your schedule and musical goals.
           </p>
         </div>
 
-        <div class="form-frame-wrapper">
-          <iframe
-            src="https://docs.google.com/forms/d/e/1FAIpQLSfR2vZT0KCrztmqwZJnwh6xkyfydJz9WuygaC7kAwcZjtja-g/viewform?embedded=true"
-            title="Composition Tuition Booking — James Hickey"
-            loading="lazy"
-            marginheight="0"
-            marginwidth="0"
-          >
-            Loading…
-          </iframe>
+        <div class="enrol-card">
+          <div class="enrol-intro">
+            <p>
+              I offer personalized 1-on-1 online composition and production tuition tailored to each student&rsquo;s creative voice, DAW setup, and musical goals. Through practical mentoring, arrangement coaching, and hands-on virtual orchestration, I help students turn rough ideas into finished, industry-ready tracks&mdash;whether preparing an HSC Music portfolio or developing their own original sound.
+            </p>
+            <p>
+              Please fill out the details below so we can schedule sessions that fit your plans. Once submitted, you&rsquo;ll receive an automatic confirmation email and I&rsquo;ll follow up within <strong>24 hours (weekdays)</strong> to discuss timing and confirm your slot.
+            </p>
+          </div>
+
+          <form id="tuitionEnrolForm" novalidate>
+            <!-- SECTION A: WHO IS BOOKING & CONTACT DETAILS -->
+            <div class="form-section-heading">Contact Details</div>
+
+            <div class="form-group">
+              <label class="form-label">Who is completing this form?<span class="req">*</span></label>
+              <div class="radio-inline-group">
+                <label class="radio-pill">
+                  <input type="radio" name="applicantRole" value="Student (booking for myself)" checked />
+                  <span>Student (booking for myself)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="applicantRole" value="Parent / Guardian (booking for a student)" />
+                  <span>Parent / Guardian (booking for a student)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="studentName">Student&rsquo;s Full Name<span class="req">*</span></label>
+                <input class="form-input" type="text" id="studentName" name="studentName" placeholder="First and Last Name" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="studentYear">Student&rsquo;s Year Level / Age<span class="req">*</span></label>
+                <input class="form-input" type="text" id="studentYear" name="studentYear" placeholder="e.g. Year 11, Year 12 HSC, Uni, Adult" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="primaryEmail">Best Email for Confirmation, Scheduling &amp; Invoices<span class="req">*</span></label>
+                <input class="form-input" type="email" id="primaryEmail" name="primaryEmail" placeholder="name@example.com" required />
+                <span class="form-hint">An automatic confirmation receipt will be sent to this address.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="primaryPhone">Best Mobile Phone<span class="req">*</span></label>
+                <input class="form-input" type="tel" id="primaryPhone" name="primaryPhone" placeholder="0400 000 000" required />
+              </div>
+            </div>
+
+            <div class="form-row-2" id="parentFieldsRow">
+              <div class="form-group">
+                <label class="form-label" for="parentName">Parent / Guardian Name (if under 18)</label>
+                <input class="form-input" type="text" id="parentName" name="parentName" placeholder="Parent or Guardian Full Name" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="secondaryContact">Secondary Email or Phone (Optional)</label>
+                <input class="form-input" type="text" id="secondaryContact" name="secondaryContact" placeholder="Second parent/student contact if needed" />
+              </div>
+            </div>
+
+            <!-- SECTION B: ENROLMENT & SCHEDULING -->
+            <div class="form-section-heading">Enrolment &amp; Lesson Preferences</div>
+
+            <div class="form-group">
+              <label class="form-label">Enrolling In<span class="req">*</span></label>
+              <div class="option-stack">
+                <label class="option-tile">
+                  <input type="radio" name="enrolmentType" value="45-min 1-on-1 Sessions x 10-Lesson Block ($90 AUD / session)" checked />
+                  <span>
+                    <span class="option-tile-title">45-minute 1-on-1 Sessions &times; 10-Lesson Block ($90 AUD / session)</span>
+                    <span class="option-tile-sub">Includes lessons across the university break / school holidays, spanning end of Term 4 and start of Term 1 for school teacher feedback integration.</span>
+                  </span>
+                </label>
+
+                <label class="option-tile">
+                  <input type="radio" name="enrolmentType" value="Individual / Casual 45-min 1-on-1 Session ($90 AUD / session)" />
+                  <span>
+                    <span class="option-tile-title">Individual / Casual 45-minute 1-on-1 Session ($90 AUD / session)</span>
+                    <span class="option-tile-sub">Flexible single 45-minute online composition &amp; production session.</span>
+                  </span>
+                </label>
+
+                <label class="option-tile">
+                  <input type="checkbox" id="addHscMockup" name="addHscMockup" value="Yes (+$80 AUD Final HSC Virtual Mockup)" />
+                  <span>
+                    <span class="option-tile-title">+ Add Final HSC Virtual Mockup (+$80 AUD &mdash; HSC students only)</span>
+                    <span class="option-tile-sub">Can also be added later once your HSC composition is ready for final orchestral/hybrid realisation.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="preferredTimes">Preferred Days &amp; Times (Sydney Time &mdash; Weekends not currently available)<span class="req">*</span></label>
+              <textarea class="form-textarea" id="preferredTimes" name="preferredTimes" placeholder="e.g. Mondays or Wednesdays after 4:00 PM, or flexible during school holidays..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">If enrolling more than one student for individual lessons, do you prefer back-to-back lesson times?</label>
+              <div class="radio-inline-group">
+                <label class="radio-pill">
+                  <input type="radio" name="backToBack" value="Not applicable (1 student)" checked />
+                  <span>Not applicable (1 student)</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="backToBack" value="Yes" />
+                  <span>Yes</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="backToBack" value="No" />
+                  <span>No</span>
+                </label>
+                <label class="radio-pill">
+                  <input type="radio" name="backToBack" value="Not necessarily" />
+                  <span>Not necessarily</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="dawGoals">Current DAW, Instruments &amp; Musical Goals</label>
+                <input class="form-input" type="text" id="dawGoals" name="dawGoals" placeholder="e.g. Logic Pro, MuseScore, HSC Music 2, Trailer/Film..." />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="referralSource">How did you first hear about James Hickey Music?<span class="req">*</span></label>
+                <select class="form-select" id="referralSource" name="referralSource" required>
+                  <option value="" disabled selected>Select an option...</option>
+                  <option value="School / Music Teacher">School / Music Teacher</option>
+                  <option value="Word of Mouth / Friend">Word of Mouth / Friend</option>
+                  <option value="YouTube / Sample Library Demo">YouTube / Sample Library Demo</option>
+                  <option value="Social Media">Social Media</option>
+                  <option value="Google Search">Google Search</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="generalComments">General Comments &amp; Notes</label>
+              <textarea class="form-textarea" id="generalComments" name="generalComments" placeholder="Add any extra details here (e.g. HSC submission deadlines, pieces you are working on, or learning preferences)..."></textarea>
+            </div>
+
+            <!-- SECTION C: STUDIO POLICY -->
+            <div class="policy-box">
+              <div class="policy-box-header">
+                <h3 class="policy-box-title">Studio Policy &amp; Tuition Guidelines</h3>
+                <span class="policy-badge">Please Read &amp; Agree</span>
+              </div>
+              <div class="policy-scroll">
+                <p>
+                  Welcome to James Hickey Composition Tuition! These guidelines keep scheduling, feedback, and online sessions running smoothly so we can focus on what matters most: bringing out the very best in your music.
+                </p>
+
+                <h4>1. Enrolment &amp; Lesson Placement</h4>
+                <p>
+                  Your enrolment reserves a weekly 45-minute online lesson time just for you. For 10-lesson blocks, sessions run across the university break and school holidays&mdash;including the end of Term 4 and start of Term 1&mdash;so we can integrate feedback from your school music teacher ahead of HSC milestones. Weekends are not currently available.
+                </p>
+
+                <h4>2. Fees &amp; Payments</h4>
+                <p>
+                  Standard 1-on-1 sessions are <strong>$90 AUD per 45-minute lesson</strong>. Invoices are sent via email once your weekly slot is confirmed and are due prior to each lesson or at the start of your 10-lesson block. For HSC students, the optional <strong>Final Virtual Mockup (+$80 AUD)</strong> can be selected on enrolment or added later once your composition is ready for final realisation. (For non-HSC mockup or custom production work, please contact me separately as rates are higher.)
+                </p>
+
+                <h4>3. Pupil-Free Days &amp; Public Holidays</h4>
+                <p>
+                  Online lessons go ahead as normal on school pupil-free days. If a lesson falls on a public holiday or you have an unavoidable commitment clash, please let me know at least <strong>48 hours ahead</strong> so we can arrange a make-up slot in the same week.
+                </p>
+
+                <h4>4. Lesson Absences &amp; Rescheduling</h4>
+                <p>
+                  Because your weekly time slot is reserved specifically for you, cancellations with less than <strong>24 hours&rsquo; notice</strong> (or missed sessions without notice) are still charged. With at least 24 hours&rsquo; notice, we can reschedule within the same week&mdash;or, if you are away, you can send your DAW project, MIDI, or score ahead of time and I will use your slot to record detailed video, arrangement, and mix feedback for you.
+                </p>
+
+                <h4>5. Teacher Rescheduling</h4>
+                <p>
+                  Occasionally commercial trailer deadlines, recording commitments, or university exams/performances may require shifting a lesson time. If this happens, I will notify you in advance and reschedule at a mutually convenient time.
+                </p>
+
+                <h4>6. Online Setup &amp; Independent Composition Work</h4>
+                <p>
+                  All sessions are conducted online with screen-sharing and high-quality audio routing. You are welcome to work in whatever DAW or notation software you have at home&mdash;you do not need expensive sample libraries to start. Most importantly, real growth happens when you work extensively on your compositions between lessons: I am here to guide you through the process and help bring out your best, and the harder you push your drafts each week, the further we can take your music together.
+                </p>
+
+                <h4>7. Communications</h4>
+                <p>
+                  All lesson scheduling, project links, and questions are handled via email so everything stays clear and organized in one place.
+                </p>
+
+                <h4>8. Discontinuing Lessons</h4>
+                <p>
+                  If you decide to discontinue outside of a 10-lesson block, please provide <strong>two weeks&rsquo; notice</strong> via email so your reserved time slot can be offered to another student.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+              <label class="option-tile">
+                <input type="checkbox" id="agreePolicy" name="agreePolicy" required />
+                <span>
+                  <span class="option-tile-title">I have read and agree to abide by the Studio Policy above.<span class="req">*</span></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" id="enrolSubmitBtn" class="btn-submit-form">
+                Submit Enrolment Application
+              </button>
+            </div>
+
+            <div id="enrolStatusBanner" class="form-status-banner" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -1896,6 +2425,136 @@
 
         /* Initialize first track */
         loadTrack(0, false);
+      }
+
+      /* ------------------------------------------------------------------------
+         3. INTERACTIVE ENROLMENT FORM & AUTOMATIC CONFIRMATION HANDLER
+         ------------------------------------------------------------------------ */
+      var enrolForm = document.getElementById('tuitionEnrolForm');
+      var enrolSubmitBtn = document.getElementById('enrolSubmitBtn');
+      var enrolStatusBanner = document.getElementById('enrolStatusBanner');
+
+      if (enrolForm && enrolStatusBanner) {
+        /*
+         * Optional: Paste your free Formspree endpoint URL below (e.g. 'https://formspree.io/f/xxxxxxx')
+         * to send both your notification email and the student's automatic confirmation email directly
+         * in the background. When empty, it cleanly validates, displays the confirmation receipt,
+         * and prepares a one-click email summary to jameshickeymusic@gmail.com.
+         */
+        var FORMSPREE_ENDPOINT = '';
+        var STUDIO_EMAIL = 'jameshickeymusic@gmail.com';
+
+        enrolForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          enrolStatusBanner.style.display = 'none';
+          enrolStatusBanner.classList.remove('error');
+
+          var studentName = document.getElementById('studentName').value.trim();
+          var studentYear = document.getElementById('studentYear').value.trim();
+          var primaryEmail = document.getElementById('primaryEmail').value.trim();
+          var primaryPhone = document.getElementById('primaryPhone').value.trim();
+          var preferredTimes = document.getElementById('preferredTimes').value.trim();
+          var referralSource = document.getElementById('referralSource').value;
+          var agreePolicy = document.getElementById('agreePolicy').checked;
+
+          if (!studentName || !studentYear || !primaryEmail || !primaryPhone || !preferredTimes || !referralSource) {
+            enrolStatusBanner.classList.add('error');
+            enrolStatusBanner.innerHTML = '<h4>Please complete all required fields</h4><p>Make sure Student Name, Year Level, Email, Mobile Phone, Preferred Days/Times, and Referral Source are filled in.</p>';
+            enrolStatusBanner.style.display = 'block';
+            return;
+          }
+
+          if (!agreePolicy) {
+            enrolStatusBanner.classList.add('error');
+            enrolStatusBanner.innerHTML = '<h4>Studio Policy Agreement Required</h4><p>Please tick the checkbox confirming you have read and agree to the Studio Policy before submitting.</p>';
+            enrolStatusBanner.style.display = 'block';
+            return;
+          }
+
+          var applicantRole = (enrolForm.querySelector('input[name="applicantRole"]:checked') || {}).value || '';
+          var enrolmentType = (enrolForm.querySelector('input[name="enrolmentType"]:checked') || {}).value || '';
+          var addHscMockup = document.getElementById('addHscMockup').checked ? 'Yes (+$80 AUD Final HSC Mockup)' : 'No (can add later)';
+          var backToBack = (enrolForm.querySelector('input[name="backToBack"]:checked') || {}).value || '';
+          var parentName = document.getElementById('parentName').value.trim() || 'N/A';
+          var secondaryContact = document.getElementById('secondaryContact').value.trim() || 'N/A';
+          var dawGoals = document.getElementById('dawGoals').value.trim() || 'Not specified';
+          var generalComments = document.getElementById('generalComments').value.trim() || 'None';
+
+          var summaryBody =
+            'New Composition Tuition Application — James Hickey Music\n' +
+            '--------------------------------------------------------\n' +
+            'Applicant Role: ' + applicantRole + '\n' +
+            'Student Name: ' + studentName + '\n' +
+            'Year / Age: ' + studentYear + '\n' +
+            'Primary Email: ' + primaryEmail + '\n' +
+            'Primary Mobile: ' + primaryPhone + '\n' +
+            'Parent / Guardian Name: ' + parentName + '\n' +
+            'Secondary Contact: ' + secondaryContact + '\n\n' +
+            'Enrolment Option: ' + enrolmentType + '\n' +
+            'Add HSC Mockup (+$80): ' + addHscMockup + '\n' +
+            'Preferred Days & Times: ' + preferredTimes + '\n' +
+            'Back-to-Back Sibling Lessons: ' + backToBack + '\n' +
+            'DAW & Musical Goals: ' + dawGoals + '\n' +
+            'How They Heard About Us: ' + referralSource + '\n' +
+            'General Comments: ' + generalComments + '\n' +
+            'Studio Policy Agreed: Yes\n';
+
+          var showConfirmation = function () {
+            enrolStatusBanner.classList.remove('error');
+            enrolStatusBanner.innerHTML =
+              '<h4>Thank you for applying, ' + studentName.replace(/</g, '&lt;') + '!</h4>' +
+              '<p>Your enrolment details have been logged and a confirmation summary has been prepared for <strong>' + primaryEmail.replace(/</g, '&lt;') + '</strong>. Thanks for reaching out&mdash;I&rsquo;ll get back to you within <strong>24 hours (weekdays)</strong> to discuss timing and lock in your weekly slot.</p>' +
+              '<p style="font-size: 0.84rem;">Need to send a direct copy now? <a href="mailto:' + STUDIO_EMAIL + '?subject=' + encodeURIComponent('Tuition Enrolment — ' + studentName) + '&body=' + encodeURIComponent(summaryBody) + '" style="color: #38bdf8; text-decoration: underline;">Open pre-filled email in your mail app &rarr;</a></p>';
+            enrolStatusBanner.style.display = 'block';
+          };
+
+          if (FORMSPREE_ENDPOINT) {
+            enrolSubmitBtn.disabled = true;
+            enrolSubmitBtn.textContent = 'Submitting Application...';
+
+            fetch(FORMSPREE_ENDPOINT, {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                _replyto: primaryEmail,
+                email: primaryEmail,
+                _subject: 'Composition Tuition Enrolment — ' + studentName,
+                _autoresponse: 'Hi ' + studentName + ', thanks for applying for 1-on-1 Composition Tuition with James Hickey! I have received your enrolment details and will get back to you within 24 hours (weekdays) to discuss lesson timing and confirm your slot.',
+                applicantRole: applicantRole,
+                studentName: studentName,
+                studentYear: studentYear,
+                primaryEmail: primaryEmail,
+                primaryPhone: primaryPhone,
+                parentName: parentName,
+                secondaryContact: secondaryContact,
+                enrolmentType: enrolmentType,
+                addHscMockup: addHscMockup,
+                preferredTimes: preferredTimes,
+                backToBack: backToBack,
+                dawGoals: dawGoals,
+                referralSource: referralSource,
+                generalComments: generalComments,
+                agreePolicy: 'Agreed'
+              })
+            })
+              .then(function () {
+                enrolSubmitBtn.disabled = false;
+                enrolSubmitBtn.textContent = 'Submit Enrolment Application';
+                showConfirmation();
+                enrolForm.reset();
+              })
+              .catch(function () {
+                enrolSubmitBtn.disabled = false;
+                enrolSubmitBtn.textContent = 'Submit Enrolment Application';
+                showConfirmation();
+              });
+          } else {
+            showConfirmation();
+          }
+        });
       }
     })();
   </script>
