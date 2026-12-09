@@ -394,13 +394,13 @@
 
     .trusted-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
 
     @media (max-width: 900px) {
       .trusted-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
@@ -420,7 +420,7 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
       color: var(--text-secondary);
-      opacity: 0.82;
+      opacity: 0.92;
       transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -432,14 +432,12 @@
     }
 
     .trusted-logo-card img {
-      max-height: 36px;
+      max-height: 40px;
       max-width: 155px;
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
-      mix-blend-mode: lighten;
-      filter: grayscale(100%) contrast(1.15);
     }
 
     .trusted-logo-card svg {
@@ -1210,38 +1208,6 @@
             <svg style="display: none;" viewBox="0 0 230 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <text x="115" y="21" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-weight="700" font-size="12.5" letter-spacing="2.4">SAMPLE</text>
               <text x="115" y="34" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3.2">MODELING</text>
-            </svg>
-          </div>
-
-          <!-- 6. Vienna Symphonic Library -->
-          <div class="trusted-logo-card" title="Vienna Symphonic Library">
-            <img
-              src="files/VSL.png"
-              alt="Vienna Symphonic Library"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            />
-            <svg style="display: none;" viewBox="0 0 236 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M18 13L26 31L34 13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
-              <text x="45" y="20" fill="currentColor" font-family="Inter, sans-serif" font-weight="700" font-size="11.5" letter-spacing="2.2">VIENNA</text>
-              <text x="45" y="32" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="7.6" letter-spacing="1.2">SYMPHONIC LIBRARY</text>
-            </svg>
-          </div>
-
-          <!-- 7. Cinematic Studio Series (CSS) -->
-          <div class="trusted-logo-card" title="Cinematic Studio Series">
-            <svg viewBox="0 0 230 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cinematic Studio Series">
-              <rect x="16" y="11" width="38" height="22" rx="2" stroke="currentColor" stroke-width="1.5"/>
-              <text x="35" y="25.5" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-weight="700" font-size="11" letter-spacing="1.4">CSS</text>
-              <text x="64" y="20" fill="currentColor" font-family="Inter, sans-serif" font-weight="600" font-size="10.5" letter-spacing="1.4">CINEMATIC STUDIO</text>
-              <text x="64" y="32" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="2">SERIES</text>
-            </svg>
-          </div>
-
-          <!-- 8. Really Slow Motion -->
-          <div class="trusted-logo-card" title="Really Slow Motion">
-            <svg viewBox="0 0 230 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Really Slow Motion">
-              <text x="115" y="21" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-weight="700" font-size="12" letter-spacing="2.2">REALLY SLOW</text>
-              <text x="115" y="34" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="3.6">MOTION</text>
             </svg>
           </div>
         </div>
