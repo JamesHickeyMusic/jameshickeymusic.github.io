@@ -2438,9 +2438,83 @@
         var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgayoeej';
         var STUDIO_EMAIL = 'jameshickeymusic@gmail.com';
 
+        function resetSubmitButton() {
+          if (enrolSubmitBtn) {
+            enrolSubmitBtn.disabled = false;
+            enrolSubmitBtn.textContent = 'Submit Enrolment Application';
+          }
+        }
+
         enrolForm.addEventListener('submit', function (e) {
           e.preventDefault();
-// ... existing code ... -->
+
+          var agreeCheckbox = document.getElementById('agreePolicy');
+          var studentNameEl = document.getElementById('studentName');
+          var studentYearEl = document.getElementById('studentYear');
+          var primaryEmailEl = document.getElementById('primaryEmail');
+          var primaryPhoneEl = document.getElementById('primaryPhone');
+          var parentNameEl = document.getElementById('parentName');
+          var secondaryContactEl = document.getElementById('secondaryContact');
+          var addHscMockupEl = document.getElementById('addHscMockup');
+          var preferredTimesEl = document.getElementById('preferredTimes');
+          var dawGoalsEl = document.getElementById('dawGoals');
+          var referralSourceEl = document.getElementById('referralSource');
+          var generalCommentsEl = document.getElementById('generalComments');
+
+          var applicantRoleInput = enrolForm.querySelector('input[name="applicantRole"]:checked');
+          var enrolmentTypeInput = enrolForm.querySelector('input[name="enrolmentType"]:checked');
+          var backToBackInput = enrolForm.querySelector('input[name="backToBack"]:checked');
+
+          var applicantRole = applicantRoleInput ? applicantRoleInput.value : '';
+          var studentName = studentNameEl ? studentNameEl.value.trim() : '';
+          var studentYear = studentYearEl ? studentYearEl.value.trim() : '';
+          var primaryEmail = primaryEmailEl ? primaryEmailEl.value.trim() : '';
+          var primaryPhone = primaryPhoneEl ? primaryPhoneEl.value.trim() : '';
+          var parentName = parentNameEl ? parentNameEl.value.trim() : '';
+          var secondaryContact = secondaryContactEl ? secondaryContactEl.value.trim() : '';
+          var enrolmentType = enrolmentTypeInput ? enrolmentTypeInput.value : '';
+          var addHscMockup = (addHscMockupEl && addHscMockupEl.checked) ? addHscMockupEl.value : 'No';
+          var preferredTimes = preferredTimesEl ? preferredTimesEl.value.trim() : '';
+          var backToBack = backToBackInput ? backToBackInput.value : '';
+          var dawGoals = dawGoalsEl ? dawGoalsEl.value.trim() : '';
+          var referralSource = referralSourceEl ? referralSourceEl.value : '';
+          var generalComments = generalCommentsEl ? generalCommentsEl.value.trim() : '';
+
+          if (!studentName || !studentYear || !primaryEmail || !primaryPhone || !preferredTimes || !referralSource) {
+            enrolStatusBanner.classList.add('error');
+            enrolStatusBanner.innerHTML =
+              '<h4>Please complete all required fields</h4>' +
+              '<p>Make sure Student Name, Year Level/Age, Email, Mobile Phone, Preferred Days &amp; Times, and How You Heard About Me are filled in.</p>';
+            enrolStatusBanner.style.display = 'block';
+            return;
+          }
+
+          if (!agreeCheckbox || !agreeCheckbox.checked) {
+            enrolStatusBanner.classList.add('error');
+            enrolStatusBanner.innerHTML =
+              '<h4>Studio Policy agreement required</h4>' +
+              '<p>Please tick the box confirming you have read and agree to abide by the Studio Policy before submitting.</p>';
+            enrolStatusBanner.style.display = 'block';
+            return;
+          }
+
+          var summaryBody = [
+            'Role: ' + applicantRole,
+            'Student Name: ' + studentName,
+            'Year / Age: ' + studentYear,
+            'Email: ' + primaryEmail,
+            'Phone: ' + primaryPhone,
+            'Parent / Guardian: ' + (parentName || 'N/A'),
+            'Secondary Contact: ' + (secondaryContact || 'N/A'),
+            'Enrolment: ' + enrolmentType,
+            'Final HSC Mockup (+$80 AUD): ' + addHscMockup,
+            'Preferred Days/Times: ' + preferredTimes,
+            'Back-to-back lessons: ' + backToBack,
+            'DAW & Goals: ' + (dawGoals || 'N/A'),
+            'Referral Source: ' + referralSource,
+            'General Comments: ' + (generalComments || 'None')
+          ].join('\n');
+
           var showConfirmation = function () {
             enrolStatusBanner.classList.remove('error');
             enrolStatusBanner.innerHTML =
@@ -2450,8 +2524,10 @@
           };
 
           if (FORMSPREE_ENDPOINT) {
-            enrolSubmitBtn.disabled = true;
-            enrolSubmitBtn.textContent = 'Submitting Application...';
+            if (enrolSubmitBtn) {
+              enrolSubmitBtn.disabled = true;
+              enrolSubmitBtn.textContent = 'Submitting Application...';
+            }
 
             fetch(FORMSPREE_ENDPOINT, {
               method: 'POST',
@@ -2485,14 +2561,12 @@
                 if (!res.ok) {
                   throw new Error('Formspree returned status ' + res.status);
                 }
-                enrolSubmitBtn.disabled = false;
-                enrolSubmitBtn.textContent = 'Submit Enrolment Application';
+                resetSubmitButton();
                 showConfirmation();
                 enrolForm.reset();
               })
               .catch(function () {
-                enrolSubmitBtn.disabled = false;
-                enrolSubmitBtn.textContent = 'Submit Enrolment Application';
+                resetSubmitButton();
                 enrolStatusBanner.classList.add('error');
                 enrolStatusBanner.innerHTML =
                   '<h4>Could not reach the booking server</h4>' +
