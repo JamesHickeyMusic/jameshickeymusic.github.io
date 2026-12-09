@@ -1704,7 +1704,7 @@
             </p>
           </div>
 
-          <form id="tuitionEnrolForm" novalidate>
+          <form id="tuitionEnrolForm" action="https://formspree.io/f/xgayoeej" method="POST" novalidate>
             <!-- SECTION A: WHO IS BOOKING & CONTACT DETAILS -->
             <div class="form-section-heading">Contact Details</div>
 
@@ -2435,76 +2435,17 @@
       var enrolStatusBanner = document.getElementById('enrolStatusBanner');
 
       if (enrolForm && enrolStatusBanner) {
-        /*
-         * Optional: Paste your free Formspree endpoint URL below (e.g. 'https://formspree.io/f/xxxxxxx')
-         * to send both your notification email and the student's automatic confirmation email directly
-         * in the background. When empty, it cleanly validates, displays the confirmation receipt,
-         * and prepares a one-click email summary to jameshickeymusic@gmail.com.
-         */
-        var FORMSPREE_ENDPOINT = '';
+        var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgayoeej';
         var STUDIO_EMAIL = 'jameshickeymusic@gmail.com';
 
         enrolForm.addEventListener('submit', function (e) {
           e.preventDefault();
-          enrolStatusBanner.style.display = 'none';
-          enrolStatusBanner.classList.remove('error');
-
-          var studentName = document.getElementById('studentName').value.trim();
-          var studentYear = document.getElementById('studentYear').value.trim();
-          var primaryEmail = document.getElementById('primaryEmail').value.trim();
-          var primaryPhone = document.getElementById('primaryPhone').value.trim();
-          var preferredTimes = document.getElementById('preferredTimes').value.trim();
-          var referralSource = document.getElementById('referralSource').value;
-          var agreePolicy = document.getElementById('agreePolicy').checked;
-
-          if (!studentName || !studentYear || !primaryEmail || !primaryPhone || !preferredTimes || !referralSource) {
-            enrolStatusBanner.classList.add('error');
-            enrolStatusBanner.innerHTML = '<h4>Please complete all required fields</h4><p>Make sure Student Name, Year Level, Email, Mobile Phone, Preferred Days/Times, and Referral Source are filled in.</p>';
-            enrolStatusBanner.style.display = 'block';
-            return;
-          }
-
-          if (!agreePolicy) {
-            enrolStatusBanner.classList.add('error');
-            enrolStatusBanner.innerHTML = '<h4>Studio Policy Agreement Required</h4><p>Please tick the checkbox confirming you have read and agree to the Studio Policy before submitting.</p>';
-            enrolStatusBanner.style.display = 'block';
-            return;
-          }
-
-          var applicantRole = (enrolForm.querySelector('input[name="applicantRole"]:checked') || {}).value || '';
-          var enrolmentType = (enrolForm.querySelector('input[name="enrolmentType"]:checked') || {}).value || '';
-          var addHscMockup = document.getElementById('addHscMockup').checked ? 'Yes (+$80 AUD Final HSC Mockup)' : 'No (can add later)';
-          var backToBack = (enrolForm.querySelector('input[name="backToBack"]:checked') || {}).value || '';
-          var parentName = document.getElementById('parentName').value.trim() || 'N/A';
-          var secondaryContact = document.getElementById('secondaryContact').value.trim() || 'N/A';
-          var dawGoals = document.getElementById('dawGoals').value.trim() || 'Not specified';
-          var generalComments = document.getElementById('generalComments').value.trim() || 'None';
-
-          var summaryBody =
-            'New Composition Tuition Application — James Hickey Music\n' +
-            '--------------------------------------------------------\n' +
-            'Applicant Role: ' + applicantRole + '\n' +
-            'Student Name: ' + studentName + '\n' +
-            'Year / Age: ' + studentYear + '\n' +
-            'Primary Email: ' + primaryEmail + '\n' +
-            'Primary Mobile: ' + primaryPhone + '\n' +
-            'Parent / Guardian Name: ' + parentName + '\n' +
-            'Secondary Contact: ' + secondaryContact + '\n\n' +
-            'Enrolment Option: ' + enrolmentType + '\n' +
-            'Add HSC Mockup (+$80): ' + addHscMockup + '\n' +
-            'Preferred Days & Times: ' + preferredTimes + '\n' +
-            'Back-to-Back Sibling Lessons: ' + backToBack + '\n' +
-            'DAW & Musical Goals: ' + dawGoals + '\n' +
-            'How They Heard About Us: ' + referralSource + '\n' +
-            'General Comments: ' + generalComments + '\n' +
-            'Studio Policy Agreed: Yes\n';
-
+// ... existing code ... -->
           var showConfirmation = function () {
             enrolStatusBanner.classList.remove('error');
             enrolStatusBanner.innerHTML =
               '<h4>Thank you for applying, ' + studentName.replace(/</g, '&lt;') + '!</h4>' +
-              '<p>Your enrolment details have been logged and a confirmation summary has been prepared for <strong>' + primaryEmail.replace(/</g, '&lt;') + '</strong>. Thanks for reaching out&mdash;I&rsquo;ll get back to you within <strong>24 hours (weekdays)</strong> to discuss timing and lock in your weekly slot.</p>' +
-              '<p style="font-size: 0.84rem;">Need to send a direct copy now? <a href="mailto:' + STUDIO_EMAIL + '?subject=' + encodeURIComponent('Tuition Enrolment — ' + studentName) + '&body=' + encodeURIComponent(summaryBody) + '" style="color: #38bdf8; text-decoration: underline;">Open pre-filled email in your mail app &rarr;</a></p>';
+              '<p>Your enrolment application has been submitted and a confirmation email is on its way to <strong>' + primaryEmail.replace(/</g, '&lt;') + '</strong>. Thanks for reaching out&mdash;I&rsquo;ll get back to you within <strong>24 hours (weekdays)</strong> to discuss timing and lock in your weekly slot.</p>';
             enrolStatusBanner.style.display = 'block';
           };
 
@@ -2540,7 +2481,10 @@
                 agreePolicy: 'Agreed'
               })
             })
-              .then(function () {
+              .then(function (res) {
+                if (!res.ok) {
+                  throw new Error('Formspree returned status ' + res.status);
+                }
                 enrolSubmitBtn.disabled = false;
                 enrolSubmitBtn.textContent = 'Submit Enrolment Application';
                 showConfirmation();
@@ -2549,7 +2493,12 @@
               .catch(function () {
                 enrolSubmitBtn.disabled = false;
                 enrolSubmitBtn.textContent = 'Submit Enrolment Application';
-                showConfirmation();
+                enrolStatusBanner.classList.add('error');
+                enrolStatusBanner.innerHTML =
+                  '<h4>Could not reach the booking server</h4>' +
+                  '<p>There was a temporary network issue sending your form automatically. You can send your application immediately using the direct email link below:</p>' +
+                  '<p style="font-size: 0.86rem;"><a href="mailto:' + STUDIO_EMAIL + '?subject=' + encodeURIComponent('Tuition Enrolment — ' + studentName) + '&body=' + encodeURIComponent(summaryBody) + '" style="color: #38bdf8; text-decoration: underline;">Send pre-filled application via email &rarr;</a></p>';
+                enrolStatusBanner.style.display = 'block';
               });
           } else {
             showConfirmation();
