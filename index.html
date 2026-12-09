@@ -1136,6 +1136,10 @@
       </div>
 
       <div class="hero-bg-hud">
+        <span id="bgVideoStatus" class="hero-bg-status" role="status" aria-live="polite">
+          <span id="bgVideoDot" class="status-dot"></span>
+          <span id="bgVideoStatusText">LOADING vidweb.mp4</span>
+        </span>
         <button type="button" id="toggleAudioVideoBtn" class="video-toggle-btn" aria-label="Mute or unmute hero background video">
           UNMUTE
         </button>
@@ -1513,6 +1517,13 @@
       var bgVideo = document.getElementById('heroBgVideo');
       var togglePlayBtn = document.getElementById('toggleBgVideoBtn');
       var toggleAudioBtn = document.getElementById('toggleAudioVideoBtn');
+      var statusTextEl = document.getElementById('bgVideoStatusText');
+      var statusDotEl = document.getElementById('bgVideoDot');
+
+      function setBgStatus(text, isActive) {
+        if (statusTextEl) statusTextEl.textContent = text;
+        if (statusDotEl) statusDotEl.classList.toggle('paused', !isActive);
+      }
 
       if (bgVideo) {
         var videoCandidates = [
@@ -1532,8 +1543,10 @@
           var p = bgVideo.play();
           if (p && typeof p.then === 'function') {
             p.then(function () {
+              setBgStatus('vidweb.mp4 PLAYING', true);
               if (togglePlayBtn) togglePlayBtn.textContent = 'PAUSE VIDEO';
             }).catch(function () {
+              setBgStatus('vidweb.mp4 READY (TAP PLAY)', false);
               if (togglePlayBtn) togglePlayBtn.textContent = 'PLAY VIDEO';
             });
           }
@@ -1541,18 +1554,36 @@
 
         var loadCandidate = function (idx) {
           if (idx >= videoCandidates.length) {
-            if (togglePlayBtn) togglePlayBtn.textContent = 'PLAY VIDEO';
+            setBgStatus('vidweb.mp4 UNAVAILABLE', false);
+            if (togglePlayBtn) togglePlayBtn.textContent = 'RETRY VIDEO';
             return;
           }
           candidateIndex = idx;
+          setBgStatus('LOADING ' + videoCandidates[idx], true);
+
+          while (bgVideo.firstChild) {
+            bgVideo.removeChild(bgVideo.firstChild);
+          }
+          var srcTag = document.createElement('source');
+          srcTag.src = videoCandidates[idx];
+          srcTag.type = 'video/mp4';
+          bgVideo.appendChild(srcTag);
+
           bgVideo.src = videoCandidates[idx];
           bgVideo.load();
           attemptPlay();
         };
 
         bgVideo.addEventListener('error', function () {
+          var mediaErr = bgVideo.error;
           if (candidateIndex + 1 < videoCandidates.length) {
             loadCandidate(candidateIndex + 1);
+          } else if (mediaErr && mediaErr.code === 4) {
+            setBgStatus('CODEC / FORMAT NOT SUPPORTED', false);
+            if (togglePlayBtn) togglePlayBtn.textContent = 'RETRY VIDEO';
+          } else {
+            setBgStatus('vidweb.mp4 NOT FOUND', false);
+            if (togglePlayBtn) togglePlayBtn.textContent = 'RETRY VIDEO';
           }
         });
 
@@ -1564,13 +1595,14 @@
         if (togglePlayBtn) {
           togglePlayBtn.addEventListener('click', function () {
             if (bgVideo.paused) {
-              if (!bgVideo.getAttribute('src')) {
+              if (!bgVideo.getAttribute('src') || bgVideo.error) {
                 loadCandidate(0);
               } else {
                 attemptPlay();
               }
             } else {
               bgVideo.pause();
+              setBgStatus('vidweb.mp4 PAUSED', false);
               togglePlayBtn.textContent = 'PLAY VIDEO';
             }
           });
