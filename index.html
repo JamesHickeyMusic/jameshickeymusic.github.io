@@ -973,6 +973,59 @@
       overflow: hidden;
     }
 
+    .contact-dropdown-wrap {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .contact-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 18px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .contact-toggle-btn:hover {
+      background-color: var(--bg-hover);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .contact-chevron {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-slate);
+      transition: transform 0.2s ease;
+    }
+
+    .contact-toggle-btn[aria-expanded="true"] .contact-chevron {
+      transform: rotate(180deg);
+    }
+
+    .contact-dropdown-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      background-color: var(--bg-void);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .contact-dropdown-panel.open {
+      display: block;
+    }
+
     .site-footer {
       border-top: 1px solid var(--border-hairline);
       background-color: var(--bg-surface);
@@ -1330,6 +1383,24 @@
           <!-- Embedded Jotform Enrolment Form -->
           <div class="jotform-embed-wrap">
             <script type="text/javascript" src="https://form.jotform.com/jsform/263420274149051"></script>
+          </div>
+
+          <!-- Contact Us Dropdown Form -->
+          <div class="contact-dropdown-wrap">
+            <button
+              type="button"
+              id="contactDropdownBtn"
+              class="contact-toggle-btn"
+              aria-expanded="false"
+              aria-controls="contactDropdownPanel"
+            >
+              <span>Contact Us</span>
+              <span class="contact-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+
+            <div id="contactDropdownPanel" class="contact-dropdown-panel">
+              <script type="text/javascript" src="https://form.jotform.com/jsform/263422683807058"></script>
+            </div>
           </div>
         </div>
       </div>
@@ -1843,6 +1914,19 @@
 
         /* Initialize first track */
         loadTrack(0, false);
+      }
+
+      /* ------------------------------------------------------------------------
+         3. CONTACT US DROPDOWN TOGGLE
+         ------------------------------------------------------------------------ */
+      var contactBtn = document.getElementById('contactDropdownBtn');
+      var contactPanel = document.getElementById('contactDropdownPanel');
+
+      if (contactBtn && contactPanel) {
+        contactBtn.addEventListener('click', function () {
+          var isOpen = contactPanel.classList.toggle('open');
+          contactBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
       }
     })();
   </script>
