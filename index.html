@@ -206,9 +206,8 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      opacity: 0.85;
+      opacity: 0.88;
       filter: contrast(1.04);
-      transition: opacity 0.4s ease;
     }
 
     /* Balanced dark vignette so video shines through while white typography stays crisp */
@@ -217,8 +216,8 @@
       inset: 0;
       z-index: 1;
       background:
-        linear-gradient(180deg, rgba(5, 5, 6, 0.45) 0%, rgba(5, 5, 6, 0.72) 60%, #050506 100%),
-        radial-gradient(circle at 30% 45%, rgba(5, 5, 6, 0.25) 0%, rgba(5, 5, 6, 0.78) 100%);
+        linear-gradient(180deg, rgba(5, 5, 6, 0.35) 0%, rgba(5, 5, 6, 0.65) 65%, #050506 100%),
+        radial-gradient(circle at 30% 45%, rgba(5, 5, 6, 0.15) 0%, rgba(5, 5, 6, 0.72) 100%);
       pointer-events: none;
     }
 
@@ -1116,16 +1115,12 @@
         <video
           id="heroBgVideo"
           class="hero-bg-video"
-          src="vidweb.mp4"
           autoplay
           muted
           loop
           playsinline
           preload="auto"
-        >
-          <source src="vidweb.mp4" type="video/mp4" />
-          <source src="https://jameshickeymusic.github.io/vidweb.mp4" type="video/mp4" />
-        </video>
+        ></video>
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
 
@@ -1520,15 +1515,23 @@
       var toggleAudioBtn = document.getElementById('toggleAudioVideoBtn');
 
       if (bgVideo) {
+        var videoCandidates = [
+          'vidweb.mp4',
+          './vidweb.mp4',
+          '/vidweb.mp4',
+          'VIDWEB.MP4'
+        ];
+        var candidateIndex = 0;
+
         bgVideo.muted = true;
         bgVideo.defaultMuted = true;
         bgVideo.playsInline = true;
         bgVideo.loop = true;
 
-        var startPlayback = function () {
-          var playPromise = bgVideo.play();
-          if (playPromise && typeof playPromise.then === 'function') {
-            playPromise.then(function () {
+        var attemptPlay = function () {
+          var p = bgVideo.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
               if (togglePlayBtn) togglePlayBtn.textContent = 'PAUSE VIDEO';
             }).catch(function () {
               if (togglePlayBtn) togglePlayBtn.textContent = 'PLAY VIDEO';
@@ -1536,15 +1539,36 @@
           }
         };
 
-        bgVideo.addEventListener('loadeddata', startPlayback);
-        startPlayback();
+        var loadCandidate = function (idx) {
+          if (idx >= videoCandidates.length) {
+            if (togglePlayBtn) togglePlayBtn.textContent = 'PLAY VIDEO';
+            return;
+          }
+          candidateIndex = idx;
+          bgVideo.src = videoCandidates[idx];
+          bgVideo.load();
+          attemptPlay();
+        };
+
+        bgVideo.addEventListener('error', function () {
+          if (candidateIndex + 1 < videoCandidates.length) {
+            loadCandidate(candidateIndex + 1);
+          }
+        });
+
+        bgVideo.addEventListener('canplay', attemptPlay);
+        bgVideo.addEventListener('loadeddata', attemptPlay);
+
+        loadCandidate(0);
 
         if (togglePlayBtn) {
           togglePlayBtn.addEventListener('click', function () {
             if (bgVideo.paused) {
-              bgVideo.play().then(function () {
-                togglePlayBtn.textContent = 'PAUSE VIDEO';
-              }).catch(function () {});
+              if (!bgVideo.getAttribute('src')) {
+                loadCandidate(0);
+              } else {
+                attemptPlay();
+              }
             } else {
               bgVideo.pause();
               togglePlayBtn.textContent = 'PLAY VIDEO';
@@ -1556,7 +1580,7 @@
           toggleAudioBtn.addEventListener('click', function () {
             bgVideo.muted = !bgVideo.muted;
             if (!bgVideo.muted && bgVideo.paused) {
-              bgVideo.play().catch(function () {});
+              attemptPlay();
             }
             toggleAudioBtn.textContent = bgVideo.muted ? 'UNMUTE' : 'MUTE';
           });
