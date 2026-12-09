@@ -973,6 +973,10 @@
       overflow: hidden;
     }
 
+    .form-dropdown-wrap {
+      margin-top: 8px;
+    }
+
     .contact-dropdown-wrap {
       margin-top: 28px;
       padding-top: 24px;
@@ -1076,6 +1080,7 @@
         <a href="#about">Who I Am</a>
         <a href="#credits" class="nav-hide-mobile">Credits</a>
         <a href="#tuition">Tuition &amp; Pricing</a>
+        <a href="#contact-us-section">Contact Us</a>
         <a href="#sign-up" class="nav-cta">Book Tuition Here</a>
       </nav>
     </div>
@@ -1365,28 +1370,28 @@
         <div style="max-width: 720px; margin: 0 auto; text-align: center;">
           <p class="eyebrow"><span class="eyebrow-accent">/</span>04 &mdash; Enrolment</p>
           <h2 class="section-title">Composition Tuition Booking Form</h2>
-          <p class="section-lead" style="margin: 0 auto;">
-            Share a few details below so we can lock in a weekly session time that suits your schedule and musical goals.
-          </p>
-        </div>
+          <!-- Embedded Jotform Enrolment Form Dropdown -->
+          <div class="form-dropdown-wrap">
+            <button
+              type="button"
+              id="bookingDropdownBtn"
+              class="contact-toggle-btn"
+              aria-expanded="false"
+              aria-controls="bookingDropdownPanel"
+            >
+              <span>Composition Tuition Booking Form</span>
+              <span class="contact-chevron" aria-hidden="true">&#9662;</span>
+            </button>
 
-        <div class="enrol-card">
-          <div class="enrol-intro">
-            <p>
-              I offer personalized 1-on-1 online composition and production tuition tailored to each student&rsquo;s creative voice, DAW setup, and musical goals. Through practical mentoring, arrangement coaching, and hands-on virtual orchestration, I help students turn rough ideas into finished, industry-ready tracks&mdash;whether preparing an HSC Music portfolio or developing their own original sound.
-            </p>
-            <p>
-              Please fill out the details below so we can schedule sessions that fit your plans. Once submitted, you&rsquo;ll receive an automatic confirmation email and I&rsquo;ll follow up within <strong>24 hours (weekdays)</strong> to discuss timing and confirm your slot.
-            </p>
-          </div>
-
-          <!-- Embedded Jotform Enrolment Form -->
-          <div class="jotform-embed-wrap">
-            <script type="text/javascript" src="https://form.jotform.com/jsform/263420274149051"></script>
+            <div id="bookingDropdownPanel" class="contact-dropdown-panel">
+              <div class="jotform-embed-wrap">
+                <script type="text/javascript" src="https://form.jotform.com/jsform/263420274149051"></script>
+              </div>
+            </div>
           </div>
 
           <!-- Contact Us Dropdown Form -->
-          <div class="contact-dropdown-wrap">
+          <div id="contact-us-section" class="contact-dropdown-wrap">
             <button
               type="button"
               id="contactDropdownBtn"
@@ -1917,8 +1922,18 @@
       }
 
       /* ------------------------------------------------------------------------
-         3. CONTACT US DROPDOWN TOGGLE
+         3. BOOKING & CONTACT US DROPDOWN TOGGLES
          ------------------------------------------------------------------------ */
+      var bookingBtn = document.getElementById('bookingDropdownBtn');
+      var bookingPanel = document.getElementById('bookingDropdownPanel');
+
+      if (bookingBtn && bookingPanel) {
+        bookingBtn.addEventListener('click', function () {
+          var isOpen = bookingPanel.classList.toggle('open');
+          bookingBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+
       var contactBtn = document.getElementById('contactDropdownBtn');
       var contactPanel = document.getElementById('contactDropdownPanel');
 
@@ -1928,6 +1943,20 @@
           contactBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
       }
+
+      /* Auto-open the matching dropdown when jumped to via anchor link */
+      function syncDropdownFromHash() {
+        if (window.location.hash === '#sign-up' && bookingBtn && bookingPanel) {
+          bookingPanel.classList.add('open');
+          bookingBtn.setAttribute('aria-expanded', 'true');
+        } else if (window.location.hash === '#contact-us-section' && contactBtn && contactPanel) {
+          contactPanel.classList.add('open');
+          contactBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      window.addEventListener('hashchange', syncDropdownFromHash);
+      syncDropdownFromHash();
     })();
   </script>
 </body>
