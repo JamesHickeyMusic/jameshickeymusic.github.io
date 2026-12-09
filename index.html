@@ -1138,7 +1138,7 @@
       <div class="hero-bg-hud">
         <span id="bgVideoStatus" class="hero-bg-status" role="status" aria-live="polite">
           <span id="bgVideoDot" class="status-dot"></span>
-          <span id="bgVideoStatusText">LOADING vidweb.mp4</span>
+          <span id="bgVideoStatusText">LOADING Timeline 1(2).mp4</span>
         </span>
         <button type="button" id="toggleAudioVideoBtn" class="video-toggle-btn" aria-label="Mute or unmute hero background video">
           UNMUTE
@@ -1512,7 +1512,7 @@
       }
 
       /* ------------------------------------------------------------------------
-         1. DIRECT HERO BACKGROUND VIDEO (vidweb.mp4) & CONTROLS
+         1. DIRECT HERO BACKGROUND VIDEO (Timeline 1(2).mp4) & CONTROLS
          ------------------------------------------------------------------------ */
       var bgVideo = document.getElementById('heroBgVideo');
       var togglePlayBtn = document.getElementById('toggleBgVideoBtn');
@@ -1527,10 +1527,12 @@
 
       if (bgVideo) {
         var videoCandidates = [
-          'vidweb.mp4',
-          './vidweb.mp4',
-          '/vidweb.mp4',
-          'VIDWEB.MP4'
+          'Timeline%201%282%29.mp4',
+          'Timeline 1(2).mp4',
+          './Timeline%201%282%29.mp4',
+          './Timeline 1(2).mp4',
+          '/Timeline%201%282%29.mp4',
+          'timeline 1(2).mp4'
         ];
         var candidateIndex = 0;
 
@@ -1543,10 +1545,10 @@
           var p = bgVideo.play();
           if (p && typeof p.then === 'function') {
             p.then(function () {
-              setBgStatus('vidweb.mp4 PLAYING', true);
+              setBgStatus('Timeline 1(2).mp4 PLAYING', true);
               if (togglePlayBtn) togglePlayBtn.textContent = 'PAUSE VIDEO';
             }).catch(function () {
-              setBgStatus('vidweb.mp4 READY (TAP PLAY)', false);
+              setBgStatus('Timeline 1(2).mp4 READY (TAP PLAY)', false);
               if (togglePlayBtn) togglePlayBtn.textContent = 'PLAY VIDEO';
             });
           }
@@ -1554,7 +1556,7 @@
 
         var loadCandidate = function (idx) {
           if (idx >= videoCandidates.length) {
-            setBgStatus('vidweb.mp4 UNAVAILABLE', false);
+            setBgStatus('Timeline 1(2).mp4 UNAVAILABLE', false);
             if (togglePlayBtn) togglePlayBtn.textContent = 'RETRY VIDEO';
             return;
           }
@@ -1582,7 +1584,7 @@
             setBgStatus('CODEC / FORMAT NOT SUPPORTED', false);
             if (togglePlayBtn) togglePlayBtn.textContent = 'RETRY VIDEO';
           } else {
-            setBgStatus('vidweb.mp4 NOT FOUND', false);
+            setBgStatus('Timeline 1(2).mp4 NOT FOUND', false);
             if (togglePlayBtn) togglePlayBtn.textContent = 'RETRY VIDEO';
           }
         });
@@ -1602,7 +1604,7 @@
               }
             } else {
               bgVideo.pause();
-              setBgStatus('vidweb.mp4 PAUSED', false);
+              setBgStatus('Timeline 1(2).mp4 PAUSED', false);
               togglePlayBtn.textContent = 'PLAY VIDEO';
             }
           });
