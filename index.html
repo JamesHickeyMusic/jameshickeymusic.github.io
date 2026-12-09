@@ -538,6 +538,271 @@
     }
 
     /* ==========================================================================
+       6B. REELCRAFTER-STYLE DEMO TRACKS & WAVEFORM PLAYER
+       ========================================================================== */
+    .reel-player-box {
+      margin-top: 44px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .reel-player-box {
+        padding: 22px 18px;
+      }
+    }
+
+    .reel-player-header {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin: 0 0 24px;
+    }
+
+    .reel-transport-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .reel-transport-row {
+        gap: 14px;
+      }
+    }
+
+    .reel-play-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #a1a1aa;
+      color: #050506;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .reel-play-btn:hover {
+      background-color: #f4f4f5;
+      transform: scale(1.03);
+    }
+
+    .reel-play-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .reel-waveform-stage {
+      position: relative;
+      flex: 1;
+      height: 82px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .reel-waveform-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .reel-volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .reel-mute-btn {
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      padding: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.18s ease;
+    }
+
+    .reel-mute-btn:hover {
+      color: #f4f4f5;
+    }
+
+    .reel-volume-slider {
+      width: 72px;
+      accent-color: #e4e4e7;
+      cursor: pointer;
+      height: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .reel-volume-slider {
+        display: none;
+      }
+    }
+
+    .reel-now-playing {
+      margin: 14px 0 28px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+    }
+
+    .reel-now-playing span {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .reel-list-heading {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0 0 12px;
+    }
+
+    .reel-tracklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .reel-track-item {
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.15s ease;
+    }
+
+    .reel-track-item.active {
+      border-bottom-color: rgba(255, 255, 255, 0.36);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
+    .reel-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 10px;
+      cursor: pointer;
+    }
+
+    .reel-track-row:hover {
+      background-color: rgba(255, 255, 255, 0.025);
+    }
+
+    .reel-track-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Animated 3-bar equalizer for active track */
+    .reel-eq-bars {
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+      opacity: 0;
+    }
+
+    .reel-track-item.active .reel-eq-bars {
+      opacity: 1;
+    }
+
+    .reel-eq-bars i {
+      display: block;
+      width: 3px;
+      height: 4px;
+      background-color: #a1a1aa;
+      border-radius: 1px;
+    }
+
+    .reel-track-item.active.playing .reel-eq-bars i:nth-child(1) {
+      animation: reelEqBounce 0.65s ease-in-out infinite alternate;
+    }
+    .reel-track-item.active.playing .reel-eq-bars i:nth-child(2) {
+      animation: reelEqBounce 0.45s ease-in-out 0.15s infinite alternate;
+    }
+    .reel-track-item.active.playing .reel-eq-bars i:nth-child(3) {
+      animation: reelEqBounce 0.55s ease-in-out 0.3s infinite alternate;
+    }
+
+    @keyframes reelEqBounce {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    .reel-track-title {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .reel-track-item.active .reel-track-title,
+    .reel-track-row:hover .reel-track-title {
+      color: var(--text-primary);
+    }
+
+    .reel-note-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 3px 5px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .reel-note-btn:hover,
+    .reel-note-btn.open {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated);
+    }
+
+    .reel-track-time {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .reel-track-item.active .reel-track-time {
+      color: var(--text-primary);
+    }
+
+    .reel-track-notes {
+      display: none;
+      padding: 0 12px 14px 36px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .reel-track-notes.open {
+      display: block;
+    }
+
+    /* ==========================================================================
        7. TUITION PILLARS & PRICING
        ========================================================================== */
     .pillars-grid {
@@ -1093,6 +1358,42 @@
           Selected trailer and production music catalogs, sample library developer demos, and original stage and interactive scores.
         </p>
 
+        <!-- ReelCrafter-Style Interactive Audio Reel -->
+        <div class="reel-player-box" aria-label="James Hickey's Music Audio Reel">
+          <h3 class="reel-player-header">James Hickey&rsquo;s Music</h3>
+
+          <div class="reel-transport-row">
+            <button type="button" id="reelPlayPauseBtn" class="reel-play-btn" aria-label="Play or pause selected track">
+              <svg id="reelPlayIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="reelPauseIcon" viewBox="0 0 24 24" style="display: none;" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+
+            <div class="reel-waveform-stage" id="reelWaveformStage" role="slider" tabindex="0" aria-label="Audio waveform scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <canvas id="reelWaveformCanvas" class="reel-waveform-canvas"></canvas>
+            </div>
+
+            <div class="reel-volume-wrap">
+              <button type="button" id="reelMuteBtn" class="reel-mute-btn" aria-label="Mute or unmute audio">
+                <svg id="reelVolOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+                <svg id="reelVolOffIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
+                  <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+                </svg>
+              </button>
+              <input type="range" id="reelVolumeSlider" class="reel-volume-slider" min="0" max="1" step="0.02" value="1" aria-label="Audio volume" />
+            </div>
+          </div>
+
+          <p class="reel-now-playing" id="reelNowPlaying">
+            Now playing: <span>Flying to Fantasia (Performance Samples Demo)</span> - 0:00/0:00
+          </p>
+
+          <h4 class="reel-list-heading">Demo Tracks</h4>
+          <ul class="reel-tracklist" id="reelTracklist"></ul>
+          <audio id="reelAudioEngine" preload="metadata" crossorigin="anonymous"></audio>
+        </div>
+
         <div class="credits-grid">
           <!-- Column 1: Trailer & Production Music -->
           <div class="credit-panel">
@@ -1639,6 +1940,395 @@
           }
         });
       });
+
+      /* ------------------------------------------------------------------------
+         4. REELCRAFTER-STYLE AUDIO REEL & WAVEFORM SCRUBBER
+         ------------------------------------------------------------------------ */
+      var reelTracks = [
+        {
+          file: 'Performance Samples Vista II demo.mp3',
+          title: 'Flying to Fantasia (Performance Samples Demo)',
+          note: 'Official product demo composed and orchestrated for Performance Samples Vista II.'
+        },
+        {
+          file: 'Supercell Drumstorm.mp3',
+          title: 'Supercell Drumstorm (University Assessment and Library Track)',
+          note: 'High-impact percussive hybrid trailer cue created for University of Sydney composition assessment and commercial library release.'
+        },
+        {
+          file: 'Epic Music.mp3',
+          title: 'Army of Poly-Drumbones University Assessment and Library Track (Early Version)',
+          note: 'Early work-in-progress version exploring polyrhythmic low brass and percussion writing for university composition and trailer catalog.'
+        },
+        {
+          file: 'AB.mp3',
+          title: 'Adventure Bound (VSL Official Demo)',
+          note: 'Official orchestral demo composed for Vienna Symphonic Library showcasing dynamic woodwind, brass, and string phrasing.'
+        },
+        {
+          file: 'HTLOTR.mp3',
+          title: 'The Hobbit 1 Trailer (Early Version)',
+          note: 'Early version custom rescore and orchestral mockup for The Hobbit: An Unexpected Journey theatrical trailer.'
+        },
+        {
+          file: 'HP.mp3',
+          title: 'Harry Potter 1 Trailer (Early Version)',
+          note: 'Early version thematic trailer arrangement and virtual orchestration rescore for Harry Potter and the Philosopher’s Stone.'
+        }
+      ];
+
+      var audioEl = document.getElementById('reelAudioEngine');
+      var playPauseBtn = document.getElementById('reelPlayPauseBtn');
+      var playIcon = document.getElementById('reelPlayIcon');
+      var pauseIcon = document.getElementById('reelPauseIcon');
+      var muteBtn = document.getElementById('reelMuteBtn');
+      var volOnIcon = document.getElementById('reelVolOnIcon');
+      var volOffIcon = document.getElementById('reelVolOffIcon');
+      var volSlider = document.getElementById('reelVolumeSlider');
+      var nowPlayingEl = document.getElementById('reelNowPlaying');
+      var tracklistEl = document.getElementById('reelTracklist');
+      var waveStage = document.getElementById('reelWaveformStage');
+      var waveCanvas = document.getElementById('reelWaveformCanvas');
+
+      if (audioEl && tracklistEl && waveCanvas && waveStage) {
+        var currentIndex = 0;
+        var durations = new Array(reelTracks.length).fill(0);
+        var peaksCache = {};
+        var isScrubbing = false;
+        var audioCtx = null;
+
+        function formatTime(sec) {
+          if (!isFinite(sec) || sec < 0) return '0:00';
+          var m = Math.floor(sec / 60);
+          var s = Math.floor(sec % 60);
+          return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function generateFallbackPeaks(seedIndex, barCount) {
+          var arr = [];
+          for (var i = 0; i < barCount; i++) {
+            var pos = i / barCount;
+            var env = Math.sin(pos * Math.PI);
+            var n = Math.abs(Math.sin((i + 1) * (seedIndex + 2.3) * 0.67) * Math.cos(i * 0.29 + seedIndex));
+            arr.push(Math.max(0.06, Math.min(1, env * (0.28 + 0.72 * n))));
+          }
+          return arr;
+        }
+
+        function extractPeaksFromFile(filePath, idx) {
+          if (peaksCache[idx]) {
+            drawWaveform();
+            return;
+          }
+          var barCount = 130;
+          peaksCache[idx] = generateFallbackPeaks(idx, barCount);
+          drawWaveform();
+
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          fetch(encodeURI(filePath))
+            .then(function (res) {
+              if (!res.ok) throw new Error('Fetch failed');
+              return res.arrayBuffer();
+            })
+            .then(function (buf) {
+              if (!audioCtx) audioCtx = new AudioContextClass();
+              return audioCtx.decodeAudioData(buf);
+            })
+            .then(function (decoded) {
+              durations[idx] = decoded.duration;
+              var durEl = document.getElementById('reel-dur-' + idx);
+              if (durEl) durEl.textContent = formatTime(decoded.duration);
+              if (idx === currentIndex) updateNowPlaying();
+
+              var channel = decoded.getChannelData(0);
+              var blockSize = Math.max(1, Math.floor(channel.length / barCount));
+              var peaks = [];
+              var maxPeak = 0.001;
+              for (var b = 0; b < barCount; b++) {
+                var sum = 0;
+                var start = b * blockSize;
+                for (var j = 0; j < blockSize; j += 8) {
+                  var val = Math.abs(channel[start + j] || 0);
+                  if (val > sum) sum = val;
+                }
+                if (sum > maxPeak) maxPeak = sum;
+                peaks.push(sum);
+              }
+              peaksCache[idx] = peaks.map(function (p) {
+                return Math.max(0.05, p / maxPeak);
+              });
+              if (idx === currentIndex) drawWaveform();
+            })
+            .catch(function () {
+              /* Keeps clean deterministic waveform bars if local file isn't decoded yet */
+            });
+        }
+
+        function drawWaveform() {
+          var rect = waveStage.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          var dpr = window.devicePixelRatio || 1;
+          waveCanvas.width = Math.round(rect.width * dpr);
+          waveCanvas.height = Math.round(rect.height * dpr);
+
+          var ctx = waveCanvas.getContext('2d');
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, rect.width, rect.height);
+
+          var peaks = peaksCache[currentIndex] || generateFallbackPeaks(currentIndex, 130);
+          var totalBars = peaks.length;
+          var sidePad = 18;
+          var usableW = Math.max(40, rect.width - sidePad * 2);
+          var step = usableW / totalBars;
+          var barW = Math.max(1.5, Math.min(2.6, step * 0.55));
+          var midY = rect.height * 0.54;
+          var maxH = rect.height * 0.40;
+
+          var dur = audioEl.duration || durations[currentIndex] || 0;
+          var progress = dur > 0 ? Math.max(0, Math.min(1, audioEl.currentTime / dur)) : 0;
+          var playheadX = sidePad + progress * usableW;
+
+          /* Lead-in and lead-out dotted baseline */
+          ctx.fillStyle = '#52525b';
+          for (var dx = 2; dx < sidePad - 3; dx += 4) {
+            ctx.fillRect(dx, midY - 1, 2, 2);
+          }
+          for (var rx = sidePad + usableW + 3; rx < rect.width - 2; rx += 4) {
+            ctx.fillRect(rx, midY - 1, 2, 2);
+          }
+
+          /* Vertical waveform bars */
+          for (var i = 0; i < totalBars; i++) {
+            var x = sidePad + i * step;
+            var h = Math.max(2, peaks[i] * maxH);
+            ctx.fillStyle = x <= playheadX ? '#d4d4d8' : '#52525b';
+            ctx.fillRect(x, midY - h, barW, h * 2);
+          }
+
+          /* Vertical playhead line & elapsed timestamp */
+          ctx.strokeStyle = '#e4e4e7';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(playheadX, 6);
+          ctx.lineTo(playheadX, rect.height - 4);
+          ctx.stroke();
+
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '11px "JetBrains Mono", monospace';
+          var labelX = playheadX + 6;
+          if (labelX + 36 > rect.width) labelX = playheadX - 38;
+          ctx.fillText(formatTime(audioEl.currentTime), Math.max(4, labelX), 15);
+        }
+
+        function updateNowPlaying() {
+          var t = reelTracks[currentIndex];
+          var cur = formatTime(audioEl.currentTime);
+          var tot = formatTime(audioEl.duration || durations[currentIndex] || 0);
+          if (nowPlayingEl && t) {
+            nowPlayingEl.innerHTML = 'Now playing: <span>' + t.title + '</span> - ' + cur + '/' + tot;
+          }
+          if (waveStage && (audioEl.duration || durations[currentIndex])) {
+            var pct = Math.round((audioEl.currentTime / (audioEl.duration || durations[currentIndex])) * 100);
+            waveStage.setAttribute('aria-valuenow', String(pct));
+          }
+        }
+
+        function syncPlayStateUI() {
+          var playing = !audioEl.paused;
+          if (playIcon && pauseIcon) {
+            playIcon.style.display = playing ? 'none' : 'block';
+            pauseIcon.style.display = playing ? 'block' : 'none';
+          }
+          document.querySelectorAll('.reel-track-item').forEach(function (li, idx) {
+            li.classList.toggle('active', idx === currentIndex);
+            li.classList.toggle('playing', idx === currentIndex && playing);
+          });
+        }
+
+        function loadTrack(idx, autoPlay) {
+          currentIndex = idx;
+          var t = reelTracks[idx];
+          audioEl.src = encodeURI(t.file);
+          audioEl.load();
+          extractPeaksFromFile(t.file, idx);
+          updateNowPlaying();
+          syncPlayStateUI();
+          drawWaveform();
+
+          if (autoPlay) {
+            audioEl.play().then(syncPlayStateUI).catch(syncPlayStateUI);
+          }
+        }
+
+        /* Build tracklist rows & preload metadata durations */
+        reelTracks.forEach(function (track, idx) {
+          var li = document.createElement('li');
+          li.className = 'reel-track-item' + (idx === 0 ? ' active' : '');
+
+          var row = document.createElement('div');
+          row.className = 'reel-track-row';
+
+          var left = document.createElement('div');
+          left.className = 'reel-track-left';
+
+          var eq = document.createElement('span');
+          eq.className = 'reel-eq-bars';
+          eq.setAttribute('aria-hidden', 'true');
+          eq.innerHTML = '<i></i><i></i><i></i>';
+
+          var titleWrap = document.createElement('span');
+          titleWrap.className = 'reel-track-title';
+          titleWrap.textContent = track.title;
+
+          var noteBtn = document.createElement('button');
+          noteBtn.type = 'button';
+          noteBtn.className = 'reel-note-btn';
+          noteBtn.title = 'Track notes';
+          noteBtn.setAttribute('aria-label', 'Toggle notes for ' + track.title);
+          noteBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>';
+
+          var noteBox = document.createElement('div');
+          noteBox.className = 'reel-track-notes';
+          noteBox.textContent = track.note;
+
+          noteBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isOpen = noteBox.classList.toggle('open');
+            noteBtn.classList.toggle('open', isOpen);
+          });
+
+          titleWrap.appendChild(noteBtn);
+          left.appendChild(eq);
+          left.appendChild(titleWrap);
+
+          var timeSpan = document.createElement('span');
+          timeSpan.className = 'reel-track-time';
+          timeSpan.id = 'reel-dur-' + idx;
+          timeSpan.textContent = '--:--';
+
+          row.appendChild(left);
+          row.appendChild(timeSpan);
+          li.appendChild(row);
+          li.appendChild(noteBox);
+          tracklistEl.appendChild(li);
+
+          row.addEventListener('click', function () {
+            if (currentIndex === idx) {
+              if (audioEl.paused) {
+                audioEl.play().then(syncPlayStateUI).catch(syncPlayStateUI);
+              } else {
+                audioEl.pause();
+                syncPlayStateUI();
+              }
+            } else {
+              loadTrack(idx, true);
+            }
+          });
+
+          /* Probe duration via lightweight metadata audio element */
+          var probe = new Audio();
+          probe.preload = 'metadata';
+          probe.src = encodeURI(track.file);
+          probe.addEventListener('loadedmetadata', function () {
+            durations[idx] = probe.duration;
+            timeSpan.textContent = formatTime(probe.duration);
+            if (idx === currentIndex) updateNowPlaying();
+          });
+        });
+
+        /* Transport controls */
+        if (playPauseBtn) {
+          playPauseBtn.addEventListener('click', function () {
+            if (audioEl.paused) {
+              audioEl.play().then(syncPlayStateUI).catch(syncPlayStateUI);
+            } else {
+              audioEl.pause();
+              syncPlayStateUI();
+            }
+          });
+        }
+
+        if (muteBtn) {
+          muteBtn.addEventListener('click', function () {
+            audioEl.muted = !audioEl.muted;
+            if (volOnIcon && volOffIcon) {
+              volOnIcon.style.display = audioEl.muted ? 'none' : 'block';
+              volOffIcon.style.display = audioEl.muted ? 'block' : 'none';
+            }
+          });
+        }
+
+        if (volSlider) {
+          volSlider.addEventListener('input', function () {
+            audioEl.volume = parseFloat(volSlider.value);
+            audioEl.muted = audioEl.volume === 0;
+            if (volOnIcon && volOffIcon) {
+              volOnIcon.style.display = audioEl.muted ? 'none' : 'block';
+              volOffIcon.style.display = audioEl.muted ? 'block' : 'none';
+            }
+          });
+        }
+
+        /* Scrubbing on waveform */
+        function seekFromClientX(clientX) {
+          var rect = waveStage.getBoundingClientRect();
+          var sidePad = 18;
+          var usableW = Math.max(40, rect.width - sidePad * 2);
+          var ratio = Math.max(0, Math.min(1, (clientX - rect.left - sidePad) / usableW));
+          var dur = audioEl.duration || durations[currentIndex] || 0;
+          if (dur > 0) {
+            audioEl.currentTime = ratio * dur;
+            updateNowPlaying();
+            drawWaveform();
+          }
+        }
+
+        waveStage.addEventListener('pointerdown', function (e) {
+          isScrubbing = true;
+          waveStage.setPointerCapture(e.pointerId);
+          seekFromClientX(e.clientX);
+        });
+
+        waveStage.addEventListener('pointermove', function (e) {
+          if (isScrubbing) seekFromClientX(e.clientX);
+        });
+
+        waveStage.addEventListener('pointerup', function (e) {
+          if (isScrubbing) {
+            isScrubbing = false;
+            waveStage.releasePointerCapture(e.pointerId);
+          }
+        });
+
+        audioEl.addEventListener('loadedmetadata', function () {
+          durations[currentIndex] = audioEl.duration;
+          var durEl = document.getElementById('reel-dur-' + currentIndex);
+          if (durEl) durEl.textContent = formatTime(audioEl.duration);
+          updateNowPlaying();
+          drawWaveform();
+        });
+
+        audioEl.addEventListener('timeupdate', function () {
+          updateNowPlaying();
+          drawWaveform();
+        });
+
+        audioEl.addEventListener('play', syncPlayStateUI);
+        audioEl.addEventListener('pause', syncPlayStateUI);
+
+        /* Auto-advance to next track when current track finishes */
+        audioEl.addEventListener('ended', function () {
+          var nextIdx = (currentIndex + 1) % reelTracks.length;
+          loadTrack(nextIdx, true);
+        });
+
+        window.addEventListener('resize', drawWaveform);
+
+        /* Initialize first track */
+        loadTrack(0, false);
+      }
     })();
   </script>
 </body>
