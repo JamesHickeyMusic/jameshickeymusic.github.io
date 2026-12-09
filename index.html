@@ -1377,6 +1377,42 @@
       margin-bottom: 0;
     }
 
+    /* Jotform embed frame styling */
+    .jotform-frame-wrap {
+      margin-top: 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-void);
+      overflow: hidden;
+    }
+
+    .jotform-iframe {
+      width: 100%;
+      min-height: 760px;
+      border: 0;
+      display: block;
+      background-color: #ffffff;
+    }
+
+    .jotform-setup-notice {
+      padding: 16px 18px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-left: 2px solid var(--accent-slate);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .jotform-setup-notice code {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      background-color: var(--bg-void);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
     .site-footer {
       border-top: 1px solid var(--border-hairline);
       background-color: var(--bg-surface);
@@ -1704,215 +1740,10 @@
             </p>
           </div>
 
-          <form id="tuitionEnrolForm" action="https://formspree.io/f/xgayoeej" method="POST" novalidate>
-            <!-- SECTION A: WHO IS BOOKING & CONTACT DETAILS -->
-            <div class="form-section-heading">Contact Details</div>
-
-            <div class="form-group">
-              <label class="form-label">Who is completing this form?<span class="req">*</span></label>
-              <div class="radio-inline-group">
-                <label class="radio-pill">
-                  <input type="radio" name="applicantRole" value="Student (booking for myself)" checked />
-                  <span>Student (booking for myself)</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="applicantRole" value="Parent / Guardian (booking for a student)" />
-                  <span>Parent / Guardian (booking for a student)</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="studentName">Student&rsquo;s Full Name<span class="req">*</span></label>
-                <input class="form-input" type="text" id="studentName" name="studentName" placeholder="First and Last Name" required />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="studentYear">Student&rsquo;s Year Level / Age<span class="req">*</span></label>
-                <input class="form-input" type="text" id="studentYear" name="studentYear" placeholder="e.g. Year 11, Year 12 HSC, Uni, Adult" required />
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="primaryEmail">Best Email for Confirmation, Scheduling &amp; Invoices<span class="req">*</span></label>
-                <input class="form-input" type="email" id="primaryEmail" name="primaryEmail" placeholder="name@example.com" required />
-                <span class="form-hint">An automatic confirmation receipt will be sent to this address.</span>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="primaryPhone">Best Mobile Phone<span class="req">*</span></label>
-                <input class="form-input" type="tel" id="primaryPhone" name="primaryPhone" placeholder="0400 000 000" required />
-              </div>
-            </div>
-
-            <div class="form-row-2" id="parentFieldsRow">
-              <div class="form-group">
-                <label class="form-label" for="parentName">Parent / Guardian Name (if under 18)</label>
-                <input class="form-input" type="text" id="parentName" name="parentName" placeholder="Parent or Guardian Full Name" />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="secondaryContact">Secondary Email or Phone (Optional)</label>
-                <input class="form-input" type="text" id="secondaryContact" name="secondaryContact" placeholder="Second parent/student contact if needed" />
-              </div>
-            </div>
-
-            <!-- SECTION B: ENROLMENT & SCHEDULING -->
-            <div class="form-section-heading">Enrolment &amp; Lesson Preferences</div>
-
-            <div class="form-group">
-              <label class="form-label">Enrolling In<span class="req">*</span></label>
-              <div class="option-stack">
-                <label class="option-tile">
-                  <input type="radio" name="enrolmentType" value="45-min 1-on-1 Sessions x 10-Lesson Block ($90 AUD / session)" checked />
-                  <span>
-                    <span class="option-tile-title">45-minute 1-on-1 Sessions &times; 10-Lesson Block ($90 AUD / session)</span>
-                    <span class="option-tile-sub">Includes lessons across the university break / school holidays, spanning end of Term 4 and start of Term 1 for school teacher feedback integration.</span>
-                  </span>
-                </label>
-
-                <label class="option-tile">
-                  <input type="radio" name="enrolmentType" value="Individual / Casual 45-min 1-on-1 Session ($90 AUD / session)" />
-                  <span>
-                    <span class="option-tile-title">Individual / Casual 45-minute 1-on-1 Session ($90 AUD / session)</span>
-                    <span class="option-tile-sub">Flexible single 45-minute online composition &amp; production session.</span>
-                  </span>
-                </label>
-
-                <label class="option-tile">
-                  <input type="checkbox" id="addHscMockup" name="addHscMockup" value="Yes (+$80 AUD Final HSC Virtual Mockup)" />
-                  <span>
-                    <span class="option-tile-title">+ Add Final HSC Virtual Mockup (+$80 AUD &mdash; HSC students only)</span>
-                    <span class="option-tile-sub">Can also be added later once your HSC composition is ready for final orchestral/hybrid realisation.</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="preferredTimes">Preferred Days &amp; Times (Sydney Time &mdash; Weekends not currently available)<span class="req">*</span></label>
-              <textarea class="form-textarea" id="preferredTimes" name="preferredTimes" placeholder="e.g. Mondays or Wednesdays after 4:00 PM, or flexible during school holidays..." required></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">If enrolling more than one student for individual lessons, do you prefer back-to-back lesson times?</label>
-              <div class="radio-inline-group">
-                <label class="radio-pill">
-                  <input type="radio" name="backToBack" value="Not applicable (1 student)" checked />
-                  <span>Not applicable (1 student)</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="backToBack" value="Yes" />
-                  <span>Yes</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="backToBack" value="No" />
-                  <span>No</span>
-                </label>
-                <label class="radio-pill">
-                  <input type="radio" name="backToBack" value="Not necessarily" />
-                  <span>Not necessarily</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="dawGoals">Current DAW, Instruments &amp; Musical Goals</label>
-                <input class="form-input" type="text" id="dawGoals" name="dawGoals" placeholder="e.g. Logic Pro, MuseScore, HSC Music 2, Trailer/Film..." />
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="referralSource">How did you first hear about James Hickey Music?<span class="req">*</span></label>
-                <select class="form-select" id="referralSource" name="referralSource" required>
-                  <option value="" disabled selected>Select an option...</option>
-                  <option value="School / Music Teacher">School / Music Teacher</option>
-                  <option value="Word of Mouth / Friend">Word of Mouth / Friend</option>
-                  <option value="YouTube / Sample Library Demo">YouTube / Sample Library Demo</option>
-                  <option value="Social Media">Social Media</option>
-                  <option value="Google Search">Google Search</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="generalComments">General Comments &amp; Notes</label>
-              <textarea class="form-textarea" id="generalComments" name="generalComments" placeholder="Add any extra details here (e.g. HSC submission deadlines, pieces you are working on, or learning preferences)..."></textarea>
-            </div>
-
-            <!-- SECTION C: STUDIO POLICY -->
-            <div class="policy-box">
-              <div class="policy-box-header">
-                <h3 class="policy-box-title">Studio Policy &amp; Tuition Guidelines</h3>
-                <span class="policy-badge">Please Read &amp; Agree</span>
-              </div>
-              <div class="policy-scroll">
-                <p>
-                  Welcome to James Hickey Composition Tuition! These guidelines keep scheduling, feedback, and online sessions running smoothly so we can focus on what matters most: bringing out the very best in your music.
-                </p>
-
-                <h4>1. Enrolment &amp; Lesson Placement</h4>
-                <p>
-                  Your enrolment reserves a weekly 45-minute online lesson time just for you. For 10-lesson blocks, sessions run across the university break and school holidays&mdash;including the end of Term 4 and start of Term 1&mdash;so we can integrate feedback from your school music teacher ahead of HSC milestones. Weekends are not currently available.
-                </p>
-
-                <h4>2. Fees &amp; Payments</h4>
-                <p>
-                  Standard 1-on-1 sessions are <strong>$90 AUD per 45-minute lesson</strong>. Invoices are sent via email once your weekly slot is confirmed and are due prior to each lesson or at the start of your 10-lesson block. For HSC students, the optional <strong>Final Virtual Mockup (+$80 AUD)</strong> can be selected on enrolment or added later once your composition is ready for final realisation. (For non-HSC mockup or custom production work, please contact me separately as rates are higher.)
-                </p>
-
-                <h4>3. Pupil-Free Days &amp; Public Holidays</h4>
-                <p>
-                  Online lessons go ahead as normal on school pupil-free days. If a lesson falls on a public holiday or you have an unavoidable commitment clash, please let me know at least <strong>48 hours ahead</strong> so we can arrange a make-up slot in the same week.
-                </p>
-
-                <h4>4. Lesson Absences &amp; Rescheduling</h4>
-                <p>
-                  Because your weekly time slot is reserved specifically for you, cancellations with less than <strong>24 hours&rsquo; notice</strong> (or missed sessions without notice) are still charged. With at least 24 hours&rsquo; notice, we can reschedule within the same week&mdash;or, if you are away, you can send your DAW project, MIDI, or score ahead of time and I will use your slot to record detailed video, arrangement, and mix feedback for you.
-                </p>
-
-                <h4>5. Teacher Rescheduling</h4>
-                <p>
-                  Occasionally commercial trailer deadlines, recording commitments, or university exams/performances may require shifting a lesson time. If this happens, I will notify you in advance and reschedule at a mutually convenient time.
-                </p>
-
-                <h4>6. Online Setup &amp; Independent Composition Work</h4>
-                <p>
-                  All sessions are conducted online with screen-sharing and high-quality audio routing. You are welcome to work in whatever DAW or notation software you have at home&mdash;you do not need expensive sample libraries to start. Most importantly, real growth happens when you work extensively on your compositions between lessons: I am here to guide you through the process and help bring out your best, and the harder you push your drafts each week, the further we can take your music together.
-                </p>
-
-                <h4>7. Communications</h4>
-                <p>
-                  All lesson scheduling, project links, and questions are handled via email so everything stays clear and organized in one place.
-                </p>
-
-                <h4>8. Discontinuing Lessons</h4>
-                <p>
-                  If you decide to discontinue outside of a 10-lesson block, please provide <strong>two weeks&rsquo; notice</strong> via email so your reserved time slot can be offered to another student.
-                </p>
-              </div>
-            </div>
-
-            <div class="form-group" style="margin-top: 16px;">
-              <label class="option-tile">
-                <input type="checkbox" id="agreePolicy" name="agreePolicy" required />
-                <span>
-                  <span class="option-tile-title">I have read and agree to abide by the Studio Policy above.<span class="req">*</span></span>
-                </span>
-              </label>
-            </div>
-
-            <div class="form-submit-row">
-              <button type="submit" id="enrolSubmitBtn" class="btn-submit-form">
-                Submit Enrolment Application
-              </button>
-            </div>
-
-            <div id="enrolStatusBanner" class="form-status-banner" role="status" aria-live="polite"></div>
-          </form>
+          <!-- Embedded Jotform Enrolment Form -->
+          <div class="jotform-embed-wrap">
+            <script type="text/javascript" src="https://form.jotform.com/jsform/263420274149051"></script>
+          </div>
         </div>
       </div>
     </section>
@@ -2425,159 +2256,6 @@
 
         /* Initialize first track */
         loadTrack(0, false);
-      }
-
-      /* ------------------------------------------------------------------------
-         3. INTERACTIVE ENROLMENT FORM & AUTOMATIC CONFIRMATION HANDLER
-         ------------------------------------------------------------------------ */
-      var enrolForm = document.getElementById('tuitionEnrolForm');
-      var enrolSubmitBtn = document.getElementById('enrolSubmitBtn');
-      var enrolStatusBanner = document.getElementById('enrolStatusBanner');
-
-      if (enrolForm && enrolStatusBanner) {
-        var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgayoeej';
-        var STUDIO_EMAIL = 'jameshickeymusic@gmail.com';
-
-        function resetSubmitButton() {
-          if (enrolSubmitBtn) {
-            enrolSubmitBtn.disabled = false;
-            enrolSubmitBtn.textContent = 'Submit Enrolment Application';
-          }
-        }
-
-        enrolForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-
-          var agreeCheckbox = document.getElementById('agreePolicy');
-          var studentNameEl = document.getElementById('studentName');
-          var studentYearEl = document.getElementById('studentYear');
-          var primaryEmailEl = document.getElementById('primaryEmail');
-          var primaryPhoneEl = document.getElementById('primaryPhone');
-          var parentNameEl = document.getElementById('parentName');
-          var secondaryContactEl = document.getElementById('secondaryContact');
-          var addHscMockupEl = document.getElementById('addHscMockup');
-          var preferredTimesEl = document.getElementById('preferredTimes');
-          var dawGoalsEl = document.getElementById('dawGoals');
-          var referralSourceEl = document.getElementById('referralSource');
-          var generalCommentsEl = document.getElementById('generalComments');
-
-          var applicantRoleInput = enrolForm.querySelector('input[name="applicantRole"]:checked');
-          var enrolmentTypeInput = enrolForm.querySelector('input[name="enrolmentType"]:checked');
-          var backToBackInput = enrolForm.querySelector('input[name="backToBack"]:checked');
-
-          var applicantRole = applicantRoleInput ? applicantRoleInput.value : '';
-          var studentName = studentNameEl ? studentNameEl.value.trim() : '';
-          var studentYear = studentYearEl ? studentYearEl.value.trim() : '';
-          var primaryEmail = primaryEmailEl ? primaryEmailEl.value.trim() : '';
-          var primaryPhone = primaryPhoneEl ? primaryPhoneEl.value.trim() : '';
-          var parentName = parentNameEl ? parentNameEl.value.trim() : '';
-          var secondaryContact = secondaryContactEl ? secondaryContactEl.value.trim() : '';
-          var enrolmentType = enrolmentTypeInput ? enrolmentTypeInput.value : '';
-          var addHscMockup = (addHscMockupEl && addHscMockupEl.checked) ? addHscMockupEl.value : 'No';
-          var preferredTimes = preferredTimesEl ? preferredTimesEl.value.trim() : '';
-          var backToBack = backToBackInput ? backToBackInput.value : '';
-          var dawGoals = dawGoalsEl ? dawGoalsEl.value.trim() : '';
-          var referralSource = referralSourceEl ? referralSourceEl.value : '';
-          var generalComments = generalCommentsEl ? generalCommentsEl.value.trim() : '';
-
-          if (!studentName || !studentYear || !primaryEmail || !primaryPhone || !preferredTimes || !referralSource) {
-            enrolStatusBanner.classList.add('error');
-            enrolStatusBanner.innerHTML =
-              '<h4>Please complete all required fields</h4>' +
-              '<p>Make sure Student Name, Year Level/Age, Email, Mobile Phone, Preferred Days &amp; Times, and How You Heard About Me are filled in.</p>';
-            enrolStatusBanner.style.display = 'block';
-            return;
-          }
-
-          if (!agreeCheckbox || !agreeCheckbox.checked) {
-            enrolStatusBanner.classList.add('error');
-            enrolStatusBanner.innerHTML =
-              '<h4>Studio Policy agreement required</h4>' +
-              '<p>Please tick the box confirming you have read and agree to abide by the Studio Policy before submitting.</p>';
-            enrolStatusBanner.style.display = 'block';
-            return;
-          }
-
-          var summaryBody = [
-            'Role: ' + applicantRole,
-            'Student Name: ' + studentName,
-            'Year / Age: ' + studentYear,
-            'Email: ' + primaryEmail,
-            'Phone: ' + primaryPhone,
-            'Parent / Guardian: ' + (parentName || 'N/A'),
-            'Secondary Contact: ' + (secondaryContact || 'N/A'),
-            'Enrolment: ' + enrolmentType,
-            'Final HSC Mockup (+$80 AUD): ' + addHscMockup,
-            'Preferred Days/Times: ' + preferredTimes,
-            'Back-to-back lessons: ' + backToBack,
-            'DAW & Goals: ' + (dawGoals || 'N/A'),
-            'Referral Source: ' + referralSource,
-            'General Comments: ' + (generalComments || 'None')
-          ].join('\n');
-
-          var showConfirmation = function () {
-            enrolStatusBanner.classList.remove('error');
-            enrolStatusBanner.innerHTML =
-              '<h4>Thank you for applying, ' + studentName.replace(/</g, '&lt;') + '!</h4>' +
-              '<p>Your enrolment application has been submitted and a confirmation email is on its way to <strong>' + primaryEmail.replace(/</g, '&lt;') + '</strong>. Thanks for reaching out&mdash;I&rsquo;ll get back to you within <strong>24 hours (weekdays)</strong> to discuss timing and lock in your weekly slot.</p>';
-            enrolStatusBanner.style.display = 'block';
-          };
-
-          if (FORMSPREE_ENDPOINT) {
-            if (enrolSubmitBtn) {
-              enrolSubmitBtn.disabled = true;
-              enrolSubmitBtn.textContent = 'Submitting Application...';
-            }
-
-            fetch(FORMSPREE_ENDPOINT, {
-              method: 'POST',
-              headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                _replyto: primaryEmail,
-                email: primaryEmail,
-                _subject: 'Composition Tuition Enrolment — ' + studentName,
-                _autoresponse: 'Hi ' + studentName + ', thanks for applying for 1-on-1 Composition Tuition with James Hickey! I have received your enrolment details and will get back to you within 24 hours (weekdays) to discuss lesson timing and confirm your slot.',
-                applicantRole: applicantRole,
-                studentName: studentName,
-                studentYear: studentYear,
-                primaryEmail: primaryEmail,
-                primaryPhone: primaryPhone,
-                parentName: parentName,
-                secondaryContact: secondaryContact,
-                enrolmentType: enrolmentType,
-                addHscMockup: addHscMockup,
-                preferredTimes: preferredTimes,
-                backToBack: backToBack,
-                dawGoals: dawGoals,
-                referralSource: referralSource,
-                generalComments: generalComments,
-                agreePolicy: 'Agreed'
-              })
-            })
-              .then(function (res) {
-                if (!res.ok) {
-                  throw new Error('Formspree returned status ' + res.status);
-                }
-                resetSubmitButton();
-                showConfirmation();
-                enrolForm.reset();
-              })
-              .catch(function () {
-                resetSubmitButton();
-                enrolStatusBanner.classList.add('error');
-                enrolStatusBanner.innerHTML =
-                  '<h4>Could not reach the booking server</h4>' +
-                  '<p>There was a temporary network issue sending your form automatically. You can send your application immediately using the direct email link below:</p>' +
-                  '<p style="font-size: 0.86rem;"><a href="mailto:' + STUDIO_EMAIL + '?subject=' + encodeURIComponent('Tuition Enrolment — ' + studentName) + '&body=' + encodeURIComponent(summaryBody) + '" style="color: #38bdf8; text-decoration: underline;">Send pre-filled application via email &rarr;</a></p>';
-                enrolStatusBanner.style.display = 'block';
-              });
-          } else {
-            showConfirmation();
-          }
-        });
       }
     })();
   </script>
