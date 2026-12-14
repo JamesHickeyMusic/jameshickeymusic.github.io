@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="cegrWnqjH9FLwoh7M0pUXolr5vWhsYPWIIm1yVvNpxE" />
   <link rel="canonical" href="https://jameshickeymusic.com/" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
   <title>James Hickey — Music Composition Tuition &amp; Music Tuition | Camden, Macarthur &amp; Sydney</title>
   <meta name="description" content="1-on-1 Music Tuition, Music Composition Tuition, HSC Music mentoring, and virtual orchestration with trailer composer James Hickey (Sydney Conservatorium of Music). Serving Camden, Narellan, Macarthur, Sydney, and online across NSW." />
   <meta name="keywords" content="music tuition Camden, music composition tuition Camden, music composition tuition Macarthur, music tuition Macarthur, HSC music tutor Camden, composition lessons Narellan, music composition tutor Sydney, film scoring lessons NSW, James Hickey music" />
@@ -209,6 +211,86 @@
       }
       .nav-links {
         gap: 14px;
+      }
+    }
+
+    /* Mobile Hamburger Button & Slide-Down Drawer (Desktop completely untouched) */
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      background-color: var(--bg-hover);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      background-color: rgba(10, 10, 12, 0.98);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 14px 24px 20px;
+    }
+
+    .mobile-nav-drawer.open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 12px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mobile-nav-list a:last-of-type {
+      border-bottom: none;
+    }
+
+    .mobile-nav-list a:hover,
+    .mobile-nav-list a:active {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .mobile-nav-list a.mobile-nav-cta {
+      margin-top: 10px;
+      justify-content: center;
+      background-color: var(--accent-platinum);
+      color: #050506 !important;
+      font-weight: 600;
+      border-bottom: none;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
       }
     }
 
@@ -810,6 +892,87 @@
       display: block;
     }
 
+    /* Mobile-Only Polish for Audio Reel Player (Desktop completely unchanged) */
+    @media (max-width: 640px) {
+      .reel-player-box {
+        padding: 18px 14px;
+      }
+      .reel-player-header {
+        font-size: 1.15rem;
+        margin-bottom: 16px;
+      }
+      .reel-transport-row {
+        display: grid;
+        grid-template-columns: 46px 1fr 38px;
+        align-items: center;
+        gap: 10px;
+      }
+      .reel-play-btn {
+        width: 46px;
+        height: 46px;
+      }
+      .reel-play-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .reel-waveform-stage {
+        height: 64px;
+        background-color: rgba(5, 5, 6, 0.55);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+      }
+      .reel-mute-btn {
+        width: 38px;
+        height: 38px;
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+      }
+      .reel-now-playing {
+        margin: 12px 0 20px;
+        padding: 10px 12px;
+        background-color: var(--bg-void);
+        border: 1px solid var(--border-hairline);
+        border-left: 2px solid var(--accent-slate);
+        border-radius: var(--radius-sm);
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+      .reel-list-heading {
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+      .reel-track-row {
+        padding: 14px 8px;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .reel-track-left {
+        gap: 9px;
+        align-items: flex-start;
+      }
+      .reel-eq-bars {
+        margin-top: 3px;
+      }
+      .reel-track-title {
+        font-size: 0.88rem;
+        line-height: 1.42;
+        gap: 6px;
+      }
+      .reel-note-btn {
+        padding: 4px 6px;
+        border-color: var(--border-hairline);
+      }
+      .reel-track-time {
+        font-size: 0.78rem;
+        margin-top: 2px;
+      }
+      .reel-track-notes {
+        padding: 0 10px 14px 28px;
+        font-size: 0.82rem;
+      }
+    }
+
     /* ==========================================================================
        7. TUITION 6-STEP WORKFLOW & PRICING
        ========================================================================== */
@@ -1060,7 +1223,7 @@
     .jotform-embed-wrap {
       margin-top: 8px;
       border-radius: var(--radius-sm);
-      overflow: hidden;
+      overflow: visible;
     }
 
     .form-dropdown-wrap {
@@ -1114,9 +1277,19 @@
       background-color: var(--bg-void);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
+      max-height: 78vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .contact-dropdown-panel.open {
+      display: block;
+    }
+
+    .contact-dropdown-panel iframe {
+      width: 100% !important;
+      min-height: 680px !important;
+      border: none !important;
       display: block;
     }
 
@@ -1226,7 +1399,38 @@
         <a href="#contact-us-section">Contact Us</a>
         <a href="#sign-up" class="nav-cta">Book Tuition Here</a>
       </nav>
+
+      <!-- Mobile Three-Line Hamburger Menu Button -->
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavDrawer"
+      >
+        <svg id="mobileMenuOpenIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg id="mobileMenuCloseIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display: none;" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
     </div>
+
+    <!-- Mobile Collapsible Navigation Menu -->
+    <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-nav-list">
+        <a href="#about" class="mobile-nav-item"><span>Who I Am</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="#credits" class="mobile-nav-item"><span>Credits &amp; Audio Reel</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="#tuition" class="mobile-nav-item"><span>Tuition &amp; Pricing</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="#contact-us-section" class="mobile-nav-item"><span>Contact Us</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="#sign-up" class="mobile-nav-item mobile-nav-cta">Book Tuition Here</a>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -1659,6 +1863,44 @@
       var yearEl = document.getElementById('copyrightYear');
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      /* ------------------------------------------------------------------------
+         0. MOBILE THREE-LINE HAMBURGER MENU DRAWER
+         ------------------------------------------------------------------------ */
+      var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      var mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      var mobileOpenIcon = document.getElementById('mobileMenuOpenIcon');
+      var mobileCloseIcon = document.getElementById('mobileMenuCloseIcon');
+
+      function setMobileMenuState(isOpen) {
+        if (!mobileNavDrawer || !mobileMenuBtn) return;
+        mobileNavDrawer.classList.toggle('open', isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        if (mobileOpenIcon && mobileCloseIcon) {
+          mobileOpenIcon.style.display = isOpen ? 'none' : 'block';
+          mobileCloseIcon.style.display = isOpen ? 'block' : 'none';
+        }
+      }
+
+      if (mobileMenuBtn && mobileNavDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var nextState = !mobileNavDrawer.classList.contains('open');
+          setMobileMenuState(nextState);
+        });
+
+        mobileNavDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenuState(false);
+          });
+        });
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 768 && mobileNavDrawer.classList.contains('open')) {
+            setMobileMenuState(false);
+          }
+        });
       }
 
       /* ------------------------------------------------------------------------
@@ -2145,6 +2387,17 @@
       /* ------------------------------------------------------------------------
          3. WHY LEARN FROM ME, BOOKING & CONTACT US DROPDOWN TOGGLES
          ------------------------------------------------------------------------ */
+      function normalizeJotformFrames(container) {
+        if (!container) return;
+        var frames = container.querySelectorAll('iframe');
+        frames.forEach(function (iframe) {
+          iframe.setAttribute('scrolling', 'yes');
+          iframe.style.width = '100%';
+          iframe.style.minHeight = '720px';
+          iframe.style.overflow = 'auto';
+        });
+      }
+
       var whyLearnBtn = document.getElementById('whyLearnDropdownBtn');
       var whyLearnPanel = document.getElementById('whyLearnDropdownPanel');
 
@@ -2162,6 +2415,10 @@
         bookingBtn.addEventListener('click', function () {
           var isOpen = bookingPanel.classList.toggle('open');
           bookingBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (isOpen) {
+            normalizeJotformFrames(bookingPanel);
+            setTimeout(function () { normalizeJotformFrames(bookingPanel); }, 150);
+          }
         });
       }
 
@@ -2172,6 +2429,10 @@
         contactBtn.addEventListener('click', function () {
           var isOpen = contactPanel.classList.toggle('open');
           contactBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (isOpen) {
+            normalizeJotformFrames(contactPanel);
+            setTimeout(function () { normalizeJotformFrames(contactPanel); }, 150);
+          }
         });
       }
 
@@ -2180,9 +2441,11 @@
         if (window.location.hash === '#sign-up' && bookingBtn && bookingPanel) {
           bookingPanel.classList.add('open');
           bookingBtn.setAttribute('aria-expanded', 'true');
+          normalizeJotformFrames(bookingPanel);
         } else if (window.location.hash === '#contact-us-section' && contactBtn && contactPanel) {
           contactPanel.classList.add('open');
           contactBtn.setAttribute('aria-expanded', 'true');
+          normalizeJotformFrames(contactPanel);
         }
       }
 
