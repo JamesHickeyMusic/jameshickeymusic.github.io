@@ -7,9 +7,9 @@
   <link rel="canonical" href="https://jameshickeymusic.com/" />
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
-  <title>James Hickey — Music Composition Tuition &amp; Music Tuition | Camden, Macarthur &amp; Sydney</title>
-  <meta name="description" content="1-on-1 Music Tuition, Music Composition Tuition, HSC Music mentoring, and virtual orchestration with trailer composer James Hickey (Sydney Conservatorium of Music). Serving Camden, Narellan, Macarthur, Sydney, and online across NSW." />
-  <meta name="keywords" content="music tuition Camden, music composition tuition Camden, music composition tuition Macarthur, music tuition Macarthur, HSC music tutor Camden, composition lessons Narellan, music composition tutor Sydney, film scoring lessons NSW, James Hickey music" />
+  <title>James Hickey — Music Composition &amp; Theory Tuition | Camden, Macarthur &amp; Sydney</title>
+  <meta name="description" content="1-on-1 Music Composition Tuition, Music Theory &amp; Written Theory Tuition (AMEB Theory Grades 1–6 &amp; Aural), HSC Music mentoring, and virtual orchestration with trailer composer James Hickey (Sydney Conservatorium of Music). Serving Camden, Narellan, Macarthur, Sydney, and online across NSW." />
+  <meta name="keywords" content="music tuition Camden, music theory tutor Camden, AMEB theory tuition Macarthur, written theory tutor NSW, music composition tuition Camden, music composition tuition Macarthur, HSC music tutor Camden, composition lessons Narellan, music theory tutor Sydney, film scoring lessons NSW, James Hickey music" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -22,9 +22,9 @@
     "name": "James Hickey Music Composition Tuition",
     "alternateName": [
       "James Hickey Music Tuition Camden",
-      "James Hickey Music Composition Tuition Macarthur"
+      "James Hickey Music Composition & Theory Tuition Macarthur"
     ],
-    "description": "1-on-1 online and local music tuition, music composition tuition, HSC Music composition mentoring, virtual orchestration, and audio mockups with Sydney Conservatorium of Music student and trailer composer James Hickey across Camden, Macarthur, and Sydney.",
+    "description": "1-on-1 online and local music tuition, music composition tuition, music theory and AMEB Theory of Music lessons (Grades 1–6), written theory, HSC Music composition and aural mentoring, virtual orchestration, and audio mockups with Sydney Conservatorium of Music student and trailer composer James Hickey across Camden, Macarthur, and Sydney.",
     "url": "https://jameshickeymusic.com/",
     "founder": {
       "@type": "Person",
@@ -1097,10 +1097,54 @@
       gap: 24px;
     }
 
+    .pricing-grid.single-offering {
+      grid-template-columns: 1fr;
+    }
+
     @media (max-width: 860px) {
       .pricing-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .theory-levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    @media (max-width: 860px) {
+      .theory-levels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .theory-level-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .theory-level-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-slate);
+      margin-bottom: 6px;
+    }
+
+    .theory-level-item p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
     }
 
     .price-card {
@@ -1395,7 +1439,8 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#about">Who I Am</a>
         <a href="#credits" class="nav-hide-mobile">Credits</a>
-        <a href="#tuition">Tuition &amp; Pricing</a>
+        <a href="#tuition">Composition</a>
+        <a href="#theory-tuition">Theory</a>
         <a href="#contact-us-section">Contact Us</a>
         <a href="#sign-up" class="nav-cta">Book Tuition Here</a>
       </nav>
@@ -1426,7 +1471,8 @@
       <div class="mobile-nav-list">
         <a href="#about" class="mobile-nav-item"><span>Who I Am</span><span aria-hidden="true">&rarr;</span></a>
         <a href="#credits" class="mobile-nav-item"><span>Credits &amp; Audio Reel</span><span aria-hidden="true">&rarr;</span></a>
-        <a href="#tuition" class="mobile-nav-item"><span>Tuition &amp; Pricing</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="#tuition" class="mobile-nav-item"><span>Composition Tuition</span><span aria-hidden="true">&rarr;</span></a>
+        <a href="#theory-tuition" class="mobile-nav-item"><span>Theory &amp; Aural Tuition</span><span aria-hidden="true">&rarr;</span></a>
         <a href="#contact-us-section" class="mobile-nav-item"><span>Contact Us</span><span aria-hidden="true">&rarr;</span></a>
         <a href="#sign-up" class="mobile-nav-item mobile-nav-cta">Book Tuition Here</a>
       </div>
@@ -1450,8 +1496,8 @@
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <p class="hero-role">James Hickey &mdash; Trailer Composer &amp; Music Composition Tutor</p>
-        <h1 class="hero-name">Music Composition Tuition</h1>
+        <p class="hero-role">James Hickey &mdash; Trailer Composer, Composition &amp; Theory Tutor</p>
+        <h1 class="hero-name">Music Composition &amp; Theory Tuition</h1>
         <p class="hero-institution">Published on APM Music (Sony/Universal joint venture) &bull; Official Demo Composer for Vienna Symphonic Library &amp; Sample Modeling &bull; Student at the Sydney Conservatorium of Music, University of Sydney</p>
 
         <div class="hero-actions">
@@ -1559,7 +1605,7 @@
       <div class="container">
         <p class="eyebrow"><span class="eyebrow-accent">/</span>01 &mdash; Who I Am</p>
         <p class="section-lead" style="max-width: none;">
-          Hi! I&rsquo;m James Hickey, a Camden and Sydney-based trailer composer, virtual orchestrator, and composition tutor training in Digital Music at the Sydney Conservatorium of Music (University of Sydney), writing professional trailer cues and sample library demos for clients in Hollywood and the music industry beyond, while offering personalised online 1-on-1 tuition in composition, DAW workflow, and HSC mockups.
+          Hi! I&rsquo;m James Hickey, a Camden and Sydney-based trailer composer, virtual orchestrator, and music tutor training in Digital Music at the Sydney Conservatorium of Music (University of Sydney), writing professional trailer cues and sample library demos for clients in Hollywood and the music industry beyond, while offering personalised online 1-on-1 tuition in composition, music theory &amp; aural skills (Beginner, Intermediate &amp; Advanced), DAW workflow, and HSC mockups.
         </p>
       </div>
     </section>
@@ -1614,10 +1660,10 @@
     <!-- 4. 1-ON-1 COMPOSITION TUITION -->
     <section id="tuition" class="section">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow-accent">/</span>03 &mdash; Tuition</p>
+        <p class="eyebrow"><span class="eyebrow-accent">/</span>03 &mdash; Composition Tuition</p>
         <h2 class="section-title">1-on-1 Composition Tuition</h2>
         <p class="section-lead" style="max-width: none;">
-          Practical, industry-grounded online mentoring for students in Camden, Narellan, Macarthur, Sydney, and across NSW&mdash;tailored to your DAW, compositional goals, and musical style.
+          Practical, industry-grounded online composition and virtual orchestration mentoring for students in Camden, Narellan, Macarthur, Sydney, and across NSW&mdash;tailored to your creative goals, HSC portfolio, or DAW.
         </p>
 
         <!-- Six-Step Tuition Workflow -->
@@ -1691,37 +1737,23 @@
                 <strong>Personalised Lessons</strong> &ndash; Set your own creative goals and explore a variety of musical styles. Whether you&rsquo;re starting from a blank page for fun or preparing major exam works, lessons are customised to your goals, your DAW, and your interests.
               </li>
               <li>
-                <strong>Modern Classical to Cinematic &amp; Contemporary</strong> &ndash; Explore orchestral writing, film and trailer scoring, game music, and more while developing your own authentic musical voice- trained to a professional, industry-ready standard so your music sounds polished and holds up in the real world.
-              </li>
-              <li>
-                <strong>Learn From a Working Composer</strong> &ndash; Trained in Digital Music at the Sydney Conservatorium of Music (University of Sydney) and published on APM Music (Sony/Universal joint venture), I share practical, real-world techniques (and creative shortcuts!) to help you turn ideas into finished pieces with confidence.
-              </li>
-              <li>
-                <strong>Expert HSC Composition Support</strong> &ndash; Specialist guidance for HSC Music students&mdash;covering motif development, justifying musical choices for viva voces, clean score notation, and realistic final audio mockups.
-              </li>
-              <li>
-                <strong>Notation, Orchestration &amp; DAW Workflow</strong> &ndash; From beginner music theory and harmony through to MIDI phrasing, virtual instruments, and mixing, we build a strong, practical foundation step by step.
+                <strong>Learn From a Working Composer &amp; Conservatorium Student</strong> &ndash; Trained in Digital Music (including Fundamentals of Music 1&ndash;3) at the Sydney Conservatorium of Music and published on APM Music (Sony/Universal joint venture), I share real-world writing, orchestration, and mockup techniques that hold up in the industry.
               </li>
               <li>
                 <strong>Clear &amp; Flexible Tuition Rates</strong> &ndash; Book single 45-minute sessions as you go or lock in a 10-lesson block for consistent momentum (with discounts available!).
               </li>
             </ul>
 
-            <h3 class="why-learn-heading">Learn Online From Anywhere:</h3>
+            <h3 class="why-learn-heading">What will I need?</h3>
             <p class="why-learn-copy">
-              For students who enjoy the comfort and convenience of learning from home, online 1-on-1 lessons provide a seamless, hands-on experience. I guide you from your very first spark of an idea all the way to a polished score and expressive audio recording!
-            </p>
-
-            <h3 class="why-learn-heading">What will you need?</h3>
-            <p class="why-learn-copy">
-              Just a computer, a pair of headphones or speakers, and a good attitude! I only ever ask students to download free software- you don&rsquo;t need expensive programs or sample libraries to get started, and I cover all the high-end orchestral tools when producing your final mockup. Great composition is about developing your musical skills, not how much gear you buy (at least to a point!).
+              Just a computer, a pair of headphones or speakers, and a good attitude! I only ever ask students to download free software&mdash;you don&rsquo;t need expensive programs or sample libraries to get started, and I cover all the high-end orchestral tools when producing your final mockup.
             </p>
           </div>
         </div>
 
-        <!-- Transparent Pricing -->
+        <!-- Transparent Composition Pricing -->
         <div class="pricing-header">
-          <h3>Session Rates &amp; HSC Mockup Packages</h3>
+          <h3>Composition Session Rates &amp; HSC Mockup Packages</h3>
           <p class="section-lead" style="max-width: none;">
             Book single sessions as you go, or book a 10-lesson bundle upfront to lock in your spot and keep your momentum going&mdash;same per-session rate either way, while making scheduling easier and keeping you committed to the full process.
           </p>
@@ -1730,14 +1762,14 @@
         <div class="pricing-grid">
           <div class="price-card">
             <div>
-              <div class="price-tag">1-on-1 Tuition</div>
-              <h4 class="price-name">Standard 1-on-1 Session</h4>
+              <div class="price-tag">1-on-1 Composition</div>
+              <h4 class="price-name">Standard Composition Session</h4>
               <div class="price-amount">$90 AUD <small>/ 45 mins</small></div>
               <p class="price-desc">
-                1-on-1 online session covering composition, arrangement, DAW workflow, mixing, and creative feedback.
+                1-on-1 online session covering motif development, orchestration, arrangement, score notation, DAW workflow, and personalised creative feedback.
               </p>
             </div>
-            <a href="#sign-up" class="price-link">Book Standard Session &rarr;</a>
+            <a href="#sign-up" class="price-link">Book Composition Session &rarr;</a>
           </div>
 
           <div class="price-card featured">
@@ -1752,19 +1784,132 @@
             <a href="#sign-up" class="price-link">Select HSC Mockup &rarr;</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 5. 1-ON-1 MUSIC THEORY & AURAL TUITION -->
+    <section id="theory-tuition" class="section">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow-accent">/</span>04 &mdash; Theory &amp; Aural Tuition</p>
+        <h2 class="section-title">1-on-1 Music Theory &amp; Aural Tuition</h2>
+        <p class="section-lead" style="max-width: none;">
+          Structured, practical online tuition in written music theory, harmony, aural training, and ear transcription&mdash;backed by university-level training through Fundamentals of Music 1, 2, and 3 at the Sydney Conservatorium of Music. Tailored to <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong> students across AMEB Theory of Music (Grades 1&ndash;6), NSW HSC Music (1, 2 &amp; Extension), and contemporary songwriting or composition.
+        </p>
+
+        <!-- Six Core Theory & Aural Areas -->
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3>Music Literacy, Notation &amp; Fundamentals</h3>
+            <p>
+              Build rock-solid fluency in reading and writing music notation, key signatures, intervals, major and minor scales, triads, cadences, rhythm, time signatures, and score layout in free notation software (MuseScore)&mdash;ideal for beginners through AMEB Theory Grade 6.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3>Four-Part SATB Harmony &amp; Voice Leading</h3>
+            <p>
+              Master Western common-practice harmony, voice-leading principles, and four-part SATB writing&mdash;from smooth chord connections and cadence resolutions to modulation and harmonic analysis for written theory exams and tertiary music preparation.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3>Modes &amp; Extended Harmony (Up to 13ths)</h3>
+            <p>
+              Go beyond basic triads with all seven church modes, secondary dominants, diminished and half-diminished chords, altered dominants, and extended chords up to 13ths&mdash;bridging classical, jazz, popular, and film scoring harmony.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">04</span>
+            <h3>Aural Skills &amp; Sight-Singing (Both Solf&egrave;ge Systems)</h3>
+            <p>
+              Develop confident singing, interval/chord recognition, and sight-singing for practical aural tests and mandatory HSC Music 2 sight-singing&mdash;taught fluently in both <em>do-based minor</em> (<em>do, re, me, fa, sol, le, te, do</em>) and <em>la-based minor</em> (<em>la, ti, do, re, mi, fa, sol, la</em>) movable-do solf&egrave;ge.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">05</span>
+            <h3>Rhythmic &amp; Melodic Ear Transcription</h3>
+            <p>
+              Train your ear to recognise and transcribe rhythms, melodies, basslines, and chord progressions accurately by ear&mdash;drawing on strong pitch recognition and practical relative-pitch strategies you can use in any musical style.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">06</span>
+            <h3>Arranging &amp; Score Analysis (AMEB Theory &amp; HSC)</h3>
+            <p>
+              Learn how to arrange music across different instruments and ensemble parts, and break down scores across the HSC Concepts of Music so you can analyse harmonic and structural writing clearly and confidently.
+            </p>
+          </article>
+        </div>
+
+        <!-- Unified Theory Tuition Rate & Level Options -->
+        <div class="pricing-header">
+          <h3>Music Theory &amp; Aural Session Rate</h3>
+          <p class="section-lead" style="max-width: none;">
+            One unified 1-on-1 online tuition option tailored to your level&mdash;choose <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong>, and book single sessions or a 10-lesson block.
+          </p>
+        </div>
+
+        <div class="pricing-grid single-offering">
+          <div class="price-card featured">
+            <div>
+              <div class="price-tag">1-on-1 Theory &amp; Aural &bull; Beginner / Intermediate / Advanced</div>
+              <h4 class="price-name">Music Theory &amp; Aural Tuition</h4>
+              <div class="price-amount">$90 AUD <small>/ 45 mins</small></div>
+              <p class="price-desc">
+                Personalised 1-on-1 online tuition covering written music theory, notation, AMEB Theory (Grades 1&ndash;6) &amp; HSC Music support, modes, 4-part voice leading, extended chords up to 13ths, ear transcription, arranging, and solf&egrave;ge sight-singing. Choose the tuition level that suits where you&rsquo;re at:
+              </p>
+
+              <div class="theory-levels-grid">
+                <div class="theory-level-item">
+                  <span class="theory-level-badge">Beginner</span>
+                  <p>Reading &amp; writing notation, clefs, rhythm, key signatures, major &amp; minor scales, intervals, basic triads, and introductory ear training (AMEB Grades 1&ndash;2 / school music).</p>
+                </div>
+
+                <div class="theory-level-item">
+                  <span class="theory-level-badge">Intermediate</span>
+                  <p>Cadences, modulation, seventh chords, church modes, score analysis, movable-do sight-singing, and rhythmic &amp; melodic transcription (AMEB Grades 3&ndash;4 / HSC Music 1 &amp; 2).</p>
+                </div>
+
+                <div class="theory-level-item">
+                  <span class="theory-level-badge">Advanced</span>
+                  <p>Four-part SATB harmony &amp; voice leading, extended chords up to 13ths (altered &amp; diminished dominants), ensemble arranging, and complex dictation (AMEB Grades 5&ndash;6 / HSC Extension).</p>
+                </div>
+              </div>
+            </div>
+            <a href="#sign-up" class="price-link">Book Theory Session &rarr;</a>
+          </div>
+        </div>
 
         <div class="booking-note">
-          <strong>Booking Process:</strong> Submit the Sign Up Form below with your preferred days/times (Sydney time). I reply via email within 24 hours to confirm your slot and send an invoice.
+          <strong>Booking Process:</strong> Submit the Tuition Booking Form below and let me know whether you&rsquo;re booking for <strong>Composition</strong>, <strong>Music Theory &amp; Aural</strong> (along with your level: <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong>), or both, plus your preferred days/times (Sydney time). I reply via email within 24 hours to confirm your slot and send an invoice.
         </div>
       </div>
     </section>
 
-    <!-- 5. SIGN UP FORM -->
+    <!-- 6. SIGN UP FORM -->
     <section id="sign-up" class="section">
       <div class="container">
         <div style="max-width: 720px; margin: 0 auto; text-align: center;">
-          <p class="eyebrow"><span class="eyebrow-accent">/</span>04 &mdash; Enrolment</p>
-          <h2 class="section-title">Composition Tuition Booking Form</h2>
+          <p class="eyebrow"><span class="eyebrow-accent">/</span>05 &mdash; Enrolment</p>
+          <h2 class="section-title">Tuition Booking Form</h2>
+        </div>
+
+        <div class="enrol-card">
+          <div class="enrol-intro">
+            <p>
+              I offer personalised 1-on-1 online composition, production, theory, and written theory tuition tailored to each student&rsquo;s creative voice, DAW setup, and musical goals. Through practical mentoring, arrangement coaching, and hands-on virtual orchestration, I help students turn rough ideas into finished, industry-ready tracks&mdash;whether preparing an HSC Music portfolio or developing their own original sound.
+            </p>
+            <p>
+              Please fill out the details below so we can schedule sessions that fit your plans. Once submitted, you&rsquo;ll receive an automatic confirmation email and I&rsquo;ll follow up within 24 hours (weekdays) to discuss timing and confirm your slot.
+            </p>
+          </div>
+
           <!-- Embedded Jotform Enrolment Form Dropdown -->
           <div class="form-dropdown-wrap">
             <button
@@ -1774,7 +1919,7 @@
               aria-expanded="false"
               aria-controls="bookingDropdownPanel"
             >
-              <span>Composition Tuition Booking Form</span>
+              <span>Composition &amp; Theory Tuition Booking Form</span>
               <span class="contact-chevron" aria-hidden="true">&#9662;</span>
             </button>
 
@@ -1806,10 +1951,10 @@
       </div>
     </section>
 
-    <!-- 6. TEACHER DIRECTORY PROFILES -->
+    <!-- 7. TEACHER DIRECTORY PROFILES -->
     <section id="directories" class="section" style="padding: 64px 0;">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow-accent">/</span>05 &mdash; Teacher Profiles</p>
+        <p class="eyebrow"><span class="eyebrow-accent">/</span>06 &mdash; Teacher Profiles</p>
         <h2 class="section-title">Music Teacher Directories</h2>
         <div class="directory-links-grid">
           <a
@@ -1846,13 +1991,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-title">James Hickey &mdash; Music Composition Tuition</p>
+        <p class="footer-title">James Hickey &mdash; Music Composition &amp; Theory Tuition</p>
         <p class="footer-meta">Camden, Narellan, Macarthur &amp; Sydney, NSW &bull; Sydney Conservatorium of Music &bull; University of Sydney &bull; &copy; <span id="copyrightYear">2026</span> James Hickey</p>
       </div>
       <div class="footer-links">
         <a href="#about">Who I Am</a>
         <a href="#credits">Credits</a>
-        <a href="#tuition">Tuition &amp; Pricing</a>
+        <a href="#tuition">Composition</a>
+        <a href="#theory-tuition">Theory</a>
         <a href="#sign-up">Sign Up Form</a>
       </div>
     </div>
