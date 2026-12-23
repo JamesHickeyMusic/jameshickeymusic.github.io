@@ -12,8 +12,7 @@
   <meta name="keywords" content="music tuition Camden, music theory tutor Camden, pop music theory tutor, AMEB theory tuition Macarthur, written theory tutor NSW, music composition tuition Camden, music composition tuition Macarthur, HSC music tutor Camden, composition lessons Narellan, music theory tutor Sydney, film scoring lessons NSW, James Hickey music" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <!-- Structured Data for Local Google Search (Camden, Macarthur & Sydney NSW) -->
   <script type="application/ld+json">
   {
@@ -43,7 +42,6 @@
     "priceRange": "$$"
   }
   </script>
-
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS — OBSIDIAN BLACK, MATTE CHARCOAL & BRUSHED TITANIUM
@@ -65,16 +63,13 @@
       --radius-sm: 4px;
       --container-max: 1120px;
     }
-
     *, *::before, *::after {
       box-sizing: border-box;
     }
-
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-void);
     }
-
     body {
       margin: 0;
       background-color: var(--bg-void);
@@ -85,17 +80,14 @@
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
-
     ::selection {
       background: rgba(228, 228, 231, 0.22);
       color: #ffffff;
     }
-
     a {
       color: inherit;
       text-decoration: none;
     }
-
     /* ==========================================================================
        2. LAYOUT & EDITORIAL TYPOGRAPHY
        ========================================================================== */
@@ -105,16 +97,13 @@
       margin: 0 auto;
       padding: 0 24px;
     }
-
     .section {
       padding: 96px 0;
       border-bottom: 1px solid var(--border-hairline);
     }
-
     .section:last-of-type {
       border-bottom: none;
     }
-
     .eyebrow {
       display: inline-block;
       font-family: var(--font-mono);
@@ -125,12 +114,10 @@
       color: var(--text-muted);
       margin: 0 0 12px;
     }
-
     .eyebrow-accent {
       color: var(--accent-slate);
       margin-right: 6px;
     }
-
     .section-title {
       font-size: clamp(1.65rem, 3.2vw, 2.35rem);
       font-weight: 600;
@@ -139,14 +126,12 @@
       color: var(--text-primary);
       margin: 0 0 14px;
     }
-
     .section-lead {
       font-size: 1.02rem;
       color: var(--text-secondary);
       max-width: 660px;
       margin: 0;
     }
-
     /* ==========================================================================
        3. TOP NAVIGATION BAR
        ========================================================================== */
@@ -159,7 +144,6 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
-
     .nav-inner {
       display: flex;
       align-items: center;
@@ -167,7 +151,6 @@
       height: 64px;
       gap: 16px;
     }
-
     .nav-brand {
       font-size: 0.875rem;
       font-weight: 600;
@@ -175,45 +158,65 @@
       text-transform: uppercase;
       color: var(--text-primary);
     }
-
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       font-size: 0.85rem;
       color: var(--text-secondary);
     }
-
     .nav-links a {
       transition: color 0.18s ease;
+      white-space: nowrap;
     }
-
     .nav-links a:hover {
       color: var(--text-primary);
     }
-
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .nav-cta {
-      padding: 8px 16px;
+      padding: 8px 14px;
       background-color: var(--accent-platinum);
       color: #050506 !important;
       font-weight: 600;
       border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-platinum);
       transition: background-color 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
     }
-
     .nav-cta:hover {
       background-color: #ffffff;
     }
-
-    @media (max-width: 720px) {
+    .nav-popout-btn {
+      padding: 8px 13px;
+      background-color: var(--bg-elevated);
+      color: #fde68a;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .nav-popout-btn:hover {
+      background-color: rgba(245, 158, 11, 0.16);
+      border-color: #fbbf24;
+      color: #ffffff;
+    }
+    @media (max-width: 920px) {
       .nav-hide-mobile {
         display: none;
       }
       .nav-links {
-        gap: 14px;
+        gap: 12px;
       }
     }
-
     /* Mobile Hamburger Button & Slide-Down Drawer (Desktop completely untouched) */
     .mobile-menu-btn {
       display: none;
@@ -229,12 +232,10 @@
       cursor: pointer;
       transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-
     .mobile-menu-btn:hover {
       background-color: var(--bg-hover);
       border-color: rgba(255, 255, 255, 0.35);
     }
-
     .mobile-nav-drawer {
       display: none;
       background-color: rgba(10, 10, 12, 0.98);
@@ -242,49 +243,57 @@
       border-bottom: 1px solid var(--border-strong);
       padding: 14px 24px 20px;
     }
-
     .mobile-nav-drawer.open {
       display: block;
     }
-
     .mobile-nav-list {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-
-    .mobile-nav-list a {
+    .mobile-nav-list a,
+    .mobile-nav-list button.mobile-nav-popout {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      width: 100%;
       padding: 13px 12px;
+      font-family: var(--font-sans);
       font-size: 0.96rem;
       font-weight: 500;
       color: var(--text-secondary);
+      background: transparent;
+      border: none;
       border-radius: var(--radius-sm);
       border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
-
     .mobile-nav-list a:last-of-type {
       border-bottom: none;
     }
-
     .mobile-nav-list a:hover,
-    .mobile-nav-list a:active {
+    .mobile-nav-list a:active,
+    .mobile-nav-list button.mobile-nav-popout:hover {
       background-color: var(--bg-elevated);
       color: var(--text-primary);
     }
-
+    .mobile-nav-list button.mobile-nav-popout {
+      margin-top: 8px;
+      justify-content: center;
+      background-color: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-weight: 600;
+    }
     .mobile-nav-list a.mobile-nav-cta {
-      margin-top: 10px;
+      margin-top: 8px;
       justify-content: center;
       background-color: var(--accent-platinum);
       color: #050506 !important;
       font-weight: 600;
       border-bottom: none;
     }
-
     @media (max-width: 768px) {
       .nav-links {
         display: none;
@@ -293,7 +302,310 @@
         display: inline-flex;
       }
     }
-
+    /* ==========================================================================
+       3B. GIFT VOUCHER POP-OUT MODAL
+       ========================================================================== */
+    .voucher-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(5, 5, 6, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+    .voucher-modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .voucher-modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      margin: 16px auto;
+      background-color: #0b0b0f;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+      color: #f4f4f5;
+    }
+    .voucher-modal-close {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      float: right;
+      background: #242430;
+      color: #ffffff;
+      border: 1px solid #3c3c4d;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .voucher-modal-close:hover {
+      background: #323242;
+      border-color: #fbbf24;
+    }
+    .voucher-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      clear: both;
+      padding-top: 8px;
+    }
+    .voucher-panel {
+      background: #14141a;
+      border: 1px solid #2b2b36;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .voucher-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .voucher-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #fbbf24;
+      margin: 0 0 4px;
+    }
+    .voucher-topbar h3 {
+      margin: 0;
+      font-size: 20px;
+      color: #ffffff;
+    }
+    .voucher-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #b4b4c2;
+    }
+    .voucher-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .voucher-btn-ghost {
+      border: 1px solid #3c3c4d;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      background: #242430;
+      color: #ffffff;
+    }
+    .voucher-btn-gold {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      background: #f59e0b;
+      color: #09090b;
+    }
+    .voucher-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .voucher-panel label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #b4b4c2;
+      margin-bottom: 6px;
+    }
+    .voucher-panel input,
+    .voucher-panel select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #383848;
+      background: #0b0b0f;
+      color: #ffffff;
+      font-size: 14px;
+    }
+    .voucher-toast {
+      display: none;
+      background: #0f2e22;
+      border: 1px solid #22c55e;
+      color: #bbf7d0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .voucher-toast.show {
+      display: block;
+    }
+    .voucher-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #171214 0%, #10131a 55%, #121713 100%);
+      border: 2px solid #eab308;
+      border-radius: 18px;
+      padding: 36px 26px;
+      text-align: center;
+    }
+    .voucher-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #451018;
+      border: 1px solid #ef4444;
+      color: #fde68a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .voucher-card h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.12;
+      margin: 16px 0 12px;
+      color: #ffffff;
+    }
+    .voucher-card h4 span {
+      color: #fbbf24;
+    }
+    .voucher-lead {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      color: #e4e4e7;
+      font-size: 15px;
+    }
+    .voucher-names {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto 20px;
+      text-align: left;
+    }
+    .voucher-box {
+      background: rgba(11, 11, 15, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .voucher-box small {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      letter-spacing: 0.12em;
+    }
+    .voucher-box strong {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      color: #ffffff;
+    }
+    .voucher-pkg-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .voucher-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+    .voucher-hi {
+      background: rgba(11, 11, 15, 0.72);
+      border: 1px solid #2e2e3a;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .voucher-hi .k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #fbbf24;
+      text-transform: uppercase;
+    }
+    .voucher-hi .t {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 4px 0;
+    }
+    .voucher-hi .d {
+      font-size: 12px;
+      color: #c4c4d0;
+      margin: 0;
+    }
+    .voucher-footer {
+      border-top: 1px solid #2e2e3a;
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #c4c4d0;
+    }
+    .voucher-pre {
+      white-space: pre-wrap;
+      margin: 0;
+      background: #0b0b0f;
+      border: 1px solid #2b2b36;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e4e4e7;
+    }
+    @media print {
+      body > *:not(#voucherModal) {
+        display: none !important;
+      }
+      #voucherModal {
+        display: block !important;
+        position: static !important;
+        background: #10131a !important;
+        padding: 0 !important;
+      }
+      .voucher-modal-dialog {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #10131a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .voucher-card {
+        border-radius: 0 !important;
+      }
+    }
     /* ==========================================================================
        4. HERO SECTION WITH DIRECT GITHUB BACKGROUND VIDEO
        ========================================================================== */
@@ -306,7 +618,6 @@
       background-color: var(--bg-void);
       overflow: hidden;
     }
-
     .hero-video-wrap {
       position: absolute;
       inset: 0;
@@ -314,7 +625,6 @@
       pointer-events: none;
       background-color: #050506;
     }
-
     .hero-bg-video {
       width: 100%;
       height: 100%;
@@ -323,7 +633,6 @@
       opacity: 0.88;
       filter: contrast(1.04);
     }
-
     .hero-vignette {
       position: absolute;
       inset: 0;
@@ -333,7 +642,6 @@
         radial-gradient(circle at 30% 45%, rgba(5, 5, 6, 0.15) 0%, rgba(5, 5, 6, 0.72) 100%);
       pointer-events: none;
     }
-
     .hero-content {
       position: relative;
       z-index: 2;
@@ -342,7 +650,6 @@
       margin: 0 auto;
       width: 100%;
     }
-
     .hero-role {
       font-family: var(--font-mono);
       font-size: clamp(0.82rem, 1.5vw, 0.95rem);
@@ -355,7 +662,6 @@
       align-items: center;
       gap: 10px;
     }
-
     .hero-role::before {
       content: "";
       display: inline-block;
@@ -363,7 +669,6 @@
       height: 1px;
       background-color: var(--accent-slate);
     }
-
     .hero-name {
       font-size: clamp(2.75rem, 6.5vw, 4.75rem);
       font-weight: 700;
@@ -372,7 +677,6 @@
       color: #ffffff;
       margin: 0 0 22px;
     }
-
     .hero-institution {
       font-size: clamp(0.95rem, 1.45vw, 1.18rem);
       font-weight: 500;
@@ -381,14 +685,12 @@
       margin: 0 0 40px;
       max-width: 100%;
     }
-
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
     }
-
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -402,12 +704,10 @@
       border: 1px solid var(--accent-platinum);
       transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-
     .btn-primary:hover {
       background-color: #ffffff;
       border-color: #ffffff;
     }
-
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -421,12 +721,10 @@
       border: 1px solid var(--border-strong);
       transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-
     .btn-secondary:hover {
       background-color: var(--bg-elevated);
       border-color: rgba(255, 255, 255, 0.35);
     }
-
     .hero-bg-hud {
       position: absolute;
       right: 24px;
@@ -438,7 +736,6 @@
       flex-wrap: wrap;
       justify-content: flex-end;
     }
-
     .video-toggle-btn {
       background: rgba(10, 10, 12, 0.85);
       border: 1px solid var(--border-hairline);
@@ -451,12 +748,10 @@
       cursor: pointer;
       transition: color 0.18s ease, border-color 0.18s ease;
     }
-
     .video-toggle-btn:hover {
       color: var(--text-primary);
       border-color: var(--border-strong);
     }
-
     /* ==========================================================================
        4B. TRUSTED BY LOGO STRIP
        ========================================================================== */
@@ -465,7 +760,6 @@
       border-bottom: 1px solid var(--border-hairline);
       padding: 40px 0 44px;
     }
-
     .trusted-label {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -476,25 +770,21 @@
       text-align: center;
       margin: 0 0 26px;
     }
-
     .trusted-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
-
     @media (max-width: 1024px) {
       .trusted-grid {
         grid-template-columns: repeat(3, 1fr);
       }
     }
-
     @media (max-width: 480px) {
       .trusted-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
-
     .trusted-logo-card {
       display: flex;
       align-items: center;
@@ -508,14 +798,12 @@
       opacity: 0.92;
       transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
-
     .trusted-logo-card:hover {
       opacity: 1;
       color: #ffffff;
       border-color: var(--border-strong);
       background-color: var(--bg-elevated);
     }
-
     .trusted-logo-card img {
       max-height: 40px;
       max-width: 155px;
@@ -524,14 +812,12 @@
       object-fit: contain;
       display: block;
     }
-
     .trusted-logo-card svg {
       max-height: 34px;
       width: auto;
       max-width: 100%;
       display: block;
     }
-
     /* ==========================================================================
        5. CREDITS & CATALOGS
        ========================================================================== */
@@ -541,39 +827,33 @@
       gap: 24px;
       margin-top: 44px;
     }
-
     @media (max-width: 860px) {
       .credits-grid {
         grid-template-columns: 1fr;
       }
     }
-
     .credit-panel {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
       padding: 26px;
     }
-
     .credit-panel h3 {
       font-size: 1.05rem;
       font-weight: 600;
       color: var(--text-primary);
       margin: 0 0 4px;
     }
-
     .credit-sub {
       font-size: 0.82rem;
       color: var(--text-muted);
       margin: 0 0 20px;
     }
-
     .credit-list {
       list-style: none;
       padding: 0;
       margin: 0;
     }
-
     .credit-list li {
       display: flex;
       justify-content: space-between;
@@ -584,50 +864,41 @@
       font-size: 0.92rem;
       color: var(--text-primary);
     }
-
     .credit-list li:first-child {
       border-top: none;
       padding-top: 0;
     }
-
     .credit-list li:last-child {
       padding-bottom: 0;
     }
-
     .credit-tag {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-muted);
       flex-shrink: 0;
     }
-
     .credit-detail-block {
       padding: 12px 0;
       border-top: 1px solid var(--border-hairline);
     }
-
     .credit-detail-block:first-of-type {
       border-top: none;
       padding-top: 0;
     }
-
     .credit-detail-block:last-of-type {
       padding-bottom: 0;
     }
-
     .credit-detail-title {
       font-size: 0.94rem;
       font-weight: 600;
       color: var(--text-primary);
     }
-
     .credit-detail-text {
       font-size: 0.85rem;
       color: var(--text-secondary);
       margin: 4px 0 0;
       line-height: 1.5;
     }
-
     /* ==========================================================================
        6. REELCRAFTER-STYLE DEMO TRACKS & WAVEFORM PLAYER
        ========================================================================== */
@@ -638,13 +909,11 @@
       border-radius: var(--radius-sm);
       padding: 32px;
     }
-
     @media (max-width: 640px) {
       .reel-player-box {
         padding: 22px 18px;
       }
     }
-
     .reel-player-header {
       font-size: 1.35rem;
       font-weight: 600;
@@ -652,19 +921,16 @@
       letter-spacing: -0.02em;
       margin: 0 0 24px;
     }
-
     .reel-transport-row {
       display: flex;
       align-items: center;
       gap: 20px;
     }
-
     @media (max-width: 640px) {
       .reel-transport-row {
         gap: 14px;
       }
     }
-
     .reel-play-btn {
       width: 58px;
       height: 58px;
@@ -679,18 +945,15 @@
       flex-shrink: 0;
       transition: background-color 0.18s ease, transform 0.15s ease;
     }
-
     .reel-play-btn:hover {
       background-color: #f4f4f5;
       transform: scale(1.03);
     }
-
     .reel-play-btn svg {
       width: 24px;
       height: 24px;
       fill: currentColor;
     }
-
     .reel-waveform-stage {
       position: relative;
       flex: 1;
@@ -699,20 +962,17 @@
       user-select: none;
       touch-action: none;
     }
-
     .reel-waveform-canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
-
     .reel-volume-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
-
     .reel-mute-btn {
       background: transparent;
       border: none;
@@ -724,59 +984,49 @@
       justify-content: center;
       transition: color 0.18s ease;
     }
-
     .reel-mute-btn:hover {
       color: #f4f4f5;
     }
-
     .reel-volume-slider {
       width: 72px;
       accent-color: #e4e4e7;
       cursor: pointer;
       height: 4px;
     }
-
     @media (max-width: 720px) {
       .reel-volume-slider {
         display: none;
       }
     }
-
     .reel-now-playing {
       margin: 14px 0 28px;
       font-size: 0.9rem;
       color: var(--text-secondary);
       font-family: var(--font-sans);
     }
-
     .reel-now-playing span {
       color: var(--text-primary);
       font-weight: 500;
     }
-
     .reel-list-heading {
       font-size: 1.15rem;
       font-weight: 500;
       color: var(--text-primary);
       margin: 0 0 12px;
     }
-
     .reel-tracklist {
       list-style: none;
       margin: 0;
       padding: 0;
     }
-
     .reel-track-item {
       border-bottom: 1px solid var(--border-hairline);
       transition: background-color 0.15s ease;
     }
-
     .reel-track-item.active {
       border-bottom-color: rgba(255, 255, 255, 0.36);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.05) 100%);
     }
-
     .reel-track-row {
       display: flex;
       align-items: center;
@@ -785,18 +1035,15 @@
       padding: 13px 10px;
       cursor: pointer;
     }
-
     .reel-track-row:hover {
       background-color: rgba(255, 255, 255, 0.025);
     }
-
     .reel-track-left {
       display: flex;
       align-items: center;
       gap: 12px;
       min-width: 0;
     }
-
     .reel-eq-bars {
       width: 14px;
       height: 14px;
@@ -806,11 +1053,9 @@
       flex-shrink: 0;
       opacity: 0;
     }
-
     .reel-track-item.active .reel-eq-bars {
       opacity: 1;
     }
-
     .reel-eq-bars i {
       display: block;
       width: 3px;
@@ -818,7 +1063,6 @@
       background-color: #a1a1aa;
       border-radius: 1px;
     }
-
     .reel-track-item.active.playing .reel-eq-bars i:nth-child(1) {
       animation: reelEqBounce 0.65s ease-in-out infinite alternate;
     }
@@ -828,12 +1072,10 @@
     .reel-track-item.active.playing .reel-eq-bars i:nth-child(3) {
       animation: reelEqBounce 0.55s ease-in-out 0.3s infinite alternate;
     }
-
     @keyframes reelEqBounce {
       0% { height: 4px; }
       100% { height: 14px; }
     }
-
     .reel-track-title {
       font-size: 0.96rem;
       color: var(--text-secondary);
@@ -843,12 +1085,10 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-
     .reel-track-item.active .reel-track-title,
     .reel-track-row:hover .reel-track-title {
       color: var(--text-primary);
     }
-
     .reel-note-btn {
       background: transparent;
       border: 1px solid transparent;
@@ -861,25 +1101,21 @@
       justify-content: center;
       transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
-
     .reel-note-btn:hover,
     .reel-note-btn.open {
       color: var(--text-primary);
       border-color: var(--border-strong);
       background-color: var(--bg-elevated);
     }
-
     .reel-track-time {
       font-family: var(--font-mono);
       font-size: 0.85rem;
       color: var(--text-secondary);
       flex-shrink: 0;
     }
-
     .reel-track-item.active .reel-track-time {
       color: var(--text-primary);
     }
-
     .reel-track-notes {
       display: none;
       padding: 0 12px 14px 36px;
@@ -887,11 +1123,9 @@
       color: var(--text-secondary);
       line-height: 1.55;
     }
-
     .reel-track-notes.open {
       display: block;
     }
-
     /* Mobile-Only Polish for Audio Reel Player (Desktop completely unchanged) */
     @media (max-width: 640px) {
       .reel-player-box {
@@ -972,7 +1206,6 @@
         font-size: 0.82rem;
       }
     }
-
     /* ==========================================================================
        7. TUITION 6-STEP WORKFLOW & PRICING
        ========================================================================== */
@@ -982,20 +1215,17 @@
       gap: 24px;
       margin-top: 44px;
     }
-
     @media (max-width: 860px) {
       .pillars-grid {
         grid-template-columns: 1fr;
       }
     }
-
     .pillar-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
       padding: 26px;
     }
-
     .pillar-num {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -1003,25 +1233,21 @@
       margin-bottom: 10px;
       display: block;
     }
-
     .pillar-card h3 {
       font-size: 1.1rem;
       font-weight: 600;
       color: var(--text-primary);
       margin: 0 0 12px;
     }
-
     .pillar-card p {
       font-size: 0.93rem;
       color: var(--text-secondary);
       margin: 0;
       line-height: 1.62;
     }
-
     .why-learn-dropdown-wrap {
       margin-top: 28px;
     }
-
     .why-learn-panel {
       display: none;
       margin-top: 16px;
@@ -1030,24 +1256,20 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
     }
-
     .why-learn-panel.open {
       display: block;
     }
-
     .why-learn-heading {
       font-size: 1.08rem;
       font-weight: 600;
       color: var(--text-primary);
       margin: 0 0 14px;
     }
-
     .why-learn-heading:not(:first-child) {
       margin-top: 26px;
       padding-top: 22px;
       border-top: 1px solid var(--border-hairline);
     }
-
     .why-learn-list {
       margin: 0;
       padding-left: 20px;
@@ -1055,26 +1277,21 @@
       font-size: 0.93rem;
       line-height: 1.65;
     }
-
     .why-learn-list li {
       margin-bottom: 12px;
     }
-
     .why-learn-list li:last-child {
       margin-bottom: 0;
     }
-
     .why-learn-list strong {
       color: var(--text-primary);
     }
-
     .why-learn-copy {
       margin: 0;
       color: var(--text-secondary);
       font-size: 0.93rem;
       line-height: 1.65;
     }
-
     .pricing-header {
       margin-top: 56px;
       margin-bottom: 22px;
@@ -1084,29 +1301,24 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-
     .pricing-header h3 {
       font-size: 1.3rem;
       font-weight: 600;
       margin: 0;
     }
-
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
-
     .pricing-grid.single-offering {
       grid-template-columns: 1fr;
     }
-
     @media (max-width: 860px) {
       .pricing-grid {
         grid-template-columns: 1fr;
       }
     }
-
     .theory-levels-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1115,20 +1327,17 @@
       padding-top: 22px;
       border-top: 1px solid var(--border-hairline);
     }
-
     @media (max-width: 860px) {
       .theory-levels-grid {
         grid-template-columns: 1fr;
       }
     }
-
     .theory-level-item {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
       padding: 16px 18px;
     }
-
     .theory-level-badge {
       display: inline-block;
       font-family: var(--font-mono);
@@ -1139,14 +1348,12 @@
       color: var(--accent-slate);
       margin-bottom: 6px;
     }
-
     .theory-level-item p {
       margin: 0;
       font-size: 0.86rem;
       color: var(--text-secondary);
       line-height: 1.55;
     }
-
     .price-card {
       display: flex;
       flex-direction: column;
@@ -1156,11 +1363,9 @@
       border-radius: var(--radius-sm);
       padding: 28px 26px;
     }
-
     .price-card.featured {
       border-color: var(--border-strong);
     }
-
     .price-tag {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1168,14 +1373,12 @@
       letter-spacing: 0.12em;
       color: var(--text-muted);
     }
-
     .price-name {
       font-size: 1.12rem;
       font-weight: 600;
       color: var(--text-primary);
       margin: 8px 0 12px;
     }
-
     .price-amount {
       font-size: 1.65rem;
       font-weight: 700;
@@ -1183,20 +1386,17 @@
       letter-spacing: -0.02em;
       margin-bottom: 14px;
     }
-
     .price-amount small {
       font-size: 0.85rem;
       font-weight: 400;
       color: var(--text-muted);
     }
-
     .price-desc {
       font-size: 0.9rem;
       color: var(--text-secondary);
       margin: 0;
       line-height: 1.58;
     }
-
     .price-link {
       display: inline-block;
       margin-top: 24px;
@@ -1208,12 +1408,10 @@
       align-self: flex-start;
       transition: border-color 0.18s ease, color 0.18s ease;
     }
-
     .price-link:hover {
       color: #ffffff;
       border-color: var(--accent-slate);
     }
-
     .booking-note {
       margin-top: 24px;
       padding: 16px 20px;
@@ -1224,11 +1422,9 @@
       font-size: 0.9rem;
       color: var(--text-secondary);
     }
-
     .booking-note strong {
       color: var(--text-primary);
     }
-
     /* ==========================================================================
        8. SIGN UP FORM, DIRECTORY LINKS & FOOTER
        ========================================================================== */
@@ -1240,13 +1436,11 @@
       border-radius: var(--radius-sm);
       padding: 36px 32px;
     }
-
     @media (max-width: 640px) {
       .enrol-card {
         padding: 24px 18px;
       }
     }
-
     .enrol-intro {
       font-size: 0.96rem;
       color: var(--text-secondary);
@@ -1255,31 +1449,25 @@
       padding-bottom: 24px;
       border-bottom: 1px solid var(--border-hairline);
     }
-
     .enrol-intro p {
       margin: 0 0 12px;
     }
-
     .enrol-intro p:last-child {
       margin-bottom: 0;
     }
-
     .jotform-embed-wrap {
       margin-top: 8px;
       border-radius: var(--radius-sm);
       overflow: visible;
     }
-
     .form-dropdown-wrap {
       margin-top: 8px;
     }
-
     .contact-dropdown-wrap {
       margin-top: 28px;
       padding-top: 24px;
       border-top: 1px solid var(--border-hairline);
     }
-
     .contact-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -1297,23 +1485,19 @@
       cursor: pointer;
       transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-
     .contact-toggle-btn:hover {
       background-color: var(--bg-hover);
       border-color: rgba(255, 255, 255, 0.35);
     }
-
     .contact-chevron {
       font-family: var(--font-mono);
       font-size: 0.85rem;
       color: var(--accent-slate);
       transition: transform 0.2s ease;
     }
-
     .contact-toggle-btn[aria-expanded="true"] .contact-chevron {
       transform: rotate(180deg);
     }
-
     .contact-dropdown-panel {
       display: none;
       margin-top: 16px;
@@ -1325,31 +1509,26 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
-
     .contact-dropdown-panel.open {
       display: block;
     }
-
     .contact-dropdown-panel iframe {
       width: 100% !important;
       min-height: 680px !important;
       border: none !important;
       display: block;
     }
-
     .directory-links-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
       margin-top: 28px;
     }
-
     @media (max-width: 720px) {
       .directory-links-grid {
         grid-template-columns: 1fr;
       }
     }
-
     .directory-link-card {
       display: flex;
       align-items: center;
@@ -1361,12 +1540,10 @@
       border-radius: var(--radius-sm);
       transition: background-color 0.18s ease, border-color 0.18s ease;
     }
-
     .directory-link-card:hover {
       background-color: var(--bg-elevated);
       border-color: var(--border-strong);
     }
-
     .directory-link-label {
       display: block;
       font-family: var(--font-mono);
@@ -1376,26 +1553,22 @@
       color: var(--text-muted);
       margin-bottom: 4px;
     }
-
     .directory-link-title {
       font-size: 0.98rem;
       font-weight: 600;
       color: var(--text-primary);
     }
-
     .directory-link-arrow {
       font-family: var(--font-mono);
       font-size: 1rem;
       color: var(--accent-slate);
       flex-shrink: 0;
     }
-
     .site-footer {
       border-top: 1px solid var(--border-hairline);
       background-color: var(--bg-surface);
       padding: 44px 0;
     }
-
     .footer-inner {
       display: flex;
       justify-content: space-between;
@@ -1403,20 +1576,17 @@
       flex-wrap: wrap;
       gap: 20px;
     }
-
     .footer-title {
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-primary);
       margin: 0 0 4px;
     }
-
     .footer-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
       margin: 0;
     }
-
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -1424,14 +1594,12 @@
       font-size: 0.84rem;
       color: var(--text-secondary);
     }
-
     .footer-links a:hover {
       color: var(--text-primary);
     }
   </style>
 </head>
 <body>
-
   <!-- Top Navigation -->
   <header class="site-nav">
     <div class="container nav-inner">
@@ -1442,9 +1610,19 @@
         <a href="#tuition">Composition</a>
         <a href="#theory-tuition">Theory</a>
         <a href="#contact-us-section">Contact Us</a>
-        <a href="#sign-up" class="nav-cta">Book Tuition Here</a>
+        <span class="nav-actions">
+          <a href="#sign-up" class="nav-cta">Book Tuition Here</a>
+          <button
+            type="button"
+            id="openVoucherBtn"
+            class="nav-popout-btn"
+            aria-haspopup="dialog"
+            aria-controls="voucherModal"
+          >
+            Gift Voucher
+          </button>
+        </span>
       </nav>
-
       <!-- Mobile Three-Line Hamburger Menu Button -->
       <button
         type="button"
@@ -1465,7 +1643,6 @@
         </svg>
       </button>
     </div>
-
     <!-- Mobile Collapsible Navigation Menu -->
     <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
       <div class="mobile-nav-list">
@@ -1475,9 +1652,106 @@
         <a href="#theory-tuition" class="mobile-nav-item"><span>Theory &amp; Aural Tuition</span><span aria-hidden="true">&rarr;</span></a>
         <a href="#contact-us-section" class="mobile-nav-item"><span>Contact Us</span><span aria-hidden="true">&rarr;</span></a>
         <a href="#sign-up" class="mobile-nav-item mobile-nav-cta">Book Tuition Here</a>
+        <button type="button" id="mobileOpenVoucherBtn" class="mobile-nav-popout">Gift Voucher Pop-Out</button>
       </div>
     </nav>
   </header>
+
+  <!-- Gift Voucher Pop-Out Modal -->
+  <div
+    id="voucherModal"
+    class="voucher-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="voucherModalTitle"
+    hidden
+  >
+    <div class="voucher-modal-dialog">
+      <button type="button" id="closeVoucherBtn" class="voucher-modal-close no-print" aria-label="Close Gift Voucher pop-out">
+        Close &times;
+      </button>
+      <div class="voucher-wrap">
+        <div class="voucher-panel voucher-topbar no-print">
+          <div>
+            <p class="voucher-eyebrow">Christmas Eve Last-Minute Gift</p>
+            <h3 id="voucherModalTitle">Gift Voucher &amp; Promo Ad Generator</h3>
+            <p class="voucher-sub">Edit To/From/Package, print or save as PDF, or copy the Nextdoor/Facebook post.</p>
+          </div>
+          <div class="voucher-btns">
+            <button id="copyAdBtn" class="voucher-btn-ghost" type="button">Copy FB / Nextdoor Ad</button>
+            <button id="printVoucherBtn" class="voucher-btn-gold" type="button">Print / Save as PDF</button>
+          </div>
+        </div>
+        <div class="voucher-panel voucher-controls no-print">
+          <div>
+            <label for="toInput">To (Student Name)</label>
+            <input id="toInput" type="text" value="A Young Musician" />
+          </div>
+          <div>
+            <label for="fromInput">From</label>
+            <input id="fromInput" type="text" value="Mum &amp; Dad" />
+          </div>
+          <div>
+            <label for="packageSelect">Gift Package</label>
+            <select id="packageSelect">
+              <option value="10">10-Week Epic Tuition Block ($900 AUD)</option>
+              <option value="1">1 &times; 45-Min Starter Session ($90 AUD)</option>
+              <option value="4">4-Week Holiday Pack ($360 AUD)</option>
+              <option value="hsc">10-Week Block + Final HSC Mockup ($980 AUD)</option>
+            </select>
+          </div>
+        </div>
+        <div id="toastMsg" class="voucher-toast no-print">Ad text copied — paste it into Nextdoor or Facebook!</div>
+        <section class="voucher-card" aria-label="Christmas Gift Voucher">
+          <div class="voucher-pill">&#10022; Christmas Gift Voucher &#10022;</div>
+          <h4>Give the Gift of<br /><span>Epic Music Composition</span></h4>
+          <p id="voucherSubtitle" class="voucher-lead">
+            Good for <strong>10 weeks of 1-on-1 online Music Composition, Orchestration &amp; Theory Tuition</strong> with trailer composer &amp; Sydney Conservatorium student <strong>James Hickey</strong>.
+          </p>
+          <div class="voucher-names">
+            <div class="voucher-box"><small>To</small><strong id="displayTo">A Young Musician</strong></div>
+            <div class="voucher-box"><small>From</small><strong id="displayFrom">Mum &amp; Dad</strong></div>
+          </div>
+          <div class="voucher-pkg-badge">
+            <span id="displayPackageName">10-Week Tuition Block (10 &times; 45 mins)</span>
+            <span>|</span>
+            <span id="displayPrice">$900 AUD</span>
+          </div>
+          <div class="voucher-highlights">
+            <div class="voucher-hi">
+              <div class="k">01 / Create</div>
+              <div class="t">Original &amp; Film Music</div>
+              <p class="d">Turn rough ideas into full pieces &amp; realistic orchestral mockups.</p>
+            </div>
+            <div class="voucher-hi">
+              <div class="k">02 / Learn</div>
+              <div class="t">Theory, Pop &amp; HSC</div>
+              <p class="d">AMEB Grades 1–6, HSC Music mentoring &amp; free software only.</p>
+            </div>
+            <div class="voucher-hi">
+              <div class="k">03 / Trust</div>
+              <div class="t">Working Pro Tutor</div>
+              <p class="d">APM Music, VSL &amp; Sample Modeling demos. NSW WWCC Verified.</p>
+            </div>
+          </div>
+          <div class="voucher-footer">
+            <div><strong>Redeem Online</strong> — Flexible Term 1 &amp; Holiday Times &bull; Camden, Macarthur, Sydney &amp; Worldwide</div>
+            <div><strong style="color:#fde68a;">jameshickeymusic.com/#sign-up</strong> &bull; Valid 12 months</div>
+          </div>
+        </section>
+        <div class="voucher-panel no-print" style="margin-top:16px;">
+          <label for="adCopyText">Ready-to-Post Christmas Eve Caption (Facebook / Nextdoor)</label>
+          <pre id="adCopyText" class="voucher-pre">Still need a last-minute Christmas gift for a young musician or creative teen? 🎄🎶
+Gift them 10 weeks (or a 1-session starter!) of 1-on-1 online Music Composition, Orchestration &amp; Theory Tuition with a local Camden/Macarthur trailer composer &amp; Sydney Conservatorium student!
+✅ Same-day printable PDF Gift Voucher
+✅ Great for beginners, songwriters, AMEB Theory (Grades 1–6) &amp; HSC Music students
+✅ Free software only — just a computer &amp; headphones
+✅ NSW WWCC Verified
+Book here: https://jameshickeymusic.com/#sign-up</pre>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- 1. HERO SECTION WITH DIRECT GITHUB BACKGROUND VIDEO -->
@@ -1494,25 +1768,21 @@
         ></video>
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
-
       <div class="hero-content">
         <p class="hero-role">James Hickey &mdash; Trailer Composer, Composition &amp; Theory Tutor</p>
         <h1 class="hero-name">Music Composition &amp; Theory Tuition</h1>
         <p class="hero-institution">Published on APM Music (Sony/Universal joint venture) &bull; Official Demo Composer for Vienna Symphonic Library &amp; Sample Modeling &bull; Student at the Sydney Conservatorium of Music, University of Sydney</p>
-
         <div class="hero-actions">
           <a href="#sign-up" class="btn-primary">Book Tuition</a>
           <a href="#credits" class="btn-secondary">Credits &amp; Reel</a>
         </div>
       </div>
-
       <div class="hero-bg-hud">
         <button type="button" id="toggleBgVideoBtn" class="video-toggle-btn" aria-label="Pause or play hero background video">
           PAUSE VIDEO
         </button>
       </div>
     </section>
-
     <!-- 1B. TRUSTED BY PARTNER LOGOS -->
     <section class="trusted-bar" aria-label="Trusted By Industry Partners">
       <div class="container">
@@ -1530,7 +1800,6 @@
               <text x="105" y="38" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="3.5">MUSIC</text>
             </svg>
           </div>
-
           <!-- 2. Alpha Music and Sound -->
           <div class="trusted-logo-card" title="Alpha Music and Sound">
             <img
@@ -1544,7 +1813,6 @@
               <text x="54" y="34" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.6">MUSIC &amp; SOUND</text>
             </svg>
           </div>
-
           <!-- 3. Cézame Music Agency -->
           <div class="trusted-logo-card" title="Cézame Music Agency">
             <img
@@ -1557,7 +1825,6 @@
               <text x="110" y="35" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="7.8" letter-spacing="2.2">MUSIC AGENCY</text>
             </svg>
           </div>
-
           <!-- 4. Sample Modeling -->
           <div class="trusted-logo-card" title="Sample Modeling">
             <img
@@ -1570,7 +1837,6 @@
               <text x="115" y="34" text-anchor="middle" fill="#a1a1aa" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3.2">MODELING</text>
             </svg>
           </div>
-
           <!-- 5. Vienna Symphonic Library -->
           <div class="trusted-logo-card" title="Vienna Symphonic Library">
             <img
@@ -1586,7 +1852,6 @@
         </div>
       </div>
     </section>
-
     <!-- 2. WHO I AM (COMPACT INTRO) -->
     <section id="about" class="section" style="padding: 56px 0;">
       <div class="container">
@@ -1596,7 +1861,6 @@
         </p>
       </div>
     </section>
-
     <!-- 3. CREDITS & PROFESSIONAL WORK -->
     <section id="credits" class="section">
       <div class="container">
@@ -1605,21 +1869,17 @@
         <p class="section-lead" style="max-width: none;">
           Selected trailer and production music catalogs, sample library developer demos, and original stage and interactive scores.
         </p>
-
         <!-- ReelCrafter-Style Interactive Audio Reel -->
         <div class="reel-player-box" aria-label="James Hickey's Music Audio Reel">
           <h3 class="reel-player-header">James Hickey&rsquo;s Music</h3>
-
           <div class="reel-transport-row">
             <button type="button" id="reelPlayPauseBtn" class="reel-play-btn" aria-label="Play or pause selected track">
               <svg id="reelPlayIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
               <svg id="reelPauseIcon" viewBox="0 0 24 24" style="display: none;" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
             </button>
-
             <div class="reel-waveform-stage" id="reelWaveformStage" role="slider" tabindex="0" aria-label="Audio waveform scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <canvas id="reelWaveformCanvas" class="reel-waveform-canvas"></canvas>
             </div>
-
             <div class="reel-volume-wrap">
               <button type="button" id="reelMuteBtn" class="reel-mute-btn" aria-label="Mute or unmute audio">
                 <svg id="reelVolOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1632,18 +1892,15 @@
               <input type="range" id="reelVolumeSlider" class="reel-volume-slider" min="0" max="1" step="0.02" value="1" aria-label="Volume slider" />
             </div>
           </div>
-
           <p class="reel-now-playing" id="reelNowPlaying">
             Now playing: <span>Flying to Fantasia (Performance Samples Demo)</span> - 0:00/0:00
           </p>
-
           <h4 class="reel-list-heading">Demo Tracks</h4>
           <ul class="reel-tracklist" id="reelTracklist"></ul>
           <audio id="reelAudioEngine" preload="metadata"></audio>
         </div>
       </div>
     </section>
-
     <!-- 4. 1-ON-1 COMPOSITION TUITION -->
     <section id="tuition" class="section">
       <div class="container">
@@ -1652,7 +1909,6 @@
         <p class="section-lead" style="max-width: none;">
           Practical, industry-grounded online composition and virtual orchestration mentoring for students in Camden, Narellan, Macarthur, Sydney, and across NSW&mdash;tailored to your creative goals, HSC portfolio, or DAW.
         </p>
-
         <!-- Six-Step Tuition Workflow -->
         <div class="pillars-grid">
           <article class="pillar-card">
@@ -1662,7 +1918,6 @@
               We start right from the blank page. I&rsquo;ll help you generate strong initial motifs and give you the musical tools to develop them&mdash;without losing the emotion or energy you started with.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">02</span>
             <h3>Explore Alternatives &amp; Justify Your Choices</h3>
@@ -1670,7 +1925,6 @@
               Great composers don&rsquo;t just settle on their first instinct. You&rsquo;ll learn how to test different takes on an idea and justify your musical decisions, so you know why your choice works best (a massive advantage for HSC portfolios and viva voces).
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">03</span>
             <h3>Arrange, Orchestrate &amp; Build the Full Piece</h3>
@@ -1678,7 +1932,6 @@
               Learn how to shape your themes into a complete, cohesive structure&mdash;arranging and orchestrating every section so your music hits with maximum impact right where it counts.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">04</span>
             <h3>Notate Quickly &amp; Cleanly</h3>
@@ -1686,7 +1939,6 @@
               Take the stress out of score prep. I&rsquo;ll show you how to get your ideas down on paper quickly, accurately, and cleanly so your score communicates your intent effortlessly.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">05</span>
             <h3>Bring It to Life with a Pro Mockup</h3>
@@ -1694,7 +1946,6 @@
               Hear your music at its full potential. We&rsquo;ll turn your piece into a realistic, expressive audio recording using my custom samples and industry-standard orchestral libraries (included for HSC students; custom rates available for non-HSC projects).
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">06</span>
             <h3>Deliver with Confidence</h3>
@@ -1703,7 +1954,6 @@
             </p>
           </article>
         </div>
-
         <!-- Why Learn From Me Dropdown -->
         <div class="why-learn-dropdown-wrap">
           <button
@@ -1716,7 +1966,6 @@
             <span>Why learn from me, and what I need from you</span>
             <span class="contact-chevron" aria-hidden="true">&#9662;</span>
           </button>
-
           <div id="whyLearnDropdownPanel" class="why-learn-panel">
             <h3 class="why-learn-heading">Why learn from me?</h3>
             <ul class="why-learn-list">
@@ -1730,14 +1979,12 @@
                 <strong>Clear &amp; Flexible Tuition Rates</strong> &ndash; Book single 45-minute sessions as you go or lock in a 10-lesson block for consistent momentum (with discounts available!).
               </li>
             </ul>
-
             <h3 class="why-learn-heading">What will I need?</h3>
             <p class="why-learn-copy">
               Just a computer, a pair of headphones or speakers, and a good attitude! I only ever ask students to download free software&mdash;you don&rsquo;t need expensive programs or sample libraries to get started, and I cover all the high-end orchestral tools when producing your final mockup.
             </p>
           </div>
         </div>
-
         <!-- Transparent Composition Pricing -->
         <div class="pricing-header">
           <h3>Composition Session Rates &amp; HSC Mockup Packages</h3>
@@ -1745,7 +1992,6 @@
             Book single sessions as you go, or book a 10-lesson bundle upfront to lock in your spot and keep your momentum going&mdash;same per-session rate either way, while making scheduling easier and keeping you committed to the full process.
           </p>
         </div>
-
         <div class="pricing-grid">
           <div class="price-card">
             <div>
@@ -1758,7 +2004,6 @@
             </div>
             <a href="#sign-up" class="price-link">Book Composition Session &rarr;</a>
           </div>
-
           <div class="price-card featured">
             <div>
               <div class="price-tag">HSC Students</div>
@@ -1773,7 +2018,6 @@
         </div>
       </div>
     </section>
-
     <!-- 5. 1-ON-1 MUSIC THEORY & AURAL TUITION -->
     <section id="theory-tuition" class="section">
       <div class="container">
@@ -1782,7 +2026,6 @@
         <p class="section-lead" style="max-width: none;">
           Structured, practical online tuition in written music theory, pop music theory, harmony, aural training, and ear transcription&mdash;backed by university-level training through Fundamentals of Music 1, 2, and 3 at the Sydney Conservatorium of Music. Tailored to <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong> students across AMEB Theory of Music (Grades 1&ndash;6), NSW HSC Music (1, 2 &amp; Extension), and contemporary popular music.
         </p>
-
         <!-- Six Core Theory & Aural Areas -->
         <div class="pillars-grid">
           <article class="pillar-card">
@@ -1792,7 +2035,6 @@
               Build rock-solid fluency in reading and writing music notation, key signatures, intervals, major and minor scales, triads, cadences, rhythm, time signatures, and score layout in free notation software (MuseScore)&mdash;ideal for beginners through AMEB Theory Grade 6.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">02</span>
             <h3>Four-Part SATB Harmony &amp; Voice Leading</h3>
@@ -1800,7 +2042,6 @@
               Master Western common-practice harmony, voice-leading principles, and four-part SATB writing&mdash;from smooth chord connections and cadence resolutions to modulation and harmonic analysis for written theory exams and tertiary music preparation.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">03</span>
             <h3>Pop Harmony, Modes &amp; Extended Chords (Up to 13ths)</h3>
@@ -1808,7 +2049,6 @@
               Understand how modern pop chord progressions, borrowed chords, and modal interchange work alongside all seven church modes, secondary dominants, diminished and half-diminished chords, altered dominants, and extended chords up to 13ths&mdash;bridging pop, classical, jazz, and film scoring harmony.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">04</span>
             <h3>Aural Skills &amp; Sight-Singing (Both Solf&egrave;ge Systems)</h3>
@@ -1816,7 +2056,6 @@
               Develop confident singing, interval/chord recognition, and sight-singing for practical aural tests and mandatory HSC Music 2 sight-singing&mdash;taught fluently in both <em>do-based minor</em> (<em>do, re, me, fa, sol, le, te, do</em>) and <em>la-based minor</em> (<em>la, ti, do, re, mi, fa, sol, la</em>) movable-do solf&egrave;ge.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">05</span>
             <h3>Rhythmic &amp; Melodic Ear Transcription</h3>
@@ -1824,7 +2063,6 @@
               Train your ear to recognise and transcribe rhythms, melodies, basslines, and pop or orchestral chord progressions accurately by ear&mdash;drawing on strong pitch recognition and practical relative-pitch strategies you can use in any musical style.
             </p>
           </article>
-
           <article class="pillar-card">
             <span class="pillar-num">06</span>
             <h3>Arranging &amp; Score Analysis (Pop, AMEB &amp; HSC)</h3>
@@ -1833,7 +2071,6 @@
             </p>
           </article>
         </div>
-
         <!-- Unified Theory Tuition Rate & Level Options -->
         <div class="pricing-header">
           <h3>Music Theory &amp; Aural Session Rate</h3>
@@ -1841,7 +2078,6 @@
             One unified 1-on-1 online tuition option tailored to your level&mdash;choose <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong>, and book single sessions or a 10-lesson block.
           </p>
         </div>
-
         <div class="pricing-grid single-offering">
           <div class="price-card featured">
             <div>
@@ -1851,18 +2087,15 @@
               <p class="price-desc">
                 Personalised 1-on-1 online tuition covering written music theory, pop music theory, notation, AMEB Theory (Grades 1&ndash;6) &amp; HSC Music support, modes, 4-part voice leading, extended chords up to 13ths, ear transcription, arranging, and solf&egrave;ge sight-singing. Choose the tuition level that suits where you&rsquo;re at:
               </p>
-
               <div class="theory-levels-grid">
                 <div class="theory-level-item">
                   <span class="theory-level-badge">Beginner</span>
                   <p>Reading &amp; writing notation, clefs, rhythm, key signatures, major &amp; minor scales, intervals, basic triads, foundational pop chord progressions, introductory ear training, and identifying the core HSC Concepts of Music (Duration, Pitch, Structure, Texture, Tone colour, and Dynamics &amp; expressive techniques) (AMEB Grades 1&ndash;2 / school music).</p>
                 </div>
-
                 <div class="theory-level-item">
                   <span class="theory-level-badge">Intermediate</span>
                   <p>Cadences, modulation, seventh chords, pop harmony &amp; Roman numeral progression analysis, church modes, score analysis, movable-do sight-singing, and rhythmic &amp; melodic transcription (AMEB Grades 3&ndash;4 / HSC Music 1 &amp; 2).</p>
                 </div>
-
                 <div class="theory-level-item">
                   <span class="theory-level-badge">Advanced</span>
                   <p>Four-part SATB harmony &amp; voice leading, modal interchange, extended chords up to 13ths (altered &amp; diminished dominants), ensemble &amp; pop arranging, and complex dictation (AMEB Grades 5&ndash;6 / HSC Extension).</p>
@@ -1872,13 +2105,11 @@
             <a href="#sign-up" class="price-link">Book Theory Session &rarr;</a>
           </div>
         </div>
-
         <div class="booking-note">
           <strong>Booking Process:</strong> Submit the Tuition Booking Form below and let me know whether you&rsquo;re booking for <strong>Composition</strong>, <strong>Music Theory &amp; Aural</strong> (along with your level: <strong>Beginner</strong>, <strong>Intermediate</strong>, or <strong>Advanced</strong>), or both, plus your preferred days/times (Sydney time). I reply via email within 24 hours to confirm your slot and send an invoice.
         </div>
       </div>
     </section>
-
     <!-- 6. SIGN UP FORM -->
     <section id="sign-up" class="section">
       <div class="container">
@@ -1886,7 +2117,6 @@
           <p class="eyebrow"><span class="eyebrow-accent">/</span>05 &mdash; Enrolment</p>
           <h2 class="section-title">Tuition Booking Form</h2>
         </div>
-
         <div class="enrol-card">
           <div class="enrol-intro">
             <p>
@@ -1896,7 +2126,6 @@
               Please fill out the details below so we can schedule sessions that fit your plans. Once submitted, you&rsquo;ll receive an automatic confirmation email and I&rsquo;ll follow up within 24 hours (weekdays) to discuss timing and confirm your slot.
             </p>
           </div>
-
           <!-- Embedded Jotform Enrolment Form Dropdown -->
           <div class="form-dropdown-wrap">
             <button
@@ -1909,14 +2138,12 @@
               <span>Composition &amp; Theory Tuition Booking Form</span>
               <span class="contact-chevron" aria-hidden="true">&#9662;</span>
             </button>
-
             <div id="bookingDropdownPanel" class="contact-dropdown-panel">
               <div class="jotform-embed-wrap">
                 <script type="text/javascript" src="https://form.jotform.com/jsform/263420274149051"></script>
               </div>
             </div>
           </div>
-
           <!-- Contact Us Dropdown Form -->
           <div id="contact-us-section" class="contact-dropdown-wrap">
             <button
@@ -1929,7 +2156,6 @@
               <span>Contact Us</span>
               <span class="contact-chevron" aria-hidden="true">&#9662;</span>
             </button>
-
             <div id="contactDropdownPanel" class="contact-dropdown-panel">
               <script type="text/javascript" src="https://form.jotform.com/jsform/263422683807058"></script>
             </div>
@@ -1937,7 +2163,6 @@
         </div>
       </div>
     </section>
-
     <!-- 7. TEACHER DIRECTORY PROFILES -->
     <section id="directories" class="section" style="padding: 64px 0;">
       <div class="container">
@@ -1956,7 +2181,6 @@
             </div>
             <span class="directory-link-arrow" aria-hidden="true">&nearr;</span>
           </a>
-
           <a
             href="https://www.musicteacher.com.au/james-hickey-music-composition-tuition/"
             target="_blank"
@@ -1973,7 +2197,6 @@
       </div>
     </section>
   </main>
-
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1990,14 +2213,12 @@
       </div>
     </div>
   </footer>
-
   <script>
     (function () {
       var yearEl = document.getElementById('copyrightYear');
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
-
       /* ------------------------------------------------------------------------
          0. MOBILE THREE-LINE HAMBURGER MENU DRAWER
          ------------------------------------------------------------------------ */
@@ -2005,7 +2226,6 @@
       var mobileNavDrawer = document.getElementById('mobileNavDrawer');
       var mobileOpenIcon = document.getElementById('mobileMenuOpenIcon');
       var mobileCloseIcon = document.getElementById('mobileMenuCloseIcon');
-
       function setMobileMenuState(isOpen) {
         if (!mobileNavDrawer || !mobileMenuBtn) return;
         mobileNavDrawer.classList.toggle('open', isOpen);
@@ -2016,32 +2236,130 @@
           mobileCloseIcon.style.display = isOpen ? 'block' : 'none';
         }
       }
-
       if (mobileMenuBtn && mobileNavDrawer) {
         mobileMenuBtn.addEventListener('click', function () {
           var nextState = !mobileNavDrawer.classList.contains('open');
           setMobileMenuState(nextState);
         });
-
         mobileNavDrawer.querySelectorAll('a').forEach(function (link) {
           link.addEventListener('click', function () {
             setMobileMenuState(false);
           });
         });
-
         window.addEventListener('resize', function () {
           if (window.innerWidth > 768 && mobileNavDrawer.classList.contains('open')) {
             setMobileMenuState(false);
           }
         });
       }
+      /* ------------------------------------------------------------------------
+         0B. GIFT VOUCHER POP-OUT MODAL & GENERATOR
+         ------------------------------------------------------------------------ */
+      var voucherModal = document.getElementById('voucherModal');
+      var openVoucherBtn = document.getElementById('openVoucherBtn');
+      var mobileOpenVoucherBtn = document.getElementById('mobileOpenVoucherBtn');
+      var closeVoucherBtn = document.getElementById('closeVoucherBtn');
+      var lastVoucherTrigger = null;
 
+      function openVoucherModal(triggerEl) {
+        if (!voucherModal) return;
+        lastVoucherTrigger = triggerEl || document.activeElement;
+        voucherModal.hidden = false;
+        voucherModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (closeVoucherBtn) closeVoucherBtn.focus();
+      }
+
+      function closeVoucherModal() {
+        if (!voucherModal) return;
+        voucherModal.classList.remove('open');
+        voucherModal.hidden = true;
+        document.body.style.overflow = '';
+        if (lastVoucherTrigger && typeof lastVoucherTrigger.focus === 'function') {
+          lastVoucherTrigger.focus();
+        }
+      }
+
+      if (openVoucherBtn) {
+        openVoucherBtn.addEventListener('click', function () {
+          openVoucherModal(openVoucherBtn);
+        });
+      }
+      if (mobileOpenVoucherBtn) {
+        mobileOpenVoucherBtn.addEventListener('click', function () {
+          setMobileMenuState(false);
+          openVoucherModal(mobileOpenVoucherBtn);
+        });
+      }
+      if (closeVoucherBtn) {
+        closeVoucherBtn.addEventListener('click', closeVoucherModal);
+      }
+      if (voucherModal) {
+        voucherModal.addEventListener('click', function (e) {
+          if (e.target === voucherModal) closeVoucherModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && voucherModal && !voucherModal.hidden) {
+          closeVoucherModal();
+        }
+      });
+
+      var toInput = document.getElementById('toInput');
+      var fromInput = document.getElementById('fromInput');
+      var packageSelect = document.getElementById('packageSelect');
+      var displayTo = document.getElementById('displayTo');
+      var displayFrom = document.getElementById('displayFrom');
+      var displayPackageName = document.getElementById('displayPackageName');
+      var displayPrice = document.getElementById('displayPrice');
+      var voucherSubtitle = document.getElementById('voucherSubtitle');
+      var copyAdBtn = document.getElementById('copyAdBtn');
+      var printVoucherBtn = document.getElementById('printVoucherBtn');
+      var adCopyText = document.getElementById('adCopyText');
+      var toastMsg = document.getElementById('toastMsg');
+      var voucherPackages = {
+        '10': { name: '10-Week Tuition Block (10 \u00d7 45 mins)', price: '$900 AUD', sub: 'Good for <strong>10 weeks of 1-on-1 online Music Composition, Orchestration &amp; Theory Tuition</strong> with <strong>James Hickey</strong>.' },
+        '1': { name: '1 \u00d7 45-Min Starter Session', price: '$90 AUD', sub: 'Good for <strong>one 45-minute 1-on-1 online Music Composition or Theory Tuition session</strong> with <strong>James Hickey</strong>.' },
+        '4': { name: '4-Week Holiday Pack (4 \u00d7 45 mins)', price: '$360 AUD', sub: 'Good for <strong>4 weeks of 1-on-1 online Music Composition, Orchestration &amp; Theory Tuition</strong> with <strong>James Hickey</strong>.' },
+        'hsc': { name: '10-Week Block + Final HSC Mockup', price: '$980 AUD', sub: 'Good for <strong>10 weeks of 1-on-1 HSC Composition &amp; Theory Tuition plus a pro orchestral mockup</strong> with <strong>James Hickey</strong>.' }
+      };
+      function syncVoucher() {
+        if (!toInput || !fromInput || !packageSelect) return;
+        if (displayTo) displayTo.textContent = (toInput.value || 'A Young Musician').trim();
+        if (displayFrom) displayFrom.textContent = (fromInput.value || 'With Love').trim();
+        var pkg = voucherPackages[packageSelect.value] || voucherPackages['10'];
+        if (displayPackageName) displayPackageName.textContent = pkg.name;
+        if (displayPrice) displayPrice.textContent = pkg.price;
+        if (voucherSubtitle) voucherSubtitle.innerHTML = pkg.sub;
+      }
+      if (toInput) toInput.addEventListener('input', syncVoucher);
+      if (fromInput) fromInput.addEventListener('input', syncVoucher);
+      if (packageSelect) packageSelect.addEventListener('change', syncVoucher);
+      if (printVoucherBtn) printVoucherBtn.addEventListener('click', function () { window.print(); });
+      if (copyAdBtn && adCopyText) {
+        copyAdBtn.addEventListener('click', function () {
+          var ta = document.createElement('textarea');
+          ta.value = adCopyText.textContent;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            if (toastMsg) {
+              toastMsg.classList.add('show');
+              setTimeout(function () { toastMsg.classList.remove('show'); }, 3000);
+            }
+          } catch (e) {}
+          document.body.removeChild(ta);
+        });
+      }
+      syncVoucher();
       /* ------------------------------------------------------------------------
          1. DIRECT HERO BACKGROUND VIDEO (Timeline 1(2).mp4) & CONTROLS
          ------------------------------------------------------------------------ */
       var bgVideo = document.getElementById('heroBgVideo');
       var togglePlayBtn = document.getElementById('toggleBgVideoBtn');
-
       if (bgVideo) {
         var videoCandidates = [
           'Timeline%201%282%29.mp4',
@@ -2052,12 +2370,10 @@
           'timeline 1(2).mp4'
         ];
         var candidateIndex = 0;
-
         bgVideo.muted = true;
         bgVideo.defaultMuted = true;
         bgVideo.playsInline = true;
         bgVideo.loop = true;
-
         var attemptPlay = function () {
           var p = bgVideo.play();
           if (p && typeof p.then === 'function') {
@@ -2068,14 +2384,12 @@
             });
           }
         };
-
         var loadCandidate = function (idx) {
           if (idx >= videoCandidates.length) {
             if (togglePlayBtn) togglePlayBtn.textContent = 'PLAY VIDEO';
             return;
           }
           candidateIndex = idx;
-
           while (bgVideo.firstChild) {
             bgVideo.removeChild(bgVideo.firstChild);
           }
@@ -2083,12 +2397,10 @@
           srcTag.src = videoCandidates[idx];
           srcTag.type = 'video/mp4';
           bgVideo.appendChild(srcTag);
-
           bgVideo.src = videoCandidates[idx];
           bgVideo.load();
           attemptPlay();
         };
-
         bgVideo.addEventListener('error', function () {
           if (candidateIndex + 1 < videoCandidates.length) {
             loadCandidate(candidateIndex + 1);
@@ -2096,12 +2408,9 @@
             togglePlayBtn.textContent = 'PLAY VIDEO';
           }
         });
-
         bgVideo.addEventListener('canplay', attemptPlay);
         bgVideo.addEventListener('loadeddata', attemptPlay);
-
         loadCandidate(0);
-
         if (togglePlayBtn) {
           togglePlayBtn.addEventListener('click', function () {
             if (bgVideo.paused) {
@@ -2117,7 +2426,6 @@
           });
         }
       }
-
       /* ------------------------------------------------------------------------
          2. REELCRAFTER-STYLE AUDIO REEL & WAVEFORM SCRUBBER
          ------------------------------------------------------------------------ */
@@ -2163,7 +2471,6 @@
           note: 'Work-in-progress virtual orchestral mockup of The Force Theme.'
         }
       ];
-
       var audioEl = document.getElementById('reelAudioEngine');
       var playPauseBtn = document.getElementById('reelPlayPauseBtn');
       var playIcon = document.getElementById('reelPlayIcon');
@@ -2176,21 +2483,18 @@
       var tracklistEl = document.getElementById('reelTracklist');
       var waveStage = document.getElementById('reelWaveformStage');
       var waveCanvas = document.getElementById('reelWaveformCanvas');
-
       if (audioEl && tracklistEl && waveCanvas && waveStage) {
         var currentIndex = 0;
         var durations = new Array(reelTracks.length).fill(0);
         var peaksCache = {};
         var isScrubbing = false;
         var audioCtx = null;
-
         function formatTime(sec) {
           if (!isFinite(sec) || sec < 0) return '0:00';
           var m = Math.floor(sec / 60);
           var s = Math.floor(sec % 60);
           return m + ':' + (s < 10 ? '0' : '') + s;
         }
-
         function generateFallbackPeaks(seedIndex, barCount) {
           var arr = [];
           for (var i = 0; i < barCount; i++) {
@@ -2201,7 +2505,6 @@
           }
           return arr;
         }
-
         function extractPeaksFromFile(filePath, idx) {
           if (peaksCache[idx]) {
             drawWaveform();
@@ -2210,10 +2513,8 @@
           var barCount = 130;
           peaksCache[idx] = generateFallbackPeaks(idx, barCount);
           drawWaveform();
-
           var AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (!AudioContextClass) return;
-
           fetch(encodeURI(filePath))
             .then(function (res) {
               if (!res.ok) throw new Error('Fetch failed');
@@ -2228,7 +2529,6 @@
               var durEl = document.getElementById('reel-dur-' + idx);
               if (durEl) durEl.textContent = formatTime(decoded.duration);
               if (idx === currentIndex) updateNowPlaying();
-
               var channel = decoded.getChannelData(0);
               var blockSize = Math.max(1, Math.floor(channel.length / barCount));
               var peaks = [];
@@ -2248,22 +2548,17 @@
               });
               if (idx === currentIndex) drawWaveform();
             })
-            .catch(function () {
-              /* Keeps clean deterministic waveform bars if local file isn't decoded yet */
-            });
+            .catch(function () {});
         }
-
         function drawWaveform() {
           var rect = waveStage.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0) return;
           var dpr = window.devicePixelRatio || 1;
           waveCanvas.width = Math.round(rect.width * dpr);
           waveCanvas.height = Math.round(rect.height * dpr);
-
           var ctx = waveCanvas.getContext('2d');
           ctx.scale(dpr, dpr);
           ctx.clearRect(0, 0, rect.width, rect.height);
-
           var peaks = peaksCache[currentIndex] || generateFallbackPeaks(currentIndex, 130);
           var totalBars = peaks.length;
           var sidePad = 18;
@@ -2272,12 +2567,9 @@
           var barW = Math.max(1.5, Math.min(2.6, step * 0.55));
           var midY = rect.height * 0.54;
           var maxH = rect.height * 0.40;
-
           var dur = audioEl.duration || durations[currentIndex] || 0;
           var progress = dur > 0 ? Math.max(0, Math.min(1, audioEl.currentTime / dur)) : 0;
           var playheadX = sidePad + progress * usableW;
-
-          /* Lead-in and lead-out dotted baseline */
           ctx.fillStyle = '#52525b';
           for (var dx = 2; dx < sidePad - 3; dx += 4) {
             ctx.fillRect(dx, midY - 1, 2, 2);
@@ -2285,30 +2577,24 @@
           for (var rx = sidePad + usableW + 3; rx < rect.width - 2; rx += 4) {
             ctx.fillRect(rx, midY - 1, 2, 2);
           }
-
-          /* Vertical waveform bars */
           for (var i = 0; i < totalBars; i++) {
             var x = sidePad + i * step;
             var h = Math.max(2, peaks[i] * maxH);
             ctx.fillStyle = x <= playheadX ? '#d4d4d8' : '#52525b';
             ctx.fillRect(x, midY - h, barW, h * 2);
           }
-
-          /* Vertical playhead line & elapsed timestamp */
           ctx.strokeStyle = '#e4e4e7';
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.moveTo(playheadX, 6);
           ctx.lineTo(playheadX, rect.height - 4);
           ctx.stroke();
-
           ctx.fillStyle = '#a1a1aa';
           ctx.font = '11px "JetBrains Mono", monospace';
           var labelX = playheadX + 6;
           if (labelX + 36 > rect.width) labelX = playheadX - 38;
           ctx.fillText(formatTime(audioEl.currentTime), Math.max(4, labelX), 15);
         }
-
         function updateNowPlaying() {
           var t = reelTracks[currentIndex];
           var cur = formatTime(audioEl.currentTime);
@@ -2321,7 +2607,6 @@
             waveStage.setAttribute('aria-valuenow', String(pct));
           }
         }
-
         function syncPlayStateUI() {
           var playing = !audioEl.paused;
           if (playIcon && pauseIcon) {
@@ -2333,7 +2618,6 @@
             li.classList.toggle('playing', idx === currentIndex && playing);
           });
         }
-
         function loadTrack(idx, autoPlay) {
           currentIndex = idx;
           var t = reelTracks[idx];
@@ -2343,64 +2627,50 @@
           updateNowPlaying();
           syncPlayStateUI();
           drawWaveform();
-
           if (autoPlay) {
             audioEl.play().then(syncPlayStateUI).catch(syncPlayStateUI);
           }
         }
-
-        /* Build tracklist rows & preload metadata durations */
         reelTracks.forEach(function (track, idx) {
           var li = document.createElement('li');
           li.className = 'reel-track-item' + (idx === 0 ? ' active' : '');
-
           var row = document.createElement('div');
           row.className = 'reel-track-row';
-
           var left = document.createElement('div');
           left.className = 'reel-track-left';
-
           var eq = document.createElement('span');
           eq.className = 'reel-eq-bars';
           eq.setAttribute('aria-hidden', 'true');
           eq.innerHTML = '<i></i><i></i><i></i>';
-
           var titleWrap = document.createElement('span');
           titleWrap.className = 'reel-track-title';
           titleWrap.textContent = track.title;
-
           var noteBtn = document.createElement('button');
           noteBtn.type = 'button';
           noteBtn.className = 'reel-note-btn';
           noteBtn.title = 'Track notes';
           noteBtn.setAttribute('aria-label', 'Toggle notes for ' + track.title);
           noteBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>';
-
           var noteBox = document.createElement('div');
           noteBox.className = 'reel-track-notes';
           noteBox.textContent = track.note;
-
           noteBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             var isOpen = noteBox.classList.toggle('open');
             noteBtn.classList.toggle('open', isOpen);
           });
-
           titleWrap.appendChild(noteBtn);
           left.appendChild(eq);
           left.appendChild(titleWrap);
-
           var timeSpan = document.createElement('span');
           timeSpan.className = 'reel-track-time';
           timeSpan.id = 'reel-dur-' + idx;
           timeSpan.textContent = '--:--';
-
           row.appendChild(left);
           row.appendChild(timeSpan);
           li.appendChild(row);
           li.appendChild(noteBox);
           tracklistEl.appendChild(li);
-
           row.addEventListener('click', function () {
             if (currentIndex === idx) {
               if (audioEl.paused) {
@@ -2413,8 +2683,6 @@
               loadTrack(idx, true);
             }
           });
-
-          /* Probe duration via lightweight metadata audio element */
           var probe = new Audio();
           probe.preload = 'metadata';
           probe.src = encodeURI(track.file);
@@ -2424,8 +2692,6 @@
             if (idx === currentIndex) updateNowPlaying();
           });
         });
-
-        /* Transport controls */
         if (playPauseBtn) {
           playPauseBtn.addEventListener('click', function () {
             if (audioEl.paused) {
@@ -2436,7 +2702,6 @@
             }
           });
         }
-
         if (muteBtn) {
           muteBtn.addEventListener('click', function () {
             audioEl.muted = !audioEl.muted;
@@ -2446,7 +2711,6 @@
             }
           });
         }
-
         if (volSlider) {
           volSlider.addEventListener('input', function () {
             audioEl.volume = parseFloat(volSlider.value);
@@ -2457,8 +2721,6 @@
             }
           });
         }
-
-        /* Scrubbing on waveform */
         function seekFromClientX(clientX) {
           var rect = waveStage.getBoundingClientRect();
           var sidePad = 18;
@@ -2471,24 +2733,20 @@
             drawWaveform();
           }
         }
-
         waveStage.addEventListener('pointerdown', function (e) {
           isScrubbing = true;
           waveStage.setPointerCapture(e.pointerId);
           seekFromClientX(e.clientX);
         });
-
         waveStage.addEventListener('pointermove', function (e) {
           if (isScrubbing) seekFromClientX(e.clientX);
         });
-
         waveStage.addEventListener('pointerup', function (e) {
           if (isScrubbing) {
             isScrubbing = false;
             waveStage.releasePointerCapture(e.pointerId);
           }
         });
-
         audioEl.addEventListener('loadedmetadata', function () {
           durations[currentIndex] = audioEl.duration;
           var durEl = document.getElementById('reel-dur-' + currentIndex);
@@ -2496,27 +2754,19 @@
           updateNowPlaying();
           drawWaveform();
         });
-
         audioEl.addEventListener('timeupdate', function () {
           updateNowPlaying();
           drawWaveform();
         });
-
         audioEl.addEventListener('play', syncPlayStateUI);
         audioEl.addEventListener('pause', syncPlayStateUI);
-
-        /* Auto-advance to next track when current track finishes */
         audioEl.addEventListener('ended', function () {
           var nextIdx = (currentIndex + 1) % reelTracks.length;
           loadTrack(nextIdx, true);
         });
-
         window.addEventListener('resize', drawWaveform);
-
-        /* Initialize first track */
         loadTrack(0, false);
       }
-
       /* ------------------------------------------------------------------------
          3. WHY LEARN FROM ME, BOOKING & CONTACT US DROPDOWN TOGGLES
          ------------------------------------------------------------------------ */
@@ -2530,20 +2780,16 @@
           iframe.style.overflow = 'auto';
         });
       }
-
       var whyLearnBtn = document.getElementById('whyLearnDropdownBtn');
       var whyLearnPanel = document.getElementById('whyLearnDropdownPanel');
-
       if (whyLearnBtn && whyLearnPanel) {
         whyLearnBtn.addEventListener('click', function () {
           var isOpen = whyLearnPanel.classList.toggle('open');
           whyLearnBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
       }
-
       var bookingBtn = document.getElementById('bookingDropdownBtn');
       var bookingPanel = document.getElementById('bookingDropdownPanel');
-
       if (bookingBtn && bookingPanel) {
         bookingBtn.addEventListener('click', function () {
           var isOpen = bookingPanel.classList.toggle('open');
@@ -2554,10 +2800,8 @@
           }
         });
       }
-
       var contactBtn = document.getElementById('contactDropdownBtn');
       var contactPanel = document.getElementById('contactDropdownPanel');
-
       if (contactBtn && contactPanel) {
         contactBtn.addEventListener('click', function () {
           var isOpen = contactPanel.classList.toggle('open');
@@ -2568,8 +2812,6 @@
           }
         });
       }
-
-      /* Auto-open the matching dropdown when jumped to via anchor link */
       function syncDropdownFromHash() {
         if (window.location.hash === '#sign-up' && bookingBtn && bookingPanel) {
           bookingPanel.classList.add('open');
@@ -2581,7 +2823,6 @@
           normalizeJotformFrames(contactPanel);
         }
       }
-
       window.addEventListener('hashchange', syncDropdownFromHash);
       syncDropdownFromHash();
     })();
